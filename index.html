@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<title>V R TOGETHER — Interactive Math Lessons</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--text:#f4f8ff;--muted:#a9bed8;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
+       background:radial-gradient(circle at 30% 15%,#162b4f 0%,#060b16 62%);}
+  main{max-width:860px;margin:0 auto;padding:44px 20px 64px}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);
+         color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.08em;background:rgba(255,198,66,.08)}
+  h1{margin:16px 0 10px;font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em}
+  .lead{color:var(--muted);font-size:18px;line-height:1.55;max-width:640px;margin:0 0 28px}
+  .seq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+  .seq span{padding:7px 12px;border-radius:10px;background:rgba(56,217,255,.09);border:1px solid rgba(56,217,255,.28);
+            color:var(--cyan);font-size:13px;font-weight:600}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .card{background:var(--card);border:1px solid rgba(56,217,255,.32);border-radius:20px;padding:24px;
+        text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px;
+        transition:transform .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .tag{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
+  .card h2{margin:0;font-size:22px}
+  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  .cta{margin-top:8px;color:var(--amber);font-weight:700;font-size:15px}
+  .soon{opacity:.68;border-style:dashed}
+  .soon .tag{color:var(--muted)}
+  footer{margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+         color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">V R TOGETHER &bull; THINK &bull; DISCOVER &bull; GROW</span>
+  <h1>Interactive Math Lessons</h1>
+  <p class="lead">Where Mathematics is not memorised — it is discovered. Play with graphs, test your predictions, catch common traps, and verify your own reasoning right on your phone.</p>
+  <div class="seq">
+    <span>1. Predict</span><span>2. Explore</span><span>3. Discover</span><span>4. Understand</span><span>5. Own</span>
+  </div>
+  <div class="grid">
+    <a class="card" href="./quadratic/">
+      <span class="tag">Live &bull; Class 10 Algebra</span>
+      <h2>Quadratic Equations &amp; Discriminant</h2>
+      <p>Type any quadratic like <strong>x&sup2;&minus;5x+6</strong>, inspect the live parabola, watch roots, vertex &amp; symmetry, spot misconceptions, and solve step by step.</p>
+      <span class="cta">Open Interactive Lesson &rarr;</span>
+    </a>
+    <div class="card soon">
+      <span class="tag">Coming Soon</span>
+      <h2>Arithmetic Progressions</h2>
+      <p>Visual step patterns, nth term, and sum intuition guided by Vasishta Sir, Rama, Mythili, Aadi &amp; Veera.</p>
+    </div>
+    <div class="card soon">
+      <span class="tag">Coming Soon</span>
+      <h2>Trigonometry &amp; Heights</h2>
+      <p>Interactive right triangles, angle sliders, and real-world elevation &amp; depression experiments.</p>
+    </div>
+  </div>
+  <footer>
+    <span>V R TOGETHER &bull; Mathematics made visual, smart, and memorable.</span>
+    <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">Watch on YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+  </footer>
+</main>
+</body>
+</html>
