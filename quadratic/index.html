@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <title>Quadratic discovery · V R TOGETHER</title>
+  <style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#183b35;background:#f3f5ee;font-synthesis:none;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:28px 18px 48px}header{padding:20px 5px 28px}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;letter-spacing:-.04em;margin:14px 0}h2{font-size:1.45rem;line-height:1.25;margin:8px 0 16px}h3{font-size:1rem;overflow-wrap:anywhere}.eyebrow{font-size:.73rem;font-weight:800;letter-spacing:.15em;color:#477064}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}nav a{padding:8px 12px;border:1px solid #c1d0bf;border-radius:100px;text-decoration:none;font-size:.8rem;color:#224e41;min-height:44px;display:flex;align-items:center}section{background:#fff;border:1px solid #d9e1d3;border-radius:18px;padding:24px;margin:18px 0;scroll-margin-top:20px}p{margin:10px 0 16px}.muted,footer{color:#52685e;font-size:.85rem}label{display:block;font-weight:650;margin-bottom:6px}.input-row{display:flex;gap:10px}input{min-width:0;flex:1;width:100%;border:1px solid #8bada0;border-radius:10px;padding:12px;font:inherit;background:#fafcf8;color:#183b35}button{font:inherit;font-weight:650;border:1px solid #1d5d4d;background:#1d5d4d;color:white;border-radius:10px;padding:11px 16px;min-height:46px;cursor:pointer;line-height:1.4}.buttons{display:flex;gap:10px;flex-wrap:wrap}.secondary,.examples button,[data-predict],.choices button{background:#f3f7ee;color:#214e41;border-color:#c4d4bb}.examples{margin-top:12px}.examples button{font-size:.8rem;padding:9px 12px}.choices{display:grid;gap:10px}.choices button{text-align:left}button:hover{filter:brightness(.95)}:focus-visible{outline:3px solid #cc7608;outline-offset:3px}#error{color:#a12625;font-weight:650}#error:empty{display:none}#graph{width:100%;overflow:hidden;background:#fbfcf8;border:1px solid #e3e8dc;border-radius:12px}svg{width:100%;height:auto;display:block}dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:0}dl div{background:#f2f6ed;padding:14px;border-radius:12px}dt{font-size:.78rem;color:#50694e}dd{margin:5px 0 0;font-weight:750;overflow-wrap:anywhere}#steps{padding-left:24px}#steps li{padding:6px 0 14px}#steps li+li{border-top:1px solid #e2e8dc;padding-top:16px}[role=status]:not(:empty){padding:12px;border-left:3px solid #9bb67c;background:#f3f7ee}footer{text-align:center;padding:20px 0}footer a{color:#215c4b}@media(max-width:520px){main{padding:14px 12px 32px}section{padding:18px 14px}.input-row{flex-direction:column}.input-row button{width:100%}dl{grid-template-columns:1fr}dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px}dd{margin:0}nav{gap:5px}nav a{padding:8px 10px}h2{font-size:1.3rem}}
+
+</style>
+  
+  
+  
+  
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">V R TOGETHER · MATH LAB</p><h1>Find the shape.<br>Understand the story.</h1><p>One quadratic. Five small discoveries.</p></header>
+  <nav aria-label="Lesson journey"><a href="#predict">Predict</a><a href="#explore">Explore</a><a href="#discover">Discover</a><a href="#understand">Understand</a><a href="#own">Own</a></nav>
+  <section id="predict"><p class="eyebrow">01 / PREDICT</p><h2>Before you plot</h2><p>For y = x² − 5x + 6, which way will the parabola open?</p><div class="buttons"><button type="button" data-predict="up">Upward ∪</button><button type="button" data-predict="down">Downward ∩</button></div><p id="prediction-feedback" role="status"></p></section>
+  <section id="explore"><p class="eyebrow">02 / EXPLORE</p><h2>Your equation, made visible</h2><form id="expression-form"><label for="expression">Enter a quadratic in x</label><p id="input-help" class="muted">Use x² or x^2. Try x² − 5x + 6.</p><div class="input-row"><input id="expression" name="expression" value="x² − 5x + 6" aria-describedby="input-help" autocomplete="off" spellcheck="false" maxlength="160" required><button type="submit">Plot graph</button></div></form><p id="error" role="alert"></p>
+  <div class="buttons examples" aria-label="Example quadratics"><button type="button" data-example="x² − 5x + 6">Two zeros</button><button type="button" data-example="x² − 4x + 4">Repeated zero</button><button type="button" data-example="x² + 1">No real zeros</button><button type="button" data-example="−x² + 4x">Opens down</button></div>
+  <div id="graph-panel"><h3 id="graph-title"></h3><div id="graph"></div><p class="muted">Green: zeros · Orange: vertex · Dashed line: symmetry</p><p id="graph-description"></p></div>
+  <dl id="facts" aria-live="polite"></dl></section>
+  <section id="discover"><p class="eyebrow">03 / DISCOVER</p><h2>Connect the dots</h2><p id="discovery"></p><div class="buttons"><button type="button" id="teach">Teach Me</button><button type="button" id="solve" class="secondary">Solve Fully</button></div><p id="teaching-status" role="status"></p><ol id="steps"></ol></section>
+  <section id="understand"><p class="eyebrow">04 / UNDERSTAND</p><h2>Roots or vertex?</h2><p>Return to y = x² − 5x + 6. What does x = 2.5 describe?</p><div class="choices"><button type="button" data-check="root">A root, because it is near 2 and 3</button><button type="button" data-check="axis">The symmetry line through the vertex</button><button type="button" data-check="vertex">The complete vertex by itself</button></div><p id="misconception-feedback" role="status"></p></section>
+  <section id="own"><p class="eyebrow">05 / OWN</p><h2>Your turn</h2><p>For y = x² − 6x + 8, what is the x-coordinate of the symmetry line?</p><form id="practice-form"><label for="practice">x =</label><div class="input-row"><input id="practice" inputmode="decimal" autocomplete="off" required placeholder="Your answer"><button type="submit">Check answer</button></div></form><p id="practice-feedback" role="status"></p></section>
+  <footer>Explore slowly. Explain it in your own words.<br><a href="#predict">Return to the beginning</a></footer>
+</main>
+<script>
+/* V R TOGETHER Mathematical World — polynomial factorisation engine.
+ * Migrated from the protected V7 algebra engine and separated from presentation.
+ */
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  if(root){root.VR=root.VR||{};root.VR.algebraFactorisation=api;}
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+function fmt(n){if(!Number.isFinite(n))return String(n);if(Math.abs(n)<1e-10)n=0;return Math.abs(n)>=1e5||(n!==0&&Math.abs(n)<1e-5)?n.toExponential(5):String(+n.toFixed(8));}
+function normalize(raw){
+ let s=String(raw||'').trim().toLowerCase().replace(/[−–—]/g,'-').replace(/×/g,'*').replace(/÷/g,'/');
+ const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(ch=>sup[ch]).join(''));
+ s=s.replace(/^\s*(please\s+)?(?:hint(?:\s+for)?|give\s+me\s+(?:a\s+)?hint(?:\s+for)?|teach\s+me|explain|show\s+me|help\s+me(?:\s+with)?|check|verify)\s*[:,-]?\s*/i,'');
+ s=s.replace(/^\s*(please\s+)?(?:solve(?:\s+the)?(?:\s+quadratic)?(?:\s+equation)?|find\s+(?:the\s+)?(?:roots|zeroes|zeros)(?:\s+of)?)\s*[:,-]?\s*/i,'');
+ s=s.replace(/^\s*(please\s+)?(factorise|factorize|factor|find\s+the\s+factors?\s+of|find\s+factors?(?:\s+of)?|split\s+into\s+factors?)\s*:?\s*/i,'');
+ s=s.replace(/\s*(please\s*)?(factorise|factorize|factor|find\s+the\s+factors?|find\s+factors?|split\s+into\s+factors?)\s*[?.!]*\s*$/i,'');s=s.replace(/\s+/g,'');
+ if(s.includes('=')){const p=s.split('=');if(p.length===2&&/^[-+]?0(?:\.0+)?$/.test(p[1]))s=p[0];}
+ s=s.replace(/(\d|\))x/g,'$1*x').replace(/x\(/g,'x*(').replace(/(\d|\))\(/g,'$1*(');
+ if(!/^[0-9x+\-*/^().]+$/i.test(s))throw Error('Unsupported polynomial notation.');return s;
+}
+function evalExpr(expr,x){const s=normalize(expr);if(/(?:constructor|window|document|fetch|eval|function|=>|;|\{|\})/i.test(s))throw Error('Unsafe expression.');return Function('"use strict";return ('+s.replace(/\^/g,'**').replace(/x/g,'('+Number(x)+')')+')')();}
+function degree(expr){const s=normalize(expr),ms=[...s.matchAll(/x(?:\^(\d+))?/g)];return ms.length?Math.max(...ms.map(m=>m[1]?+m[1]:1)):0;}
+function integerCandidates(limit=60){const a=[0];for(let i=1;i<=limit;i++)a.push(i,-i);return a;}
+function rootsByScan(expr){const roots=[];for(const r of integerCandidates()){let y;try{y=evalExpr(expr,r)}catch(_){continue}if(Number.isFinite(y)&&Math.abs(y)<1e-9&&!roots.includes(r))roots.push(r);}return roots.sort((a,b)=>a-b);}
+function synthetic(coeffs,r){const out=[coeffs[0]];for(let i=1;i<coeffs.length;i++)out.push(coeffs[i]+out[i-1]*r);return{q:out.slice(0,-1),rem:out[out.length-1]};}
+function coeffs(expr){const d=degree(expr);if(d>12)throw Error('Polynomial degree above 12 is not yet enabled for exact factorisation.');const vals=[];for(let x=0;x<=d;x++)vals.push(evalExpr(expr,x));const A=vals.map((v,i)=>Array.from({length:d+1},(_,k)=>i**k).concat(v));for(let c=0;c<=d;c++){let p=c;for(let r=c+1;r<=d;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];const div=A[c][c];if(Math.abs(div)<1e-12)throw Error('Could not recover polynomial coefficients.');for(let j=c;j<=d+1;j++)A[c][j]/=div;for(let r=0;r<=d;r++)if(r!==c){const f=A[r][c];for(let j=c;j<=d+1;j++)A[r][j]-=f*A[c][j];}}return A.map(r=>Math.abs(r[r.length-1])<1e-9?0:+r[r.length-1].toFixed(10));}
+function polyTextAsc(c){const parts=[];for(let i=c.length-1;i>=0;i--){const v=c[i];if(Math.abs(v)<1e-9)continue;const av=Math.abs(v),term=i===0?fmt(av):(Math.abs(av-1)<1e-9?'':fmt(av))+'x'+(i>1?'^'+i:'');parts.push((parts.length?(v<0?' - ':' + '):(v<0?'-':''))+term);}return parts.join('')||'0';}
+function factorPlan(raw){const expr=normalize(raw),c=coeffs(expr),lead=c[c.length-1];let work=[...c],roots=[],steps=[],guard=0;while(work.length>1&&Math.abs(work[0])<1e-9){roots.push(0);work=work.slice(1);steps.push('Take out the common factor x.');}while(work.length>2&&guard++<12){const rs=rootsByScan(polyTextAsc(work));if(!rs.length)break;const r=rs[0],dv=synthetic([...work].reverse(),r);if(Math.abs(dv.rem)>1e-7)break;roots.push(r);work=dv.q.reverse();steps.push(`x=${fmt(r)} is a root, so divide by (x ${r>=0?'-':'+'} ${fmt(Math.abs(r))}).`);}if(work.length===3){const C=work[0],B=work[1],A=work[2],D=B*B-4*A*C;steps.push(`Residual quadratic discriminant D=${fmt(D)}.`);if(D>=-1e-9){const sd=Math.sqrt(Math.max(0,D));roots.push((-B-sd)/(2*A),(-B+sd)/(2*A));work=[1];}}else if(work.length===2){roots.push(-work[0]/work[1]);work=[1];}return{expression:expr,coeffs:c,degree:c.length-1,lead,roots,steps,residual:work,complete:work.length===1};}
+function multiplicities(roots){const map={};for(const r of roots){const k=(+r.toFixed(8)).toString();map[k]=(map[k]||0)+1;}return map;}
+function factorText(plan){if(!plan.complete||!plan.roots.length)return'';const lead=Math.abs(plan.lead-1)<1e-9?'':(Math.abs(plan.lead+1)<1e-9?'-':fmt(plan.lead));return lead+plan.roots.map(r=>Math.abs(r)<1e-9?'x':`(x ${r>=0?'-':'+'} ${fmt(Math.abs(r))})`).join('');}
+function analyse(raw){const plan=factorPlan(raw),factors=factorText(plan),mult=multiplicities(plan.roots);const roots=Object.entries(mult).map(([root,multiplicity])=>({root:+root,multiplicity})).sort((a,b)=>a.root-b.root);return{...plan,factors,rootsWithMultiplicity:roots,residualText:polyTextAsc(plan.residual)};}
+return{normalize,evalExpr,degree,coeffs,rootsByScan,synthetic,factorPlan,factorText,multiplicities,analyse,polyTextAsc};
+});
+</script>
+<script>
+/* V R TOGETHER Mathematical World — reusable quadratic-equation engine.
+ * Solves ax^2+bx+c=0, classifies roots by discriminant, and verifies numerically.
+ */
+(function(root,factory){
+  const api=factory(typeof module!=='undefined'&&module.exports?require('./algebra_factorisation.js'):(root&&root.VR&&root.VR.algebraFactorisation));
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  if(root){root.VR=root.VR||{};root.VR.quadraticEquation=api;}
+})(typeof globalThis!=='undefined'?globalThis:this,function(algebra){
+'use strict';
+function clean(raw){
+  let s=String(raw||'').trim().replace(/[−–—]/g,'-').replace(/×/g,'*');
+
+  // Students often ask for one property of the same quadratic (discriminant,
+  // nature of roots, roots). Strip that request language before sending the
+  // mathematical expression to the polynomial parser. The engine still returns
+  // the complete verified quadratic result so higher layers can choose what to show.
+  s=s.replace(/^\s*(?:please\s+)?(?:find|calculate|compute|determine|tell\s+me|what\s+is)\s+(?:the\s+)?(?:discriminant|nature\s+of\s+(?:the\s+)?roots?|roots?)\s+(?:of\s+)?(?:the\s+)?(?:quadratic\s+)?(?:equation\s*)?[:]?\s*/i,'');
+  s=s.replace(/^\s*(?:please\s+)?(?:(?:solve|find|calculate|compute|determine|explain|teach me|show me|hint|check|verify)\s+)*(?:the\s+)?(?:quadratic\s+)?(?:equation\s*)?(?:using\s+(?:formula|factorisation|factorization|completing\s+(?:the\s+)?square)\s*)?[:]?\s*/i,'');
+  s=s.replace(/[?.!]+\s*$/,'').trim();
+  if(s.includes('=')){
+    const parts=s.split('=');
+    if(parts.length!==2) throw Error('Please give one quadratic equation.');
+    const rhs=parts[1].replace(/\s+/g,'');
+    if(!/^[-+]?0(?:\.0+)?$/.test(rhs)) throw Error('Quadratic equations with a non-zero right side need rearrangement to standard form first.');
+    s=parts[0];
+  }
+  return s;
+}
+function solve(raw){
+  if(!algebra) throw Error('Polynomial algebra engine is unavailable.');
+  const expression=clean(raw);
+  const c=algebra.coeffs(expression);
+  if(c.length!==3 || Math.abs(c[2])<1e-12) throw Error('This is not a quadratic equation: the x^2 coefficient must be non-zero.');
+  const C=c[0],B=c[1],A=c[2],D=B*B-4*A*C;
+  const eps=1e-10;
+  let nature,roots=[];
+  if(D>eps){
+    const sd=Math.sqrt(D); roots=[(-B-sd)/(2*A),(-B+sd)/(2*A)]; nature='two-distinct-real-roots';
+  }else if(D>=-eps){
+    roots=[-B/(2*A)]; nature='two-equal-real-roots';
+  }else{
+    const real=-B/(2*A),imag=Math.sqrt(-D)/(2*Math.abs(A));
+    roots=[{real,imag:-imag},{real,imag}]; nature='no-real-roots';
+  }
+  const verify=roots.map(r=>{
+    if(typeof r!=='number') return {root:r,realVerification:false};
+    const residual=A*r*r+B*r+C;
+    return {root:r,residual,verified:Math.abs(residual)<1e-7};
+  });
+  return {
+    expression:algebra.normalize(expression),coefficients:{a:A,b:B,c:C},discriminant:D,nature,roots,
+    formula:'x = (-b ± sqrt(b^2 - 4ac)) / (2a)',
+    sumOfRoots:-B/A,productOfRoots:C/A,
+    verification:verify,
+    steps:[`Identify a=${A}, b=${B}, c=${C}.`,`Compute D=b^2-4ac=${D}.`,D>eps?'Since D>0, there are two distinct real roots.':D>=-eps?'Since D=0, the two real roots are equal.':'Since D<0, there are no real roots.', 'Substitute a, b, c in the quadratic formula and verify the roots.']
+  };
+}
+return {clean,solve};
+});
+</script>
+<script>
+(function (root, factory) {
+  const api = factory(typeof module !== 'undefined' && module.exports
+    ? require('../../src/engines/quadratic_equation.js') : root.VR.quadraticEquation);
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.QuadraticLesson = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (engine) {
+  'use strict';
+  const fmt = n => String(Math.abs(n) < 1e-10 ? 0 : +n.toFixed(6));
+
+  // Accept only a sum of constant, x and x² terms before calling the existing
+  // polynomial engine. Do not send arbitrary expressions to its evaluator.
+  function parse(raw) {
+    let text = String(raw).trim().toLowerCase().replace(/[−–—]/g, '-')
+      .replace(/²/g, '^2').replace(/×/g, '*').replace(/\s+/g, '')
+      .replace(/^(?:graph|plot)(?:of)?/, '').replace(/^y=/, '');
+    if (text.endsWith('=0')) text = text.slice(0, -2);
+    if (!text || text.length > 160) throw Error('Enter a quadratic such as x² − 5x + 6.');
+    const terms = text.match(/[+-]?[^+-]+/g) || [];
+    if (terms.join('') !== text) throw Error('Use a sum of x², x and constant terms.');
+    const values = [0, 0, 0];
+    for (const term of terms) {
+      const m = term.match(/^([+-]?)(?:(\d+(?:\.\d*)?|\.\d+)\*?)?(x(?:\^2)?)?$/);
+      if (!m || (!m[2] && !m[3]) || (!m[3] && term.endsWith('*'))) {
+        throw Error('Use x² or x^2, plus x and number terms. For example: 2x² − 5x + 3.');
+      }
+      const degree = m[3] === 'x^2' ? 2 : m[3] === 'x' ? 1 : 0;
+      values[degree] += (m[1] === '-' ? -1 : 1) * (m[2] ? Number(m[2]) : 1);
+    }
+    const [c, b, a] = values;
+    if (!values.every(Number.isFinite) || Math.abs(a) < 0.001 || values.some(n => Math.abs(n) > 10000)) {
+      throw Error('Use a nonzero x² coefficient from 0.001 to 10000 in magnitude, and other coefficients within ±10000.');
+    }
+    return { a, b, c, expression: `${a}*x^2${b < 0 ? '' : '+'}${b}*x${c < 0 ? '' : '+'}${c}` };
+  }
+
+  function solve(raw) {
+    const parsed = parse(raw);
+    const result = engine.solve(parsed.expression);
+    const { a, b, c } = parsed;
+    const h = -b / (2 * a), k = a * h * h + b * h + c;
+    const roots = result.roots.filter(r => typeof r === 'number').sort((x, y) => x - y);
+    const rootText = roots.length ? roots.map(fmt).join(', ') : 'No real zeros';
+    const steps = [
+      `Read the coefficients: a = ${fmt(a)}, b = ${fmt(b)}, c = ${fmt(c)}. The parabola opens ${a > 0 ? 'upward' : 'downward'} because a is ${a > 0 ? 'positive' : 'negative'}.`,
+      `At a zero, y = 0. The discriminant is D = b² − 4ac = (${fmt(b)})² − 4(${fmt(a)})(${fmt(c)}) = ${fmt(result.discriminant)}.`,
+      result.discriminant < 0
+        ? 'D < 0, so the graph never crosses the x-axis. There are no real zeros.'
+        : `Use x = (−b ± √D)/(2a) = (${fmt(-b)} ± √${fmt(result.discriminant)})/(${fmt(2 * a)}). The ${roots.length === 1 ? 'repeated zero is' : 'zeros are'} ${rootText}. Substitution into ax² + bx + c gives 0${roots.length === 1 ? '' : ' at each zero'}.`,
+      `The axis is x = −b/(2a) = ${fmt(h)}. Completing the square gives y = ${fmt(a)}(x − (${fmt(h)}))² + (${fmt(k)}). Points equally far from x = ${fmt(h)} have equal squared distances and equal heights.`,
+      `At x = ${fmt(h)}, the squared term is 0: the vertex is (${fmt(h)}, ${fmt(k)}), the ${a > 0 ? 'minimum' : 'maximum'} point. Zeros are x-intercepts with y = 0; the vertex is the turning point. They coincide only for a repeated root.`
+    ];
+    return { ...parsed, roots, rootText, h, k, discriminant: result.discriminant, steps };
+  }
+
+  function feedback(kind, raw) {
+    if (kind === 'misconception') {
+      return raw === 'axis'
+        ? { correct: true, text: 'Correct. The midpoint of zeros 2 and 3 is 2.5. The vertex is (2.5, −0.25). Symmetry is at x = −b/(2a), because completing the square produces equal heights at equal distances from that line.' }
+        : { correct: false, text: 'The roots 2 and 3 are x-intercepts: y = 0. The vertex is the turning point (2.5, −0.25). Its x-coordinate is the midpoint, −b/(2a) = 2.5. Try the symmetry-line answer.' };
+    }
+    const text = String(raw).trim();
+    const value = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text) ? Number(text) : NaN;
+    return Math.abs(value - 3) < 1e-8
+      ? { correct: true, text: 'Correct! For x² − 6x + 8, the symmetry line is x = −(−6)/(2 × 1) = 3. The zeros 2 and 4 sit equally far from it. You completed the lesson.' }
+      : { correct: false, text: 'Try again: a = 1 and b = −6, so −b/(2a) = 6/2. The roots 2 and 4 are on either side of the symmetry line.' };
+  }
+  return { parse, solve, feedback, fmt };
+});
+
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const model = window.QuadraticLesson;
+  const ns = 'http://www.w3.org/2000/svg';
+  let lesson, revealed = 0;
+  function svgElement(tag, attributes, text) {
+    const el = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function graph() {
+    if (!lesson) return;
+    const { a, b, c, h, k, roots } = lesson;
+    const W = Math.max(260, Math.round($('graph').getBoundingClientRect().width) - 2), H = Math.max(280, Math.min(400, W * .8));
+    const left = 52, right = W - 20, top = 32, bottom = H - 52;
+    const radius = Math.max(2, ...roots.map(r => Math.abs(r - h) * 1.6));
+    const xmin = h - radius, xmax = h + radius;
+    const edge = k + a * radius * radius;
+    let ymin = Math.min(k, edge, 0), ymax = Math.max(k, edge, 0);
+    const pad = Math.max((ymax - ymin) * .15, .05);
+    ymin -= pad; ymax += pad;
+    const X = x => left + (x - xmin) / (xmax - xmin) * (right - left);
+    const Y = y => bottom - (y - ymin) / (ymax - ymin) * (bottom - top);
+    const svg = svgElement('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-labelledby': 'plot-title plot-desc' });
+    svg.append(svgElement('title', { id: 'plot-title' }, 'Quadratic graph'));
+    svg.append(svgElement('desc', { id: 'plot-desc' }, $('graph-description').textContent));
+    const line = (x1, y1, x2, y2, extra = {}) => svg.append(svgElement('line', { x1, y1, x2, y2, stroke: '#dce5d5', ...extra }));
+    const label = (x, y, text, extra = {}) => svg.append(svgElement('text', { x, y, fill: '#3e564d', 'font-family': 'system-ui, sans-serif', 'font-size': 12, ...extra }, text));
+    // Tick labels stay outside the plot. Point coordinates live in the facts
+    // below, so neighboring roots and the vertex cannot collide with labels.
+    for (let i = 0; i <= 4; i++) {
+      const y = ymin + (ymax - ymin) * i / 4;
+      line(left, Y(y), right, Y(y));
+      label(left - 8, Y(y) + 4, short(y), { 'text-anchor': 'end' });
+    }
+    for (let i = 0; i <= 2; i++) {
+      const x = xmin + (xmax - xmin) * i / 2;
+      line(X(x), top, X(x), bottom);
+      label(X(x), bottom + 30, short(x), { 'text-anchor': 'middle' });
+    }
+    if (xmin <= 0 && xmax >= 0) line(X(0), top, X(0), bottom, { stroke: '#7c9186' });
+    line(left, Y(0), right, Y(0), { stroke: '#7c9186' });
+    line(X(h), top, X(h), bottom, { stroke: '#7951a1', 'stroke-dasharray': '5 5' });
+    label(X(h), 18, `x = ${model.fmt(h)}`, { 'text-anchor': 'middle', fill: '#68478b' });
+    label(12, 20, 'y'); label(W - 10, H - 6, 'x');
+    let path = '';
+    for (let i = 0; i <= 400; i++) {
+      const x = xmin + (xmax - xmin) * i / 400;
+      path += `${i ? 'L' : 'M'}${X(x).toFixed(2)},${Y(a * x * x + b * x + c).toFixed(2)} `;
+    }
+    svg.append(svgElement('path', { d: path, fill: 'none', stroke: '#216b9b', 'stroke-width': 3, 'data-curve': 'quadratic' }));
+    for (const root of roots) svg.append(svgElement('circle', { cx: X(root), cy: Y(0), r: 5, fill: '#087e58', 'data-point': 'root' }));
+    svg.append(svgElement('circle', { cx: X(h), cy: Y(k), r: 5, fill: '#bd6100', 'data-point': 'vertex' }));
+    $('graph').replaceChildren(svg);
+  }
+  function short(n) {
+    return Math.abs(n) >= 10000 || (Math.abs(n) > 0 && Math.abs(n) < .01) ? n.toExponential(1) : String(+n.toFixed(2));
+  }
+  function teaching(count) {
+    revealed = count;
+    $('steps').replaceChildren(...lesson.steps.slice(0, count).map(text => {
+      const li = document.createElement('li'); li.textContent = text; return li;
+    }));
+    $('teaching-status').textContent = count ? `Step ${count} of ${lesson.steps.length}${count === lesson.steps.length ? ' · Complete reasoning shown.' : ' · Read this, then tap Teach Me for the next step.'}` : '';
+    $('teach').textContent = count === lesson.steps.length ? 'Start steps again' : 'Teach Me';
+  }
+  function plot() {
+    try {
+      const next = model.solve($('expression').value);
+      lesson = next;
+      $('error').textContent = '';
+      $('expression').removeAttribute('aria-invalid');
+      $('graph-panel').hidden = false;
+      $('graph-title').textContent = `y = ${$('expression').value.replace(/^\s*(?:graph\s+(?:of\s+)?|plot\s+|y\s*=\s*)/i, '').replace(/\s*=\s*0\s*$/, '')}`;
+      const { a, b, c, h, k, rootText } = lesson;
+      $('graph-description').textContent = `Zeros: ${rootText}. Vertex: (${model.fmt(h)}, ${model.fmt(k)}). Axis of symmetry: x = ${model.fmt(h)}. Opens ${a > 0 ? 'upward' : 'downward'}.`;
+      const facts = [['Zeros', rootText], ['Vertex', `(${model.fmt(h)}, ${model.fmt(k)})`], ['Symmetry line', `x = ${model.fmt(h)}`]];
+      $('facts').replaceChildren(...facts.map(([name, value]) => {
+        const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = name; dd.textContent = value; div.append(dt, dd); return div;
+      }));
+      const height = a * (h + 1) ** 2 + b * (h + 1) + c;
+      $('discovery').textContent = `Compare x = ${model.fmt(h - 1)} and x = ${model.fmt(h + 1)}. Both give y = ${model.fmt(height)}. They are equally far from x = ${model.fmt(h)}. What happens if you change the equation?`;
+      teaching(0); graph();
+      $('teach').disabled = $('solve').disabled = false;
+      return true;
+    } catch (error) {
+      lesson = null;
+      $('error').textContent = error.message;
+      $('expression').setAttribute('aria-invalid', 'true');
+      $('graph-panel').hidden = true;
+      $('facts').replaceChildren(); $('steps').replaceChildren();
+      $('discovery').textContent = 'Enter a valid quadratic to explore its symmetry.';
+      $('teaching-status').textContent = '';
+      $('teach').disabled = $('solve').disabled = true;
+      return false;
+    }
+  }
+  $('expression-form').addEventListener('submit', event => { event.preventDefault(); plot(); });
+  document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+    $('expression').value = button.dataset.example; plot();
+  }));
+  document.querySelectorAll('[data-predict]').forEach(button => button.addEventListener('click', () => {
+    $('prediction-feedback').textContent = button.dataset.predict === 'up'
+      ? 'Yes! The x² coefficient is +1, so the arms open upward. Plot it to test your prediction.'
+      : 'Look at the x² coefficient: +1. A positive coefficient opens upward; a negative one opens downward.';
+  }));
+  $('teach').addEventListener('click', () => teaching(revealed === lesson.steps.length ? 1 : revealed + 1));
+  $('solve').addEventListener('click', () => teaching(lesson.steps.length));
+  document.querySelectorAll('[data-check]').forEach(button => button.addEventListener('click', () => {
+    $('misconception-feedback').textContent = model.feedback('misconception', button.dataset.check).text;
+  }));
+  $('practice-form').addEventListener('submit', event => {
+    event.preventDefault(); $('practice-feedback').textContent = model.feedback('practice', $('practice').value).text;
+  });
+  new ResizeObserver(graph).observe($('graph'));
+  plot();
+})();
+
+</script>
+</body>
+</html>
