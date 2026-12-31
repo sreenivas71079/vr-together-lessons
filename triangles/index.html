@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpolygon points='32,12 12,50 52,50' fill='rgba(56,217,255,.15)' stroke='%2338d9ff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cline x1='22' y1='31' x2='42' y2='31' stroke='%23ffc642' stroke-width='3.5'/%3E%3C/svg%3E">
+<title>Triangles Lab — Similarity &amp; Thales&rsquo; BPT · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:300px}
+
+  .slider-box{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .input-row input{
+    width:86px;min-height:44px;padding:8px 10px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;text-align:center;
+  }
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 06 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Triangles: Similar Shapes &amp; Thales&rsquo; BPT</h1>
+    <p class="lead">Zoom a photo in or out — the <strong>shape stays identical</strong>! Slide a parallel line inside <strong>&triangle;ABC</strong> to watch <strong>AD/DB = AE/EC</strong> stay locked in exact balance (Basic Proportionality Theorem / Thales&rsquo; Theorem).</p>
+    <div class="companion-strip">
+      <span>Ready for AAA / SSS / SAS Criteria, Shadow Problems &amp; the 8-mark Proof Game?</span>
+      <a href="../triangle-proofs/">Open Part B: Criteria &amp; Proofs Lab &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any theorem: zoom a triangle photo 2&times; bigger!</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> When you pinch-zoom a photo of a triangle to <strong>twice its size</strong> on your phone, the sides double — what happens to the <strong>3 corner angles</strong>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="same">They stay EXACTLY EQUAL (same shape, different size = Similar!)</button>
+      <button type="button" data-p="dbl">All 3 angles also double</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: slice straight across &triangle;ABC parallel to BC</h3>
+    <p class="muted">Suppose line <code>DE</code> is drawn <strong>parallel</strong> to base <code>BC</code>, cutting <code>AB</code> right in the <strong>middle</strong> (<code>AD = DB</code>). What happens on the other side <code>AC</code>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="same">It cuts AC in the EXACT same 1:1 ratio (AE = EC)!</button>
+      <button type="button" data-p="diff">It cuts AC in a different ratio because AC is slanted differently</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 2 Interactive BPT Labs</p>
+    <h2>1. Slide Parallel Line DE &parallel; BC (Thales&rsquo; Theorem / BPT)</h2>
+    <p class="muted">Slide <strong>DE</strong> up and down inside <code>&triangle;ABC</code>. Even though side <code>AB</code> and side <code>AC</code> have <strong>completely different lengths</strong>, watch their split ratios <strong>AD/DB</strong> and <strong>AE/EC</strong> stay <strong>EXACTLY EQUAL</strong>!</p>
+
+    <div class="btn-row" id="bptSnaps">
+      <button type="button" data-pct="25">1 : 3</button>
+      <button type="button" data-pct="33.333">1 : 2</button>
+      <button type="button" data-pct="50" class="preset-active">Midpoint (1 : 1)</button>
+      <button type="button" data-pct="66.667">2 : 1</button>
+      <button type="button" data-pct="75">3 : 1</button>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="bptSvg" viewBox="0 0 560 285" role="img" aria-label="Triangle ABC with sliding parallel segment DE demonstrating Basic Proportionality Theorem"></svg>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head"><span>Position of parallel line DE along sides AB &amp; AC</span><span class="val" id="bptPosLabel">50% down</span></div>
+      <input id="bptSlider" type="range" min="20" max="80" value="50" step="1" aria-label="Parallel line DE position">
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">Left Ratio (AD / DB)</div><div class="v" id="leftRatio">1.000</div></div>
+      <div class="stat amber"><div class="k">Right Ratio (AE / EC)</div><div class="v" id="rightRatio">1.000</div></div>
+      <div class="stat green"><div class="k">Thales Check</div><div class="v" id="bptCheck">EQUAL &check;</div></div>
+    </div>
+    <p class="muted" id="bptDetail" style="font-family:var(--mono);color:var(--text);font-size:13.5px;text-align:center"></p>
+
+    <hr class="divider">
+
+    <h2>2. Missing-Side BPT Solver (2-Mark Board Classic!)</h2>
+    <p class="muted">Given <code>DE &parallel; BC</code> and 3 segment lengths (<code>AD, DB, AE</code>), find the missing segment <strong>EC</strong> using <code>AD / DB = AE / EC</code>!</p>
+    <div class="btn-row" id="solvePresets">
+      <button type="button" data-ad="1.5" data-db="3" data-ae="1" class="preset-active">AD=1.5, DB=3, AE=1</button>
+      <button type="button" data-ad="2" data-db="4" data-ae="3">AD=2, DB=4, AE=3</button>
+      <button type="button" data-ad="3" data-db="2" data-ae="4.5">AD=3, DB=2, AE=4.5</button>
+    </div>
+    <div class="input-row">
+      <label class="muted" style="font-weight:700">AD=</label><input id="inAD" type="number" step="0.5" min="0.5" value="1.5" inputmode="decimal">
+      <label class="muted" style="font-weight:700">DB=</label><input id="inDB" type="number" step="0.5" min="0.5" value="3" inputmode="decimal">
+      <label class="muted" style="font-weight:700">AE=</label><input id="inAE" type="number" step="0.5" min="0.5" value="1" inputmode="decimal">
+      <button type="button" id="solveEcBtn" class="primary">Find EC</button>
+    </div>
+    <div class="fb info show" id="ecOut" style="font-family:var(--mono)"></div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Theorems with WHY?</p>
+    <h2>Understand Congruent vs Similar &amp; BPT Proof</h2>
+    <div class="btn-row" id="discTabs" role="tablist">
+      <button type="button" role="tab" data-tab="sim" class="active-tab">Part 1 &bull; Congruent vs Similar</button>
+      <button type="button" role="tab" data-tab="bpt">Part 3 &bull; Full BPT Proof (8m)</button>
+      <button type="button" role="tab" data-tab="conv">Part 2 &bull; Converse Check (2m)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 classic Triangles traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Are a Square &amp; a Rhombus Similar?</div>
+      <p class="q-prompt">A square (side <code>4 cm</code>) and a tilted rhombus (side <code>4 cm</code>) have proportional sides (<code>1:1</code>). Are they <strong>similar</strong>?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">NO! Similarity needs BOTH equal corresponding angles AND proportional sides — the rhombus&rsquo;s angles are NOT 90&deg;!</button>
+        <button type="button" data-ok="false">Yes, because all 4 sides match</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Comparing Parallel Side DE to Base BC</div>
+      <p class="q-prompt">Inside <code>&triangle;ABC</code> with <code>DE &parallel; BC</code>, Aadi writes <code>AD / DB = DE / BC</code>. What is wrong?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">Nothing — both ratios are equal</button>
+        <button type="button" data-ok="true">Use the FULL side AB (not DB!) when comparing bases: AD / AB = DE / BC (from &triangle;ADE ~ &triangle;ABC)!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Circles &amp; Squares Always Similar</div>
+      <p class="q-prompt">Are <strong>ALL circles</strong> similar to each other? What about <strong>ALL right triangles</strong>?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">All circles: YES! All right triangles: NO (angles like 30-60-90 vs 45-45-90 differ!)</button>
+        <button type="button" data-ok="false">Both are always similar</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Test yourself across 1m, 2m &amp; 4m problems</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; BPT Calculations (2m/4m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick similarity intuition checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../triangle-proofs/">Next: Part B &bull; Criteria &amp; Proofs Lab &rarr;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'same'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>EXACTLY!</strong> Same shape with proportional sides and <strong>equal angles</strong> = <strong>Similar figures</strong>! (Congruent = exact same shape AND exact same size.)';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Check a triangle!</strong> All 3 angles add to <code>180&deg;</code> — they can’t double to <code>360&deg;</code>! Zooming keeps every angle <strong>EXACTLY EQUAL</strong>.';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'same'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>YES!</strong> That IS <strong>Thales&rsquo; Theorem (BPT)</strong>: a line parallel to one side cuts the other two sides in the <strong>exact same ratio</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Try sliding DE in Lab 1 below!</strong> Even on a lopsided triangle, <code>DE &parallel; BC</code> ALWAYS cuts <code>AB</code> and <code>AC</code> in the <strong>exact same ratio</strong>!';
+    }
+  });
+
+  // ---------- Lab 1: BPT Parallel Slider ----------
+  function renderBpt(pct){
+    const t = pct / 100; // fraction from A down to base BC
+    $('bptPosLabel').textContent = `${Math.round(pct)}% down from A`;
+
+    // Asymmetric triangle vertices so students see AB ≠ AC yet AD/DB === AE/EC!
+    const A = [235, 38], B = [95, 245], C = [465, 245];
+    const D = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+    const E = [A[0] + (C[0] - A[0]) * t, A[1] + (C[1] - A[1]) * t];
+
+    const AB = 12, AC = 15; // realistic unequal side lengths (cm)
+    const AD = AB * t, DB = AB * (1 - t);
+    const AE = AC * t, EC = AC * (1 - t);
+    const rL = AD / DB, rR = AE / EC;
+
+    $('leftRatio').textContent = rL.toFixed(3);
+    $('rightRatio').textContent = rR.toFixed(3);
+    $('bptCheck').textContent = 'EQUAL ✓';
+    $('bptDetail').textContent = `AD/DB = ${AD.toFixed(1)}/${DB.toFixed(1)} = ${rL.toFixed(3)}   |   AE/EC = ${AE.toFixed(1)}/${EC.toFixed(1)} = ${rR.toFixed(3)}  (AB = 12 cm, AC = 15 cm)`;
+
+    const svg = $('bptSvg');
+    svg.innerHTML = '';
+    // Top similar triangle △ADE shaded
+    svg.appendChild(svgEl('polygon', { points: `${A[0]},${A[1]} ${D[0].toFixed(1)},${D[1].toFixed(1)} ${E[0].toFixed(1)},${E[1].toFixed(1)}`, fill: 'rgba(56,217,255,.16)' }));
+    // Base BC
+    svg.appendChild(svgEl('line', { x1: B[0], y1: B[1], x2: C[0], y2: C[1], stroke: '#34d399', 'stroke-width': 3.5 }));
+    // Left segments AD (cyan) & DB (coral/muted)
+    svg.appendChild(svgEl('line', { x1: A[0], y1: A[1], x2: D[0], y2: D[1], stroke: '#38d9ff', 'stroke-width': 4 }));
+    svg.appendChild(svgEl('line', { x1: D[0], y1: D[1], x2: B[0], y2: B[1], stroke: '#6c8bb0', 'stroke-width': 3.2 }));
+    // Right segments AE (amber) & EC (muted)
+    svg.appendChild(svgEl('line', { x1: A[0], y1: A[1], x2: E[0], y2: E[1], stroke: '#ffc642', 'stroke-width': 4 }));
+    svg.appendChild(svgEl('line', { x1: E[0], y1: E[1], x2: C[0], y2: C[1], stroke: '#6c8bb0', 'stroke-width': 3.2 }));
+    // Parallel line DE
+    svg.appendChild(svgEl('line', { x1: D[0], y1: D[1], x2: E[0], y2: E[1], stroke: '#34d399', 'stroke-width': 3.5 }));
+
+    // Parallel arrows
+    const arrow = (x, y) => svg.appendChild(svgEl('path', { d: `M${x - 5},${y - 4} L${x + 2},${y} L${x - 5},${y + 4}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+    arrow((D[0] + E[0]) / 2, D[1]);
+    arrow((B[0] + C[0]) / 2, B[1]);
+
+    const dotLbl = (p, txt, ox, oy, col = '#f4f8ff') => {
+      svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 5, fill: col, stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: p[0] + ox, y: p[1] + oy, fill: col, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, txt));
+    };
+    dotLbl(A, 'A', 0, -12, '#f4f8ff');
+    dotLbl(B, 'B', -14, 16, '#6ee7b7');
+    dotLbl(C, 'C', 14, 16, '#6ee7b7');
+    dotLbl(D, 'D', -16, 4, '#38d9ff');
+    dotLbl(E, 'E', 16, 4, '#ffc642');
+
+    svg.appendChild(svgEl('text', { x: (A[0] + D[0]) / 2 - 14, y: (A[1] + D[1]) / 2, fill: '#38d9ff', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'end' }, `${AD.toFixed(1)}`));
+    svg.appendChild(svgEl('text', { x: (D[0] + B[0]) / 2 - 14, y: (D[1] + B[1]) / 2 + 4, fill: '#a9bed8', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'end' }, `${DB.toFixed(1)}`));
+    svg.appendChild(svgEl('text', { x: (A[0] + E[0]) / 2 + 14, y: (A[1] + E[1]) / 2, fill: '#ffc642', 'font-size': 12, 'font-weight': 800 }, `${AE.toFixed(1)}`));
+    svg.appendChild(svgEl('text', { x: (E[0] + C[0]) / 2 + 14, y: (E[1] + C[1]) / 2 + 4, fill: '#a9bed8', 'font-size': 12, 'font-weight': 700 }, `${EC.toFixed(1)}`));
+    svg.appendChild(svgEl('text', { x: (B[0] + C[0]) / 2, y: B[1] + 24, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'DE ∥ BC (parallel!)'));
+  }
+  $('bptSlider').addEventListener('input', e => renderBpt(Number(e.target.value)));
+  $('bptSnaps').addEventListener('click', e => {
+    const b = e.target.closest('button[data-pct]'); if(!b) return;
+    document.querySelectorAll('#bptSnaps button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    const v = Number(b.dataset.pct);
+    $('bptSlider').value = Math.round(v);
+    renderBpt(v);
+  });
+
+  // ---------- Lab 2: Missing-Side EC Solver ----------
+  function solveEc(){
+    const ad = Number($('inAD').value), db = Number($('inDB').value), ae = Number($('inAE').value);
+    const out = $('ecOut');
+    if(!Number.isFinite(ad) || !Number.isFinite(db) || !Number.isFinite(ae) || ad <= 0 || db <= 0 || ae <= 0){
+      out.className = 'fb warn show';
+      out.textContent = 'Please enter positive lengths for AD, DB, and AE.';
+      return;
+    }
+    const ec = (ae * db) / ad;
+    const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.00$/, '');
+    out.className = 'fb info show';
+    out.innerHTML = `${fmt(ad)} / ${fmt(db)} = ${fmt(ae)} / EC &nbsp;&rArr;&nbsp; EC = (${fmt(ae)} &times; ${fmt(db)}) &divide; ${fmt(ad)} = <strong>${fmt(ec)} cm</strong>`;
+  }
+  $('solveEcBtn').addEventListener('click', solveEc);
+  $('solvePresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ad]'); if(!b) return;
+    document.querySelectorAll('#solvePresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    $('inAD').value = b.dataset.ad; $('inDB').value = b.dataset.db; $('inAE').value = b.dataset.ae;
+    solveEc();
+  });
+
+  // ---------- Stage 03 Discover ----------
+  const DISC = {
+    sim: [
+      { m: 'Congruent (≅): Same SHAPE + Same SIZE', w: 'Like two identical photocopies printed at 100% scale.' },
+      { m: 'Similar (~): Same SHAPE, size can scale up/down!', w: 'Two conditions: (1) corresponding angles are EQUAL, and (2) corresponding sides are in the SAME ratio.' },
+      { m: 'All circles, all squares, and all equilateral triangles are ALWAYS similar.', w: 'Because their shape never changes regardless of size!', final: true }
+    ],
+    bpt: [
+      { m: 'Given: In △ABC, line DE ∥ BC cuts AB at D and AC at E. Prove: AD/DB = AE/EC.', w: 'Draw perpendiculars EN ⊥ AB and DM ⊥ AC; join BE and CD.' },
+      { m: 'Left side: ar(△ADE) / ar(△BDE) = (½·AD·EN) / (½·DB·EN) = AD / DB', w: 'Both triangles share the EXACT same height EN, so ½ and EN cancel cleanly!' },
+      { m: 'Right side: ar(△ADE) / ar(△CDE) = (½·AE·DM) / (½·EC·DM) = AE / EC', w: 'Same trick on the right side — height DM cancels!' },
+      { m: 'ar(△BDE) = ar(△CDE) (same base DE, between parallels DE ∥ BC!)', w: 'Class 9 fact: triangles on the same base between the same parallels have equal area!' },
+      { m: 'Since both ratios equal ar(△ADE) ÷ (equal area) ⇒ AD / DB = AE / EC! (Q.E.D.)', w: 'Exact 8-mark proof complete — zero skipped logic!', final: true }
+    ],
+    conv: [
+      { m: 'Converse of BPT: If AD/DB = AE/EC, then DE ∥ BC!', w: 'Useful when a question asks “Is DE parallel to BC?”' },
+      { m: 'Test: AD = 3.9, DB = 3, AE = 3.6, EC = 2.4', w: 'Compute both ratios separately and compare!' },
+      { m: 'AD/DB = 3.9 / 3 = 1.3   |   AE/EC = 3.6 / 2.4 = 1.5', w: 'Since 1.3 ≠ 1.5, the line DE is NOT parallel to BC!', final: true }
+    ]
+  };
+  let dTab = 'sim', dShown = 1;
+  function renderDisc(){
+    const list = DISC[dTab];
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'All steps shown!' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    dTab = b.dataset.tab; dShown = 1;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderDisc();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: { ok: '<strong>Spot on!</strong> Both angles AND side ratios must match. A tilted rhombus does not have 90° corners!', no: '<strong>Check the angles!</strong> Similarity requires proportional sides <em>AND</em> equal corresponding angles!' },
+    t2: { ok: '<strong>Yes!</strong> Comparing the parallel bases uses <code>△ADE ~ △ABC</code> → <code>AD / AB = DE / BC</code> (full side <code>AB</code>!).', no: '<strong>Careful — classic AP SSC trap!</strong> Use <code>AD / AB = DE / BC</code> (whole side AB), NOT <code>AD / DB</code>!' },
+    t3: { ok: '<strong>Correct!</strong> All circles share the same round shape, whereas right triangles can have very different acute angles!', no: '<strong>Think of 30-60-90 vs 45-45-90!</strong> Both are right triangles, yet their shapes are totally different!' }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Quiz ----------
+  const QUIZ = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark checks',
+      items: [
+        { tag: '1m • Always Similar', type: 'mcq', q: 'Which pair of shapes is ALWAYS similar?', opts: ['All rectangles', 'All equilateral triangles', 'All isosceles triangles'], ans: 1, hint: 'Every angle in an equilateral triangle is locked at 60°!', explain: 'Every equilateral triangle has angles 60°-60°-60° and equal sides → always similar!' },
+        { tag: '1m • Symbol Meaning', type: 'mcq', q: 'In similarity notation, what does △ABC ~ △DEF mean?', opts: ['Same shape (similar)', 'Same shape & size (congruent)', 'Equal area only'], ans: 0, hint: 'A single wave ~ means similar!', explain: '~ stands for similarity (same shape, proportional sides, equal angles).' },
+        { tag: '1m • Parallel Ratio', type: 'mcq', q: 'In △ABC with DE ∥ BC, if AD = DB, then AE : EC equals:', opts: ['1 : 2', '1 : 1', '2 : 1'], ans: 1, hint: 'By BPT, AE/EC = AD/DB!', explain: 'Since AD/DB = 1/1, AE/EC must also be 1 : 1!' }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • BPT Calculations — 2-mark & 4-mark board checks',
+      items: [
+        { tag: '2m • Find EC', type: 'num', q: 'In △ABC with DE ∥ BC: AD = 1.5 cm, DB = 3 cm, AE = 1 cm. Find EC (cm).', label: 'EC (cm) =', ans: 2, hint: '1.5 / 3 = 1 / EC → 1/2 = 1/EC.', explain: 'EC = (1 × 3) ÷ 1.5 = 2 cm!' },
+        { tag: '2m • Find AD', type: 'num', q: 'In △ABC with DE ∥ BC: DB = 6 cm, AE = 3 cm, EC = 9 cm. Find AD (cm).', label: 'AD (cm) =', ans: 2, hint: 'AD / 6 = 3 / 9 = 1 / 3.', explain: 'AD = (3 × 6) ÷ 9 = 2 cm!' },
+        { tag: '4m • Converse Check', type: 'mcq', q: 'If AD = 4, DB = 6, AE = 6, EC = 9, is DE parallel to BC?', opts: ['Yes (both ratios = 2/3)', 'No (ratios differ)'], ans: 0, hint: 'Simplify 4/6 and 6/9!', explain: '4/6 = 2/3 and 6/9 = 2/3 — exact match! By Converse of BPT, DE ∥ BC!' }
+      ]
+    }
+  };
+  let qSet = 'p1';
+  const scored = {};
+  function renderQuiz(){
+    const s = QUIZ[qSet];
+    $('quizDesc').textContent = s.desc;
+    updateScore();
+    $('quizBody').innerHTML = s.items.map((it, i) => {
+      const id = `${qSet}_${i}`;
+      if(it.type === 'mcq'){
+        return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+          <div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div>
+          <div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div>
+          <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+      }
+      return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+        <div class="ans-row"><label for="qin_${id}" class="muted" style="font-weight:700">${it.label}</label>
+          <input id="qin_${id}" type="text" inputmode="decimal" placeholder="Answer" autocomplete="off">
+          <button type="button" class="primary" data-chk="${i}">Check Answer</button>
+          <button type="button" data-hint="${i}">Show Hint</button></div>
+        <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+    }).join('');
+  }
+  function updateScore(){
+    const s = QUIZ[qSet];
+    let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; });
+    $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`;
+  }
+  $('quizSets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-set]'); if(!b) return;
+    qSet = b.dataset.set;
+    document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderQuiz();
+  });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]');
+    if(h){ const i = Number(h.dataset.hint); const fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]');
+    if(o){
+      const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`;
+      updateScore(); return;
+    }
+    const c = e.target.closest('button[data-chk]');
+    if(c){
+      const i = Number(c.dataset.chk), val = Number($(`qin_${qSet}_${i}`).value.trim());
+      const fb = $(`qfb_${qSet}_${i}`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = Math.abs(val - s.items[i].ans) < 0.05;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite — check why:</strong> ${s.items[i].hint}`;
+      updateScore();
+    }
+  });
+
+  // Init
+  renderBpt(50);
+  solveEc();
+  renderDisc();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
