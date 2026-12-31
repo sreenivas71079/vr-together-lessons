@@ -11,7 +11,7 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (8 of 14 Chapters Live — 12 Labs)
+## Live Interactive Lessons (9 of 14 Chapters Live — 14 Labs)
 - **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
 - **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
@@ -19,6 +19,8 @@ Every interactive lesson follows:
 - **Ch 03 (Pairs) — Two Lines Together: Consistency & Pairs:** [`linear-pairs/index.html`](linear-pairs/index.html)
 - **Ch 08 (Part A) — Trigonometry: Ratios & 0°–90° Table:** [`trigonometry/index.html`](trigonometry/index.html)
 - **Ch 08 (Part B) — Trig Identities & Proof Game:** [`trig-identities/index.html`](trig-identities/index.html)
+- **Ch 09 (Part A) — Heights & Distances: Elevation & Depression:** [`heights-and-distances/index.html`](heights-and-distances/index.html)
+- **Ch 09 (Part B) — Double-Triangle 8-Mark Problems:** [`double-triangle-heights/index.html`](double-triangle-heights/index.html)
 - **Ch 10 (Part A) — Circles Alive: Tangents & 90° Radius:** [`circles/index.html`](circles/index.html)
 - **Ch 10 (Part B) — Equal Tangents, Chords & Proof Game:** [`circle-theorems/index.html`](circle-theorems/index.html)
 - **Ch 14 — Probability (`EP 05`):** [`probability/index.html`](probability/index.html)
@@ -40,7 +42,7 @@ Every interactive lesson follows:
 | Wave 3 | 5 | Arithmetic Progressions | 1+4+(8) = 5+(8)m | `arithmetic-progressions/` | Coming Soon (Feb 6–8) |
 | Wave 3 | 12 | Surface Areas and Volumes | 1+4+(8) = 5+(8)m | `surface-areas-volumes/` | Planned (Feb 9–11) |
 | Wave 3 | 6 | Triangles | 1+2+(8) = 3+(8)m | `triangles/` | Planned (Feb 12–14) |
-| Wave 3 | 9 | Applications of Trigonometry | 1+2+(8) = 3+(8)m | `heights-and-distances/` | Coming Soon (Feb 15–17) |
+| Live | 9 | Applications of Trigonometry | 1+2+(8) = 3+(8)m | `heights-and-distances/`, `double-triangle-heights/` | Live (2 Labs) |
 | Wave 3 | 11 | Areas Related to Circles | 1+(8) = 1+(8)m | `areas-related-to-circles/` | Planned (Feb 18–20) |
 | Wave 4 | — | Formula Sheet, 1m/2m Drill & Model Papers | Revision | `formulas/` | Planned (Feb 21–28) |
 

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cline x1='8' y1='50' x2='56' y2='50' stroke='%23a9bed8' stroke-width='3'/%3E%3Crect x='46' y='16' width='7' height='34' rx='1.5' fill='%2334d399'/%3E%3Cline x1='10' y1='50' x2='48' y2='16' stroke='%2338d9ff' stroke-width='3'/%3E%3Cline x1='28' y1='50' x2='48' y2='16' stroke='%23ffc642' stroke-width='3'/%3E%3C/svg%3E">
+<title>Double-Triangle Heights Lab — 8-Mark Board Problems · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(56,217,255,.32);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{color:var(--amber);text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:310px}
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:16.5px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{
+    padding:10px 12px;border-radius:12px;background:#0a162a;
+    border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;
+    color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px;
+  }
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:11px 13px}
+  .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,198,66,.35);background:rgba(255,198,66,.12)}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .stat-pill{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan)}
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 09 (PART B)</span>
+  </div>
+
+  <header>
+    <h1>Double-Triangle 8-Mark Problems</h1>
+    <p class="lead">Every 8-mark Heights &amp; Distances problem is just <strong>two simple right triangles sharing one side</strong>! Isolate <strong>Triangle 1</strong> and <strong>Triangle 2</strong> with a single tap so overlapping lines never confuse you again.</p>
+    <div class="companion-strip">
+      <span>Need single-triangle Elevation / Depression &amp; Z-angles first?</span>
+      <a href="../heights-and-distances/">&larr; Open Part A: Heights &amp; Distances Lab</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Full 8m Proofs</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Proof Game</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any diagram: which boat is closer to the lighthouse?</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Standing atop a 75 m lighthouse, Mythili spots two boats in a straight line behind each other — one at <strong>45&deg;</strong> depression and one at <strong>30&deg;</strong> depression. Which boat is <strong>closer</strong>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="45">The 45&deg; boat — steeper look means closer to the tower!</button>
+      <button type="button" data-p="30">The 30&deg; boat — smaller number means closer</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; Spotlight One Triangle at a Time!</p>
+    <h2>4 Classic AP SSC 8-Mark Scenarios</h2>
+    <p class="muted">Pick any classic board problem below — then tap <strong>Triangle 1 Only</strong> or <strong>Triangle 2 Only</strong> to dim the other triangle and see the exact shared side!</p>
+
+    <div class="btn-row" id="scenBtns">
+      <button type="button" data-sc="shadow" class="preset-active">Shadow (60&deg;&rarr;30&deg;)</button>
+      <button type="button" data-sc="ships">2 Ships Behind Lighthouse</button>
+      <button type="button" data-sc="tower">Building &amp; Cable Tower</button>
+      <button type="button" data-sc="poles">2 Equal Poles (80 m Road)</button>
+    </div>
+
+    <div class="story-box" id="scenDesc"></div>
+
+    <div class="btn-row" id="focusBtns">
+      <button type="button" data-focus="both" class="active-tab">Show Both Triangles</button>
+      <button type="button" data-focus="t1">Spotlight Triangle 1 (Amber)</button>
+      <button type="button" data-focus="t2">Spotlight Triangle 2 (Cyan)</button>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="dtSvg" viewBox="0 0 560 300" role="img" aria-label="Interactive double-triangle height and distance diagram"></svg>
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat amber"><div class="k">Triangle 1 Equation</div><div class="v" id="t1Eq" style="font-size:14px">&mdash;</div></div>
+      <div class="stat cyan"><div class="k">Triangle 2 Equation</div><div class="v" id="t2Eq" style="font-size:14px">&mdash;</div></div>
+      <div class="stat green"><div class="k">Final Answer</div><div class="v" id="finalOut" style="font-size:15px">&mdash;</div></div>
+    </div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step 8-Mark Solutions</p>
+    <h2>Zero skipped algebra — every single step explained!</h2>
+    <p class="muted">The steps below match whichever scenario you selected in <strong>02 Explore</strong>.</p>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common 8-Mark Exam Traps</p>
+    <h2>Save full marks by dodging these 3 traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Labelling 30&deg; &amp; 60&deg; Backwards</div>
+      <p class="q-prompt">When a tower&rsquo;s shadow grows by <code>40 m</code> as the Sun drops from <code>60&deg;</code> to <code>30&deg;</code>, which angle sits <strong>closer</strong> to the tower foot?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">60&deg; sits CLOSER (inner corner); 30&deg; sits FARTHER (outer corner)!</button>
+        <button type="button" data-ok="false">30&deg; sits closer to the tower foot</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Cable Tower Height Trap</div>
+      <p class="q-prompt">From the roof of a <strong>7 m</strong> building, elevation to a cable tower top is <code>60&deg;</code> and depression to its foot is <code>45&deg;</code>. The top triangle gives <code>x = 7&radic;3 m</code>. Is <code>7&radic;3 m</code> the full tower height?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">Yes — x is the whole tower</button>
+        <button type="button" data-ok="true">No! x is ONLY the part ABOVE the 7 m roof! Full height = 7 + 7&radic;3 = 7(&radic;3 + 1) m!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; √3 × √3 Arithmetic Slip</div>
+      <p class="q-prompt">In the shadow problem, we substitute <code>h = x&radic;3</code> into <code>x + 40 = h&radic;3</code>. What does <code>(x&radic;3) &times; &radic;3</code> equal?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">3x (because &radic;3 &times; &radic;3 = 3!)</button>
+        <button type="button" data-ok="false">x&radic;6</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; 8-Mark Proof Shuffle Game + Quick Checks</p>
+    <h2 id="orderHeading">Order the 8-Mark Solution Steps!</h2>
+    <p class="muted">Tap the shuffled steps in exact logical order. Master all <strong>3 classic 8-mark problems</strong>!</p>
+
+    <div class="game-stats" aria-live="polite">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 3</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+      <span class="stat-pill" id="stepProgressPill">Step: 0 / 5</span>
+    </div>
+    <div class="btn-row" id="orderPicker">
+      <button type="button" data-order="shadow" class="active-tab">Shadow (60&deg;&rarr;30&deg;)</button>
+      <button type="button" data-order="tower">Building + Tower</button>
+      <button type="button" data-order="poles">2 Equal Poles</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="randomOrderBtn" class="primary">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
+      <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
+    </div>
+    <div class="story-box" id="orderGoal" aria-live="polite" style="font-size:13.5px"></div>
+    <h3>Your Solution so far:</h3>
+    <div class="order-slots" id="orderSlots"></div>
+    <h3>Tap the NEXT logical step:</h3>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb" role="status"></div>
+
+    <hr class="divider">
+
+    <h3>Quick 3-Question Numerical Check</h3>
+    <div class="q-card">
+      <div class="q-tag">Check 1 &bull; Shadow Problem</div>
+      <p class="q-prompt">A tower&rsquo;s shadow increases by <strong>40 m</strong> when the Sun drops from <code>60&deg;</code> to <code>30&deg;</code>. What is the shorter shadow length <code>x</code> (m)?</p>
+      <div class="ans-row"><input id="q1In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="1">Check</button></div>
+      <div class="fb" id="q1Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 2 &bull; Lighthouse Boat Distance</div>
+      <p class="q-prompt">From a <strong>75 m</strong> lighthouse, Boat A has angle of depression <code>45&deg;</code>. How far is Boat A from the lighthouse base (m)?</p>
+      <div class="ans-row"><input id="q2In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="2">Check</button></div>
+      <div class="fb" id="q2Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 3 &bull; Equal Poles on 80 m Road</div>
+      <p class="q-prompt">Two equal poles stand on opposite sides of an <strong>80 m</strong> road. From a point on the road, their angles of elevation are <code>60&deg;</code> and <code>30&deg;</code>. How far is the point from the <strong>closer (60&deg;)</strong> pole (m)?</p>
+      <div class="ans-row"><input id="q3In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="3">Check</button></div>
+      <div class="fb" id="q3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../heights-and-distances/">&larr; Part A: Single Triangle</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === '45'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>EXACTLY RIGHT!</strong> Looking straighter down (<strong>45&deg;</strong>) means the boat is <strong>CLOSER</strong>; a flatter gaze (<strong>30&deg;</strong>) reaches much farther out to sea! Always put the bigger angle on the inside corner.';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Picture looking down from a balcony!</strong> Straight down at your neighbour’s bike is a steep angle (60&deg;–75&deg;). Far down the street is a small flat angle (20&deg;–30&deg;). So <strong>45&deg; is closer</strong>!';
+    }
+  });
+
+  // ---------- 4 Scenarios Data ----------
+  const SCEN = {
+    shadow: {
+      desc: '<strong>Shadow Problem:</strong> A tower’s shadow is <strong>40 m longer</strong> when the Sun’s altitude is <code>30&deg;</code> than when it is <code>60&deg;</code>. Find tower height <code>h</code>.',
+      t1Eq: 'tan 60° = h / x  ⇒  h = x√3',
+      t2Eq: 'tan 30° = h / (x + 40)',
+      final: 'x = 20 m, h = 20√3 ≈ 34.64 m',
+      steps: [
+        { m: 'Let tower height = h and shorter shadow (at 60°) = x.', w: 'Then the longer shadow (at 30°) is simply x + 40.' },
+        { m: 'In Triangle 1 (60°): tan 60° = h / x  ⇒  √3 = h / x  ⇒  h = x√3 ...(1)', w: 'Solving the smaller inner triangle first gives a clean expression for h.' },
+        { m: 'In Triangle 2 (30°): tan 30° = h / (x + 40)  ⇒  1/√3 = h / (x + 40)', w: 'Use the FULL base (x + 40), never just 40 alone!' },
+        { m: 'Cross-multiply: x + 40 = h√3. Plug (1) h = x√3 → x + 40 = (x√3)√3 = 3x', w: 'Remember √3 × √3 = 3 — the square root disappears!' },
+        { m: '3x − x = 40  ⇒  2x = 40  ⇒  x = 20 m  ⇒  h = 20√3 ≈ 34.64 m', w: 'Plug x = 20 back into (1) to get tower height h!', final: true }
+      ]
+    },
+    ships: {
+      desc: '<strong>Two Ships Behind a Lighthouse:</strong> From a <strong>75 m</strong> lighthouse, angles of depression of two ships behind each other are <code>45&deg;</code> and <code>30&deg;</code>. Find the gap between the ships.',
+      t1Eq: 'tan 45° = 75 / d₁  ⇒  d₁ = 75 m',
+      t2Eq: 'tan 30° = 75 / d₂  ⇒  d₂ = 75√3 m',
+      final: 'Gap = 75(√3 − 1) ≈ 54.90 m',
+      steps: [
+        { m: 'By Z-angles, ground angles are 45° (closer Ship A) and 30° (farther Ship B).', w: 'Steeper angle (45°) always belongs to the closer ship!' },
+        { m: 'Triangle 1 (Ship A, 45°): tan 45° = 75 / d₁  ⇒  1 = 75 / d₁  ⇒  d₁ = 75 m', w: 'Easy! At 45°, distance = height.' },
+        { m: 'Triangle 2 (Ship B, 30°): tan 30° = 75 / d₂  ⇒  1/√3 = 75 / d₂  ⇒  d₂ = 75√3 m', w: 'Cross-multiply to isolate d₂ cleanly.' },
+        { m: 'Distance between ships = d₂ − d₁ = 75√3 − 75 = 75(√3 − 1) m', w: 'Factor out 75 for the neat textbook form.' },
+        { m: 'Using √3 ≈ 1.732:  75 × 0.732 ≈ 54.90 m', w: 'Exact form 75(√3 − 1) m earns full marks; decimal confirms reasonableness!', final: true }
+      ]
+    },
+    tower: {
+      desc: '<strong>Building &amp; Cable Tower:</strong> From the top of a <strong>7 m</strong> building, angle of elevation to a tower top is <code>60&deg;</code> and angle of depression to its foot is <code>45&deg;</code>. Find full tower height.',
+      t1Eq: 'tan 45° = 7 / d  ⇒  d = 7 m',
+      t2Eq: 'tan 60° = x / 7  ⇒  x = 7√3 m',
+      final: 'Tower = 7(√3 + 1) ≈ 19.12 m',
+      steps: [
+        { m: 'Draw a horizontal line across from the 7 m roof to split the tower into 7 m (below) + x (above).', w: 'Both right triangles share this exact horizontal gap d between the building and tower!' },
+        { m: 'Triangle 1 (Bottom, 45° depression): tan 45° = 7 / d  ⇒  d = 7 m', w: 'By Z-angle, the depression angle 45° transfers straight to the base!' },
+        { m: 'Triangle 2 (Top, 60° elevation): tan 60° = x / d = x / 7  ⇒  x = 7√3 m', w: 'Plug d = 7 into the upper triangle to find the extra height x above the roof.' },
+        { m: 'FULL tower height = 7 + x = 7 + 7√3 = 7(√3 + 1) m ≈ 19.12 m', w: 'Never stop at x — always add the 7 m building height!', final: true }
+      ]
+    },
+    poles: {
+      desc: '<strong>Two Equal Poles (80 m Road):</strong> Two poles of equal height <code>h</code> stand across an <strong>80 m</strong> wide road. From a point on the road between them, elevations are <code>60&deg;</code> and <code>30&deg;</code>. Find <code>h</code> and distances.',
+      t1Eq: 'tan 60° = h / x  ⇒  h = x√3',
+      t2Eq: 'tan 30° = h / (80 − x)',
+      final: 'x = 20 m, 60 m; h = 20√3 ≈ 34.64 m',
+      steps: [
+        { m: 'Let the point be x m from the closer (60°) pole → (80 − x) m from the 30° pole.', w: 'Because the total road width is 80 m, the two pieces add to 80.' },
+        { m: 'Triangle 1 (60°): tan 60° = h / x  ⇒  h = x√3 ...(1)', w: 'Both poles share the exact same height h!' },
+        { m: 'Triangle 2 (30°): tan 30° = h / (80 − x)  ⇒  h = (80 − x) / √3 ...(2)', w: 'Set (1) equal to (2) since both equal h!' },
+        { m: 'x√3 = (80 − x) / √3  ⇒  3x = 80 − x  ⇒  4x = 80  ⇒  x = 20 m', w: 'Multiplying by √3 removes the fraction instantly (√3 × √3 = 3)!' },
+        { m: 'Distances: 20 m & 60 m;  Height h = 20√3 ≈ 34.64 m', w: 'Check: 20 + 60 = 80 m ✓ and 60/√3 = 20√3 ✓!', final: true }
+      ]
+    }
+  };
+
+  let curSc = 'shadow', focus = 'both', dShown = 1;
+
+  function drawDouble(){
+    const svg = $('dtSvg');
+    svg.innerHTML = '';
+    const op1 = focus === 't2' ? 0.2 : 1;
+    const op2 = focus === 't1' ? 0.2 : 1;
+    const gy = 250;
+
+    // Ground line
+    svg.appendChild(svgEl('line', { x1: 35, y1: gy, x2: 525, y2: gy, stroke: '#6c8bb0', 'stroke-width': 2.5 }));
+
+    if(curSc === 'shadow' || curSc === 'ships'){
+      const tx = 445, ty = 78, x1 = 315, x2 = 100;
+      // Triangle 2 (outer cyan)
+      const g2 = svgEl('g', { opacity: op2 });
+      g2.appendChild(svgEl('polygon', { points: `${x2},${gy} ${tx},${gy} ${tx},${ty}`, fill: 'rgba(56,217,255,.12)' }));
+      g2.appendChild(svgEl('line', { x1: x2, y1: gy, x2: tx, y2: ty, stroke: '#38d9ff', 'stroke-width': 3 }));
+      g2.appendChild(svgEl('text', { x: x2 + 28, y: gy - 8, fill: '#38d9ff', 'font-size': 12.5, 'font-weight': 800 }, '30°'));
+      g2.appendChild(svgEl('text', { x: (x2 + x1) / 2, y: gy + 22, fill: '#38d9ff', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, curSc === 'shadow' ? '40 m' : 'Gap = d₂ − d₁'));
+      svg.appendChild(g2);
+
+      // Triangle 1 (inner amber)
+      const g1 = svgEl('g', { opacity: op1 });
+      g1.appendChild(svgEl('polygon', { points: `${x1},${gy} ${tx},${gy} ${tx},${ty}`, fill: 'rgba(255,198,66,.18)' }));
+      g1.appendChild(svgEl('line', { x1: x1, y1: gy, x2: tx, y2: ty, stroke: '#ffc642', 'stroke-width': 3.2 }));
+      g1.appendChild(svgEl('text', { x: x1 + 22, y: gy - 10, fill: '#ffc642', 'font-size': 12.5, 'font-weight': 800 }, curSc === 'shadow' ? '60°' : '45°'));
+      g1.appendChild(svgEl('text', { x: (x1 + tx) / 2, y: gy + 22, fill: '#ffc642', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, curSc === 'shadow' ? 'x' : 'd₁ = 75 m'));
+      svg.appendChild(g1);
+
+      // Tower (shared)
+      svg.appendChild(svgEl('rect', { x: tx, y: ty, width: 16, height: gy - ty, fill: 'rgba(52,211,153,.24)', stroke: '#34d399', 'stroke-width': 2.5, rx: 3 }));
+      svg.appendChild(svgEl('path', { d: `M${tx - 12},${gy} L${tx - 12},${gy - 12} L${tx},${gy - 12}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: tx + 24, y: (gy + ty) / 2 + 4, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800 }, curSc === 'shadow' ? 'h' : '75 m'));
+      if(curSc === 'ships'){
+        svg.appendChild(svgEl('line', { x1: x2, y1: ty, x2: tx, y2: ty, stroke: '#fb7185', 'stroke-dasharray': '5 4', 'stroke-width': 1.8 }));
+        svg.appendChild(svgEl('text', { x: x2 + 10, y: ty - 8, fill: '#fda4af', 'font-size': 11, 'font-weight': 700 }, 'Horizontal (Z-angles: 30° & 45°)'));
+      }
+      svg.appendChild(svgEl('circle', { cx: x1, cy: gy, r: 5, fill: '#ffc642' }));
+      svg.appendChild(svgEl('circle', { cx: x2, cy: gy, r: 5, fill: '#38d9ff' }));
+      svg.appendChild(svgEl('text', { x: x1, y: gy + 38, fill: '#ffe08a', 'font-size': 11.5, 'font-weight': 700, 'text-anchor': 'middle' }, curSc === 'shadow' ? '60° point' : 'Ship A'));
+      svg.appendChild(svgEl('text', { x: x2, y: gy + 38, fill: '#7dd3fc', 'font-size': 11.5, 'font-weight': 700, 'text-anchor': 'middle' }, curSc === 'shadow' ? '30° point' : 'Ship B'));
+    } else if(curSc === 'tower'){
+      const bx = 135, tx = 365, roofY = 175, topY = 58;
+      // Shared horizontal line
+      svg.appendChild(svgEl('line', { x1: bx, y1: roofY, x2: tx, y2: roofY, stroke: '#f4f8ff', 'stroke-dasharray': '6 4', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: (bx + tx) / 2, y: roofY + 18, fill: '#dce8f8', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'd = 7 m (shared!)'));
+
+      // Triangle 1 (bottom depression 45°)
+      const g1 = svgEl('g', { opacity: op1 });
+      g1.appendChild(svgEl('polygon', { points: `${bx},${roofY} ${tx},${roofY} ${tx},${gy}`, fill: 'rgba(255,198,66,.18)' }));
+      g1.appendChild(svgEl('line', { x1: bx, y1: roofY, x2: tx, y2: gy, stroke: '#ffc642', 'stroke-width': 3 }));
+      g1.appendChild(svgEl('text', { x: bx + 42, y: roofY + 18, fill: '#ffc642', 'font-size': 12, 'font-weight': 800 }, '45°'));
+      g1.appendChild(svgEl('text', { x: tx + 24, y: (roofY + gy) / 2 + 4, fill: '#ffe08a', 'font-size': 12, 'font-weight': 800 }, '7 m'));
+      svg.appendChild(g1);
+
+      // Triangle 2 (top elevation 60°)
+      const g2 = svgEl('g', { opacity: op2 });
+      g2.appendChild(svgEl('polygon', { points: `${bx},${roofY} ${tx},${roofY} ${tx},${topY}`, fill: 'rgba(56,217,255,.15)' }));
+      g2.appendChild(svgEl('line', { x1: bx, y1: roofY, x2: tx, y2: topY, stroke: '#38d9ff', 'stroke-width': 3 }));
+      g2.appendChild(svgEl('text', { x: bx + 38, y: roofY - 12, fill: '#38d9ff', 'font-size': 12, 'font-weight': 800 }, '60°'));
+      g2.appendChild(svgEl('text', { x: tx + 24, y: (roofY + topY) / 2 + 4, fill: '#7dd3fc', 'font-size': 12.5, 'font-weight': 800 }, 'x = 7√3'));
+      svg.appendChild(g2);
+
+      // Building & Tower
+      svg.appendChild(svgEl('rect', { x: bx - 18, y: roofY, width: 18, height: gy - roofY, fill: 'rgba(255,198,66,.22)', stroke: '#ffc642', 'stroke-width': 2.5, rx: 2 }));
+      svg.appendChild(svgEl('text', { x: bx - 26, y: (roofY + gy) / 2 + 4, fill: '#ffe08a', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'end' }, '7 m'));
+      svg.appendChild(svgEl('rect', { x: tx, y: topY, width: 16, height: gy - topY, fill: 'rgba(52,211,153,.2)', stroke: '#34d399', 'stroke-width': 2.5, rx: 2 }));
+      svg.appendChild(svgEl('circle', { cx: bx, cy: roofY, r: 5, fill: '#f4f8ff' }));
+    } else {
+      // 2 equal poles across 80m road
+      const p1x = 120, p2x = 440, ptX = 200, topY = 98;
+      // Triangle 1 (closer 60° pole)
+      const g1 = svgEl('g', { opacity: op1 });
+      g1.appendChild(svgEl('polygon', { points: `${ptX},${gy} ${p1x},${gy} ${p1x},${topY}`, fill: 'rgba(255,198,66,.18)' }));
+      g1.appendChild(svgEl('line', { x1: ptX, y1: gy, x2: p1x, y2: topY, stroke: '#ffc642', 'stroke-width': 3 }));
+      g1.appendChild(svgEl('text', { x: ptX - 28, y: gy - 10, fill: '#ffc642', 'font-size': 12.5, 'font-weight': 800 }, '60°'));
+      g1.appendChild(svgEl('text', { x: (p1x + ptX) / 2, y: gy + 22, fill: '#ffe08a', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'x = 20 m'));
+      svg.appendChild(g1);
+
+      // Triangle 2 (farther 30° pole)
+      const g2 = svgEl('g', { opacity: op2 });
+      g2.appendChild(svgEl('polygon', { points: `${ptX},${gy} ${p2x},${gy} ${p2x},${topY}`, fill: 'rgba(56,217,255,.15)' }));
+      g2.appendChild(svgEl('line', { x1: ptX, y1: gy, x2: p2x, y2: topY, stroke: '#38d9ff', 'stroke-width': 3 }));
+      g2.appendChild(svgEl('text', { x: ptX + 26, y: gy - 10, fill: '#38d9ff', 'font-size': 12.5, 'font-weight': 800 }, '30°'));
+      g2.appendChild(svgEl('text', { x: (ptX + p2x) / 2, y: gy + 22, fill: '#7dd3fc', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, '80 − x = 60 m'));
+      svg.appendChild(g2);
+
+      // Poles
+      svg.appendChild(svgEl('rect', { x: p1x - 10, y: topY, width: 10, height: gy - topY, fill: 'rgba(52,211,153,.28)', stroke: '#34d399', 'stroke-width': 2.5, rx: 2 }));
+      svg.appendChild(svgEl('rect', { x: p2x, y: topY, width: 10, height: gy - topY, fill: 'rgba(52,211,153,.28)', stroke: '#34d399', 'stroke-width': 2.5, rx: 2 }));
+      svg.appendChild(svgEl('text', { x: p1x - 18, y: (topY + gy) / 2 + 4, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'end' }, 'h'));
+      svg.appendChild(svgEl('text', { x: p2x + 18, y: (topY + gy) / 2 + 4, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800 }, 'h'));
+      svg.appendChild(svgEl('circle', { cx: ptX, cy: gy, r: 5.5, fill: '#f4f8ff', stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: 280, y: gy + 40, fill: '#a9bed8', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'Total road width = 80 m'));
+    }
+  }
+
+  function renderScenario(resetSteps = false){
+    const sc = SCEN[curSc];
+    $('scenDesc').innerHTML = sc.desc;
+    $('t1Eq').textContent = sc.t1Eq;
+    $('t2Eq').textContent = sc.t2Eq;
+    $('finalOut').textContent = sc.final;
+    drawDouble();
+    if(resetSteps) dShown = 1;
+    renderSteps();
+  }
+  function renderSteps(){
+    const list = SCEN[curSc].steps;
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'Full 8-mark solution shown!' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+
+  $('scenBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sc]'); if(!b) return;
+    curSc = b.dataset.sc; focus = 'both';
+    document.querySelectorAll('#scenBtns button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    document.querySelectorAll('#focusBtns button').forEach(x => x.classList.remove('active-tab'));
+    document.querySelector('#focusBtns button[data-focus="both"]').classList.add('active-tab');
+    renderScenario(true);
+  });
+  $('focusBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-focus]'); if(!b) return;
+    focus = b.dataset.focus;
+    document.querySelectorAll('#focusBtns button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    drawDouble();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < SCEN[curSc].steps.length){ dShown++; renderSteps(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = SCEN[curSc].steps.length; renderSteps(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderSteps(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Spot on!</strong> Closer to the tower = steeper angle (<code>60°</code>); farther away = flatter angle (<code>30°</code>)!',
+      no: '<strong>Careful!</strong> Walking closer tilts your head higher — so <strong>60°</strong> is always closer to the tower foot!'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> Always add the <code>7 m</code> building height: <code>7 + 7√3 = 7(√3 + 1) ≈ 19.12 m</code>!',
+      no: '<strong>Switch to Building &amp; Cable Tower in Lab 2!</strong> Notice <code>x</code> only measures the piece ABOVE the roof — add <strong>7 m</strong> for the full tower!'
+    },
+    t3: {
+      ok: '<strong>Correct!</strong> <code>√3 × √3 = 3</code>, so <code>(x√3)√3 = 3x</code>! That clears the square root immediately.',
+      no: '<strong>Remember:</strong> <code>√3 × √3 = √9 = 3</code>! So <code>(x√3) × √3 = 3x</code>.'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Proof Shuffle Game ----------
+  const ORDER_SETS = {
+    shadow: {
+      label: 'Shadow (60°→30°)',
+      start: 'Tower shadow grows 40 m (60° → 30°); shorter shadow = x.',
+      goal: 'Find shorter shadow x and tower height h.',
+      steps: [
+        'In 60° triangle: tan 60° = h / x ⇒ h = x√3.',
+        'In 30° triangle: tan 30° = h / (x + 40).',
+        'Substitute h = x√3: x + 40 = (x√3)√3 = 3x.',
+        'Solve for x: 2x = 40 ⇒ x = 20 m.',
+        'Therefore, tower height h = 20√3 ≈ 34.64 m!'
+      ],
+      hints: [
+        'Start with the smaller 60° triangle to write h in terms of x.',
+        'Write the tan 30° equation using the FULL base (x + 40).',
+        'Replace h with x√3 and multiply √3 × √3 = 3.',
+        'Subtract x from both sides to find x.',
+        'Plug x = 20 back in to state tower height h!'
+      ]
+    },
+    tower: {
+      label: 'Building + Tower',
+      start: '7 m building; 60° up to tower top, 45° down to foot.',
+      goal: 'Find FULL cable tower height.',
+      steps: [
+        'Split tower into 7 m (lower) + x (above roof); gap = d.',
+        'Lower 45° triangle: tan 45° = 7 / d ⇒ d = 7 m.',
+        'Upper 60° triangle: tan 60° = x / 7 ⇒ x = 7√3 m.',
+        'Add building height: Full tower = 7 + 7√3 = 7(√3 + 1) m!'
+      ],
+      hints: [
+        'First label the shared horizontal gap d and upper piece x.',
+        'Solve the 45° bottom triangle to get d = 7 m.',
+        'Plug d = 7 m into the 60° top triangle to get x.',
+        'Add 7 m to x for the full tower height!'
+      ]
+    },
+    poles: {
+      label: '2 Equal Poles',
+      start: 'Road = 80 m; equal poles h seen at 60° & 30°.',
+      goal: 'Find distances x, (80 − x) and height h.',
+      steps: [
+        'Let point be x m from 60° pole and (80 − x) m from 30° pole.',
+        'From 60° triangle: h = x√3.',
+        'From 30° triangle: h = (80 − x) / √3.',
+        'Equate h: x√3 = (80 − x) / √3 ⇒ 3x = 80 − x ⇒ x = 20 m.',
+        'Therefore, distances are 20 m & 60 m; height h = 20√3 m!'
+      ],
+      hints: [
+        'Split the 80 m road into x and (80 − x).',
+        'Write h from the closer 60° triangle.',
+        'Write h from the farther 30° triangle.',
+        'Set both h expressions equal and solve for x.',
+        'State both distances and height h!'
+      ]
+    }
+  };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
+  let orderKey = 'shadow', orderPicked = [], orderShuffled = [], streak = 0, hintedIdx = -1;
+  const mastered = new Set();
+
+  function shuffle(arr){
+    const a = arr.map((text, idx) => ({ text, idx }));
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if(a.every((x, i) => x.idx === i) && a.length > 1) [a[0], a[1]] = [a[1], a[0]];
+    return a;
+  }
+  function updateOrderStats(){
+    const total = ORDER_SETS[orderKey].steps.length;
+    $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`;
+    $('streakPill').textContent = `Streak: ${streak}`;
+    $('stepProgressPill').textContent = `Step: ${orderPicked.length} / ${total}`;
+    document.querySelectorAll('#orderPicker button[data-order]').forEach(btn => {
+      const k = btn.dataset.order;
+      btn.classList.toggle('active-tab', k === orderKey);
+      btn.innerHTML = mastered.has(k) ? `${ORDER_SETS[k].label}<span class="done-mark" aria-label="mastered">&#10003;</span>` : ORDER_SETS[k].label;
+    });
+  }
+  function startOrder(key){
+    orderKey = key; orderPicked = []; hintedIdx = -1;
+    const set = ORDER_SETS[key];
+    orderShuffled = shuffle(set.steps);
+    $('orderHeading').textContent = `Build 8m Solution: ${set.label}`;
+    $('orderGoal').innerHTML = `<strong>Given:</strong> ${set.start}<br><strong>Find:</strong> ${set.goal}`;
+    $('orderFb').className = 'fb';
+    renderOrder();
+  }
+  function renderOrder(){
+    const steps = ORDER_SETS[orderKey].steps;
+    $('orderSlots').innerHTML = Array.from({ length: steps.length }, (_, i) => {
+      const text = orderPicked[i];
+      return `<div class="slot ${text ? 'filled' : ''}"><span class="num">${i + 1}.</span><span>${text || 'Tap the next logical step below…'}</span></div>`;
+    }).join('');
+    $('orderPool').innerHTML = orderShuffled.map(item => {
+      const used = orderPicked.includes(item.text);
+      const cls = ['pool-btn', used ? 'used' : '', (!used && item.idx === hintedIdx) ? 'hinted' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-idx="${item.idx}">${item.text}</button>`;
+    }).join('');
+    updateOrderStats();
+  }
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-idx]'); if(!b) return;
+    const expected = orderPicked.length, chosen = Number(b.dataset.idx);
+    const set = ORDER_SETS[orderKey], fb = $('orderFb');
+    if(chosen === expected){
+      hintedIdx = -1; orderPicked.push(set.steps[chosen]); streak++; renderOrder();
+      if(orderPicked.length === set.steps.length){
+        mastered.add(orderKey); updateOrderStats();
+        fb.className = 'fb show';
+        fb.innerHTML = mastered.size === ORDER_KEYS.length
+          ? '<strong>ALL 3 EIGHT-MARK PROBLEMS MASTERED!</strong> You are ready to score 8/8 in Section IV!'
+          : `<strong>PERFECT ${set.label} SOLUTION!</strong> Try another problem above or tap <strong>Random Challenge</strong>!`;
+      } else {
+        fb.className = 'fb info show';
+        fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}). What comes next?`;
+      }
+    } else {
+      streak = 0; updateOrderStats();
+      fb.className = 'fb warn show';
+      fb.textContent = `Almost there! For Step ${expected + 1}: ${set.hints[expected]}`;
+    }
+  });
+  $('orderPicker').addEventListener('click', e => {
+    const b = e.target.closest('button[data-order]'); if(!b) return;
+    startOrder(b.dataset.order);
+  });
+  $('randomOrderBtn').addEventListener('click', () => {
+    const rem = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k));
+    const pool = rem.length ? rem : ORDER_KEYS.filter(k => k !== orderKey);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    startOrder(next);
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.textContent = `Random challenge loaded: ${ORDER_SETS[next].label}!`;
+  });
+  $('hintOrderBtn').addEventListener('click', () => {
+    const set = ORDER_SETS[orderKey], expected = orderPicked.length;
+    if(expected >= set.steps.length) return;
+    hintedIdx = expected; renderOrder();
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.innerHTML = `<strong>Hint for Step ${expected + 1}:</strong> ${set.hints[expected]} (Look for the glowing amber card!)`;
+  });
+  $('resetOrderBtn').addEventListener('click', () => startOrder(orderKey));
+
+  // ---------- Quick 3 Numerical Checks ----------
+  const NUM_Q = {
+    1: { ans: 20, ok: '<strong>Correct!</strong> <code>3x − x = 40 → 2x = 40 → x = 20 m</code>!', no: 'Use <code>x + 40 = 3x → 2x = 40</code>!' },
+    2: { ans: 75, ok: '<strong>Yes!</strong> Since <code>tan 45° = 1</code>, <code>d₁ = 75 / 1 = 75 m</code>!', no: 'Remember <code>tan 45° = 1</code>, so distance equals lighthouse height!' },
+    3: { ans: 20, ok: '<strong>Spot on!</strong> <code>3x = 80 − x → 4x = 80 → x = 20 m</code>!', no: 'Equate <code>x√3 = (80 − x)/√3 → 3x = 80 − x</code>!' }
+  };
+  document.querySelectorAll('button[data-chk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.chk, val = Number($(`q${id}In`).value.trim());
+      const fb = $(`q${id}Fb`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === NUM_Q[id].ans;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? NUM_Q[id].ok : NUM_Q[id].no;
+    });
+  });
+
+  // Init
+  renderScenario(true);
+  startOrder('shadow');
+})();
+</script>
+</body>
+</html>
