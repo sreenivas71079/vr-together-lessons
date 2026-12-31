@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Ccircle cx='32' cy='28' r='16' fill='none' stroke='%2338d9ff' stroke-width='4'/%3E%3Cline x1='8' y1='44' x2='56' y2='44' stroke='%23ffc642' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='28' x2='32' y2='44' stroke='%2334d399' stroke-width='3'/%3E%3Ccircle cx='32' cy='44' r='4.5' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Circles Lab — Tangents &amp; 90&deg; Radius · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:16px;padding:10px;margin:12px 0;
+  }
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:330px}
+
+  .slider-box{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;margin:10px 0;
+  }
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .input-row input{
+    width:90px;min-height:44px;padding:8px 10px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;text-align:center;
+  }
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:16.5px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:15px;font-weight:700;margin:4px 0 6px;word-break:break-word}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 10 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Circles Alive: Tangents &amp; the 90&deg; Secret</h1>
+    <p class="lead">Forget dry definitions! Slide a <strong>bicycle wheel over a flat road</strong>, spin the radius to feel <strong>why the tangent hits at exactly 90&deg;</strong>, and crack tangent-length problems with Pythagoras.</p>
+    <div class="companion-strip">
+      <span>Ready for Equal Tangents (PA = PB), Concentric Chords &amp; the Proof Shuffle Game?</span>
+      <a href="../circle-theorems/">Open Part B: Circle Theorems Lab &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any theorem: imagine a bicycle wheel on a flat road</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> When a perfectly round bicycle tyre rests on a flat straight road, <em>at how many points</em> does the tyre touch the road?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="one">Exactly 1 point (a Tangent!)</button>
+      <button type="button" data-p="two">Always 2 points like a slice through the wheel</button>
+      <button type="button" data-p="zero">0 points — it hovers above the road</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: shortest path from the center to the road</h3>
+    <p class="muted">From the hub (center <code>O</code>) of the wheel, you tie strings to different spots on the flat road: one straight down to touch point <code>P</code>, and others slanted off to the side at <code>Q</code>. Which string is the <strong>shortest</strong>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="op">Straight down to contact point P (makes 90&deg; with the road!)</button>
+      <button type="button" data-p="oq">A slanted string to side point Q</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 3 Interactive Visual Labs</p>
+    <h2>1. Slide the road: Secant &rarr; Tangent &rarr; No Touch</h2>
+    <p class="muted">Watch the <strong>two red/cyan crossing dots</strong> move closer and closer until they <strong>snap into ONE glowing green point</strong> — that magical moment is a <strong>Tangent</strong>!</p>
+
+    <div class="svg-wrap">
+      <svg id="roadSvg" viewBox="0 0 560 280" role="img" aria-label="Interactive circle and sliding line showing secant, tangent, and non-intersecting line"></svg>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head">
+        <span>Distance of line from center O (circle radius = 5.0 cm)</span>
+        <span class="val" id="roadDistLabel">3.0 cm</span>
+      </div>
+      <input id="roadSlider" type="range" min="0" max="70" value="30" step="1" aria-label="Line distance from center">
+      <div class="btn-row">
+        <button type="button" data-road="25">Secant (2 pts)</button>
+        <button type="button" data-road="50" class="amber">Snap to Tangent (1 pt!)</button>
+        <button type="button" data-road="66">No Touch (0 pts)</button>
+      </div>
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat cyan" id="roadTypeCard"><div class="k">Line Type</div><div class="v" id="roadType">Secant</div></div>
+      <div class="stat amber"><div class="k">Touch / Cross Points</div><div class="v" id="roadPts">2 points</div></div>
+      <div class="stat green"><div class="k">Real-Life Picture</div><div class="v" id="roadReal" style="font-family:inherit;font-size:14.5px">Wire slicing a bangle</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <h2>2. Feel WHY Radius &perp; Tangent (Always 90&deg;!)</h2>
+    <p class="muted">Spin contact point <strong>P</strong> anywhere around the circle AND slide point <strong>Q</strong> along the tangent line. Watch how <strong>OQ is ALWAYS longer than OP</strong> — proving <code>OP</code> is the shortest (perpendicular) line!</p>
+
+    <div class="svg-wrap">
+      <svg id="perpSvg" viewBox="0 0 560 310" role="img" aria-label="Rotating tangent line showing constant 90-degree angle with radius and OQ always longer than OP"></svg>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head"><span>Spin contact point P around the circle</span><span class="val" id="angleLabel">90&deg;</span></div>
+      <input id="angleSlider" type="range" min="0" max="360" value="90" step="1" aria-label="Contact point angle">
+      <div class="slider-head" style="margin-top:8px"><span>Slide side point Q away from P on the tangent</span><span class="val" id="qLabel">4.0 cm</span></div>
+      <input id="qSlider" type="range" min="-60" max="60" value="40" step="1" aria-label="Side point Q offset">
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat green"><div class="k">OP (Radius)</div><div class="v">5.00 cm</div></div>
+      <div class="stat amber"><div class="k">OQ (Any Other Point)</div><div class="v" id="oqDist">6.40 cm</div></div>
+      <div class="stat cyan"><div class="k">Which Is Shorter?</div><div class="v" id="shorterMsg" style="font-family:inherit;font-size:14.5px">OP &lt; OQ &rArr; 90&deg; &check;</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <h2>3. The Secret Right Triangle: Find Tangent Length PQ</h2>
+    <p class="muted"><strong>Exam shortcut:</strong> The moment you see a tangent, draw the <strong>90&deg; corner at the circle</strong>. Now <code>OP</code> (center to outside point) is ALWAYS the <strong>hypotenuse</strong>!</p>
+
+    <div class="btn-row" id="triPresets">
+      <button type="button" data-r="5" data-op="13" class="preset-active">r=5, OP=13</button>
+      <button type="button" data-r="7" data-op="25">r=7, OP=25</button>
+      <button type="button" data-r="3" data-op="5">r=3, OP=5</button>
+      <button type="button" data-r="6" data-op="10">r=6, OP=10</button>
+    </div>
+
+    <div class="input-row">
+      <label for="inR" class="muted" style="font-weight:700">r (cm) =</label>
+      <input id="inR" type="number" value="5" min="1" max="100" step="0.5" inputmode="decimal">
+      <label for="inOP" class="muted" style="font-weight:700">OP (cm) =</label>
+      <input id="inOP" type="number" value="13" min="2" max="200" step="0.5" inputmode="decimal">
+      <button type="button" id="calcTriBtn" class="primary">Solve PQ</button>
+    </div>
+    <div class="fb warn" id="triErr" role="alert"></div>
+
+    <div class="svg-wrap">
+      <svg id="pythSvg" viewBox="0 0 560 270" role="img" aria-label="Right triangle OQP with 90-degree angle at Q on circle"></svg>
+    </div>
+    <div class="grid-stats">
+      <div class="stat green"><div class="k">Radius OQ</div><div class="v" id="outR">5 cm</div></div>
+      <div class="stat amber"><div class="k">Hypotenuse OP</div><div class="v" id="outOP">13 cm</div></div>
+      <div class="stat cyan"><div class="k">Tangent Length PQ</div><div class="v" id="outPQ">12 cm</div></div>
+    </div>
+    <p class="muted" id="pythSteps" style="font-family:var(--mono);color:var(--text);font-size:14px;text-align:center"></p>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Theorems with WHY?</p>
+    <h2>Read the simple human story behind each rule</h2>
+
+    <div class="btn-row" id="discTabs" role="tablist">
+      <button type="button" role="tab" data-tab="t101" class="active-tab">Part 1 &bull; Why Tangent &perp; Radius (Thm 10.1)</button>
+      <button type="button" role="tab" data-tab="counts">Part 1 &bull; Tangent Count Rules (1m)</button>
+      <button type="button" role="tab" data-tab="pyth">Part 2 &bull; Finding PQ (2m/4m)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 classic Circles traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Which Side Is the Hypotenuse?</div>
+      <p class="q-prompt">A tangent <code>PQ</code> meets a circle of radius <code>5 cm</code> at <code>Q</code>. Point <code>P</code> is <code>13 cm</code> from center <code>O</code>. Aadi writes <code>PQ&sup2; = 13&sup2; + 5&sup2;</code>. What went wrong?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">The 90&deg; angle is at Q (on the circle!), so OP (13) is the hypotenuse &mdash; subtract: PQ&sup2; = 13&sup2; &minus; 5&sup2; = 144 &rarr; PQ = 12 cm!</button>
+        <button type="button" data-ok="false">Nothing — always add the two given numbers</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Maximum Parallel Tangents</div>
+      <p class="q-prompt">How many tangents can a circle have that are <strong>parallel to a given secant line</strong>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="true">At most 2 — one touching the top edge, one touching the opposite bottom edge!</button>
+        <button type="button" data-ok="false">Infinitely many parallel tangents</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Tangents from Inside the Circle</div>
+      <p class="q-prompt">If point <code>P</code> lies strictly <strong>inside</strong> the circle, how many tangents can pass through <code>P</code>?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="false">1 tangent</button>
+        <button type="button" data-ok="true">0 tangents! Every line through an inside point must cross the circle twice (it becomes a secant!).</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Self-Check Practice</p>
+    <h2>Test yourself across 1m, 2m &amp; 4m board questions</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; Short Answers (2m/4m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick tangent intuition checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../circle-theorems/">Next: Part B &bull; Equal Tangents &amp; Proofs &rarr;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'one'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Exactly right!</strong> A straight line touching a circle at <strong>1 single point</strong> is called a <strong>Tangent</strong> — just like a spark flying straight off a grinding wheel or a bicycle tyre kissing a flat road!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Picture a coin standing on a desk!</strong> It curves right away on both sides, touching the desk at <strong>EXACTLY 1 point</strong>. That special line is called a <strong>Tangent</strong>!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'op'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>YES!</strong> Straight down makes a <strong>90&deg; angle</strong> — and perpendicular distance is always the <strong>shortest path</strong> from a point to a line. That single idea IS Theorem 10.1!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Try walking from a wall to the road!</strong> A slanted path is always longer (it becomes the hypotenuse!). The straight-down <strong>90&deg; path to P</strong> is the shortest!';
+    }
+  });
+
+  // ---------- Lab 1: Sliding Road (Secant -> Tangent -> No Touch) ----------
+  function renderRoad(distTenths){
+    const d = distTenths / 10; // 0.0 to 7.0 cm (r = 5.0 cm)
+    $('roadDistLabel').textContent = `${d.toFixed(1)} cm`;
+    const svg = $('roadSvg');
+    svg.innerHTML = '';
+    const cx = 280, cy = 115, R = 85;
+    const py = cy + (d / 5) * R;
+
+    // Circle
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'rgba(56,217,255,.09)', stroke: '#38d9ff', 'stroke-width': 3 }));
+    // Center O
+    svg.appendChild(svgEl('circle', { cx, cy, r: 4.5, fill: '#f4f8ff' }));
+    svg.appendChild(svgEl('text', { x: cx - 10, y: cy - 10, fill: '#f4f8ff', 'font-size': 13, 'font-weight': 800 }, 'O'));
+
+    // Vertical distance line
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx, y2: py, stroke: '#34d399', 'stroke-dasharray': '5 4', 'stroke-width': 2 }));
+    // Sliding line (road)
+    const isTan = Math.abs(d - 5) < 0.05;
+    const isSec = d < 4.95;
+    const lineColor = isTan ? '#34d399' : isSec ? '#ffc642' : '#fb7185';
+    svg.appendChild(svgEl('line', { x1: 60, y1: py, x2: 500, y2: py, stroke: lineColor, 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+
+    if(isTan){
+      // 90° square
+      svg.appendChild(svgEl('path', { d: `M${cx},${py - 14} L${cx + 14},${py - 14} L${cx + 14},${py}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('circle', { cx, cy: py, r: 12, fill: 'rgba(52,211,153,.28)' }));
+      svg.appendChild(svgEl('circle', { cx, cy: py, r: 6.5, fill: '#34d399', stroke: '#060b16', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: cx, y: py + 24, fill: '#6ee7b7', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, 'P — Single Point of Contact (90°)!'));
+      $('roadType').textContent = 'Tangent';
+      $('roadTypeCard').className = 'stat green';
+      $('roadPts').textContent = '1 exact point';
+      $('roadReal').textContent = 'Tyre kissing a flat road!';
+    } else if(isSec){
+      const dx = Math.sqrt(Math.max(0, R * R - ((d / 5) * R) ** 2));
+      [cx - dx, cx + dx].forEach((ix, idx) => {
+        svg.appendChild(svgEl('circle', { cx: ix, cy: py, r: 6, fill: '#ffc642', stroke: '#060b16', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: ix, y: py + 22, fill: '#ffe08a', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, idx === 0 ? 'A' : 'B'));
+      });
+      $('roadType').textContent = 'Secant';
+      $('roadTypeCard').className = 'stat cyan';
+      $('roadPts').textContent = '2 points (A & B)';
+      $('roadReal').textContent = 'Stick slicing across a ring';
+    } else {
+      svg.appendChild(svgEl('text', { x: cx, y: py + 22, fill: '#fda4af', 'font-size': 13, 'font-weight': 700, 'text-anchor': 'middle' }, 'No touch — gap between wheel & road!'));
+      $('roadType').textContent = 'Non-intersecting';
+      $('roadTypeCard').className = 'stat amber';
+      $('roadPts').textContent = '0 points';
+      $('roadReal').textContent = 'Wheel lifted in the air';
+    }
+  }
+  $('roadSlider').addEventListener('input', e => renderRoad(Number(e.target.value)));
+  document.querySelectorAll('button[data-road]').forEach(b => {
+    b.addEventListener('click', () => {
+      $('roadSlider').value = b.dataset.road;
+      renderRoad(Number(b.dataset.road));
+    });
+  });
+
+  // ---------- Lab 2: Rotating Tangent & Shortest Path ----------
+  function renderPerp(){
+    const deg = Number($('angleSlider').value);
+    const qOffTenths = Number($('qSlider').value);
+    const qCm = qOffTenths / 10; // -6.0 to +6.0 cm
+    $('angleLabel').textContent = `${deg}°`;
+    $('qLabel').textContent = `${Math.abs(qCm).toFixed(1)} cm ${qCm === 0 ? '(at P!)' : qCm > 0 ? 'right' : 'left'}`;
+
+    const svg = $('perpSvg');
+    svg.innerHTML = '';
+    const cx = 280, cy = 155, R = 82;
+    const rad = deg * Math.PI / 180;
+    const ux = Math.cos(rad), uy = Math.sin(rad); // outward unit normal (O -> P)
+    const tx = -uy, ty = ux;                      // unit tangent direction
+
+    const px = cx + ux * R, py = cy + uy * R;
+    const tPx = 185; // visual half-length of tangent
+    const qPx = (qCm / 5) * R;
+    const qx = px + tx * qPx, qy = py + ty * qPx;
+
+    // Circle
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'rgba(56,217,255,.08)', stroke: '#38d9ff', 'stroke-width': 2.8 }));
+    // Tangent line
+    svg.appendChild(svgEl('line', {
+      x1: px - tx * tPx, y1: py - ty * tPx, x2: px + tx * tPx, y2: py + ty * tPx,
+      stroke: '#ffc642', 'stroke-width': 3.2, 'stroke-linecap': 'round'
+    }));
+    // Radius OP
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: '#34d399', 'stroke-width': 3 }));
+
+    // Right angle square at P
+    const sq = 13;
+    const side = qCm >= 0 ? 1 : -1;
+    const s1x = px - ux * sq, s1y = py - uy * sq;
+    const s2x = s1x + tx * sq * side, s2y = s1y + ty * sq * side;
+    const s3x = px + tx * sq * side, s3y = py + ty * sq * side;
+    svg.appendChild(svgEl('path', { d: `M${s1x},${s1y} L${s2x},${s2y} L${s3x},${s3y}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+
+    // OQ line if Q != P
+    if(Math.abs(qCm) > 0.05){
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: qx, y2: qy, stroke: '#fb7185', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }));
+      svg.appendChild(svgEl('circle', { cx: qx, cy: qy, r: 5.5, fill: '#fb7185', stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: qx + ux * 16, y: qy + uy * 16 + 4, fill: '#fda4af', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, 'Q'));
+    }
+
+    // Center & P
+    svg.appendChild(svgEl('circle', { cx, cy, r: 4.5, fill: '#f4f8ff' }));
+    svg.appendChild(svgEl('text', { x: cx - ux * 15, y: cy - uy * 15 + 4, fill: '#f4f8ff', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, 'O'));
+    svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 6, fill: '#34d399', stroke: '#060b16', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: px + ux * 18, y: py + uy * 18 + 4, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, 'P'));
+
+    const oq = Math.sqrt(25 + qCm * qCm);
+    $('oqDist').textContent = `${oq.toFixed(2)} cm`;
+    $('shorterMsg').textContent = Math.abs(qCm) < 0.05 ? 'Q is at P (same shortest!)' : `OP (5.00) < OQ (${oq.toFixed(2)}) ✓`;
+  }
+  $('angleSlider').addEventListener('input', renderPerp);
+  $('qSlider').addEventListener('input', renderPerp);
+
+  // ---------- Lab 3: Pythagoras Tangent Length ----------
+  function renderPyth(r, op){
+    const err = $('triErr');
+    if(!Number.isFinite(r) || !Number.isFinite(op) || r <= 0 || op <= r){
+      err.className = 'fb warn show';
+      err.textContent = 'Point P must be OUTSIDE the circle — so OP must be greater than radius r!';
+      return;
+    }
+    err.className = 'fb warn';
+    const pq = Math.sqrt(op * op - r * r);
+    const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.00$/, '');
+
+    $('outR').textContent = `${fmt(r)} cm`;
+    $('outOP').textContent = `${fmt(op)} cm`;
+    $('outPQ').textContent = `${fmt(pq)} cm`;
+    $('pythSteps').textContent = `PQ = √(OP² − OQ²) = √(${fmt(op)}² − ${fmt(r)}²) = √(${fmt(op * op)} − ${fmt(r * r)}) = √${fmt(op * op - r * r)} = ${fmt(pq)} cm`;
+
+    const svg = $('pythSvg');
+    svg.innerHTML = '';
+    const cx = 170, cy = 140;
+    const scale = 250 / Math.max(op, r * 2.1);
+    const R = Math.max(46, Math.min(82, r * scale));
+    // Compute clean angle from true ratio r/op so right angle sits accurately at Q
+    const cosA = r / op;
+    const sinA = Math.sqrt(1 - cosA * cosA);
+    const px = cx + Math.min(310, Math.max(150, R / cosA));
+    const py = cy;
+    const qx = cx + R * cosA;
+    const qy = cy - R * sinA;
+
+    // Shaded triangle
+    svg.appendChild(svgEl('polygon', {
+      points: `${cx},${cy} ${qx.toFixed(1)},${qy.toFixed(1)} ${px.toFixed(1)},${py}`,
+      fill: 'rgba(56,217,255,.16)', stroke: 'none'
+    }));
+    // Circle
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'none', stroke: 'rgba(56,217,255,.4)', 'stroke-width': 2.2 }));
+    // Sides
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: '#ffc642', 'stroke-width': 3.2 }));
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: qx, y2: qy, stroke: '#34d399', 'stroke-width': 3.2 }));
+    svg.appendChild(svgEl('line', { x1: qx, y1: qy, x2: px, y2: py, stroke: '#38d9ff', 'stroke-width': 3.5 }));
+
+    // Right angle mark at Q
+    const sq = 11;
+    const u1x = (cx - qx) / R, u1y = (cy - qy) / R;
+    const pLen = Math.hypot(px - qx, py - qy);
+    const u2x = (px - qx) / pLen, u2y = (py - qy) / pLen;
+    svg.appendChild(svgEl('path', {
+      d: `M${(qx + u1x * sq).toFixed(1)},${(qy + u1y * sq).toFixed(1)} L${(qx + (u1x + u2x) * sq).toFixed(1)},${(qy + (u1y + u2y) * sq).toFixed(1)} L${(qx + u2x * sq).toFixed(1)},${(qy + u2y * sq).toFixed(1)}`,
+      fill: 'none', stroke: '#34d399', 'stroke-width': 2
+    }));
+
+    // Vertices & Labels
+    svg.appendChild(svgEl('circle', { cx, cy, r: 4.5, fill: '#f4f8ff' }));
+    svg.appendChild(svgEl('text', { x: cx - 14, y: cy + 5, fill: '#f4f8ff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, 'O'));
+    svg.appendChild(svgEl('circle', { cx: qx, cy: qy, r: 5.5, fill: '#34d399', stroke: '#060b16', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: qx - 6, y: qy - 12, fill: '#6ee7b7', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, 'Q (90°)'));
+    svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 5.5, fill: '#ffc642', stroke: '#060b16', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: px + 14, y: py + 5, fill: '#ffe08a', 'font-size': 13, 'font-weight': 800 }, 'P'));
+
+    // Side length tags
+    svg.appendChild(svgEl('text', { x: (cx + px) / 2, y: py + 22, fill: '#ffc642', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, `OP = ${fmt(op)} cm (hyp)`));
+    svg.appendChild(svgEl('text', { x: (cx + qx) / 2 - 14, y: (cy + qy) / 2 - 4, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'end' }, `r = ${fmt(r)}`));
+    svg.appendChild(svgEl('text', { x: (qx + px) / 2 + 12, y: (qy + py) / 2 - 6, fill: '#38d9ff', 'font-size': 12.5, 'font-weight': 800 }, `PQ = ${fmt(pq)}`));
+  }
+  $('triPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-r]'); if(!b) return;
+    document.querySelectorAll('#triPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    $('inR').value = b.dataset.r; $('inOP').value = b.dataset.op;
+    renderPyth(Number(b.dataset.r), Number(b.dataset.op));
+  });
+  $('calcTriBtn').addEventListener('click', () => {
+    document.querySelectorAll('#triPresets button').forEach(x => x.classList.remove('preset-active'));
+    renderPyth(Number($('inR').value), Number($('inOP').value));
+  });
+
+  // ---------- Stage 03 Discover Steppers ----------
+  const DISC = {
+    t101: [
+      { m: 'Draw a circle with center O, and tangent line XY touching at P.', w: 'Every tangent touches the circle at exactly one point (P).' },
+      { m: 'Pick ANY other point Q on line XY (different from P).', w: 'Because XY touches the circle ONLY at P, point Q MUST lie strictly OUTSIDE the circle!' },
+      { m: 'Since Q is outside the circle, distance OQ > radius OP.', w: 'You can literally drag Q in Lab 2 above and see OQ is always longer than OP!' },
+      { m: 'Therefore, OP is the SHORTEST segment from O to line XY ⇒ OP ⊥ XY!', w: 'The shortest distance from a point to a straight line is ALWAYS perpendicular (90°). Theorem 10.1 proven!', final: true }
+    ],
+    counts: [
+      { m: 'Point P INSIDE the circle → 0 tangents', w: 'Every line drawn through an inside point cuts the circle twice (it is a secant, never a tangent).' },
+      { m: 'Point P ON the circle → exactly 1 tangent', w: 'Only one line can stay perpendicular to radius OP at point P.' },
+      { m: 'Point P OUTSIDE the circle → exactly 2 tangents', w: 'One hugs the top side, one hugs the bottom side — and both are EQUAL in length!' },
+      { m: 'Parallel tangents to a given line → at most 2', w: 'Draw a diameter perpendicular to your line — one tangent sits at each end of the diameter.', final: true }
+    ],
+    pyth: [
+      { m: 'Step 1: Spot the point of contact Q on the circle.', w: 'That is ALWAYS where the 90° square sits (never at center O or outside point P!).' },
+      { m: 'Step 2: Name the side across from 90° → OP is the hypotenuse.', w: 'The hypotenuse is always the longest side, connecting the center O to the outside point P.' },
+      { m: 'Step 3: Apply Pythagoras: OQ² + PQ² = OP²', w: 'Rearrange: PQ² = OP² − OQ² (subtract radius² from distance²!).' },
+      { m: 'Example: r = 5, OP = 13 → PQ² = 169 − 25 = 144 → PQ = 12 cm', w: 'Classic Pythagorean triples to remember: (3, 4, 5), (5, 12, 13), (7, 24, 25), (6, 8, 10)!', final: true }
+    ]
+  };
+  let dTab = 't101', dShown = 1;
+  function renderDisc(){
+    const list = DISC[dTab];
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'All steps shown! Try another tab above.' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    dTab = b.dataset.tab; dShown = 1;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderDisc();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Spot on!</strong> The 90° angle sits at Q on the circle, so OP (13) is the hypotenuse. <code>PQ² = 13² − 5² = 144 → PQ = 12 cm</code>!',
+      no: '<strong>Watch where the 90° square sits!</strong> It is at contact point Q, so OP (13) is opposite 90° (hypotenuse). We must <strong>subtract</strong>: 169 − 25 = 144!'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> Only the two opposite endpoints of the perpendicular diameter can hold tangents parallel to the secant.',
+      no: '<strong>Picture sliding a ruler across a coin!</strong> It only kisses the coin at the very top edge and the very bottom edge — <strong>at most 2 parallel tangents</strong>!'
+    },
+    t3: {
+      ok: '<strong>Correct!</strong> Any straight line through a point inside the circle must escape on both sides, hitting the circle twice!',
+      no: '<strong>Try drawing one in your head!</strong> Starting inside a bangle, any straight line pokes out through BOTH sides (2 points = secant). So <strong>0 tangents</strong>!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Quiz ----------
+  const QUIZ = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark checks',
+      items: [
+        { tag: '1m • Common Point Name', type: 'mcq', q: 'What is the common point of a tangent and the circle called?', opts: ['Secant point', 'Point of contact', 'Midpoint'], ans: 1, hint: 'Where the tyre makes contact with the road!', explain: 'It is called the point of contact — and the radius drawn to it always meets the tangent at 90°.' },
+        { tag: '1m • Angle Check', type: 'num', q: 'What is the angle (in degrees) between a tangent and the radius at the point of contact?', label: 'Angle (°) =', ans: 90, hint: 'Theorem 10.1: tangent is perpendicular to the radius.', explain: 'Always 90°! That right angle lets us apply Pythagoras on every tangent triangle.' },
+        { tag: '1m • Tangent Count', type: 'num', q: 'How many tangents can be drawn to a circle from a point lying ON the circle?', label: 'Count =', ans: 1, hint: 'Inside = 0, On = ?, Outside = 2.', explain: 'Exactly 1 tangent can pass through a single point on the circle.' }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • Short Answers — 2-mark & 4-mark Pythagoras checks',
+      items: [
+        { tag: '2m • Classic AP SSC', type: 'num', q: 'A tangent PQ touches a circle of radius 5 cm at P. Point Q is 13 cm from center O. Find the tangent length PQ (cm).', label: 'PQ =', ans: 12, hint: 'PQ = √(13² − 5²) = √(169 − 25).', explain: 'PQ = √(169 − 25) = √144 = 12 cm! (Famous 5-12-13 right triangle!)' },
+        { tag: '2m • Find Radius', type: 'num', q: 'From a point Q, tangent length PQ = 24 cm and distance from center OQ = 25 cm. Find the radius OP (cm).', label: 'Radius =', ans: 7, hint: 'r = √(25² − 24²) = √(625 − 576).', explain: 'r = √(625 − 576) = √49 = 7 cm! (Famous 7-24-25 right triangle!)' },
+        { tag: '4m • Quick Triple', type: 'num', q: 'A circle has radius 6 cm. An outside point P is 10 cm from center O. Find the tangent length PQ (cm).', label: 'PQ =', ans: 8, hint: 'PQ = √(10² − 6²) = √(100 − 36).', explain: 'PQ = √(100 − 36) = √64 = 8 cm!' }
+      ]
+    }
+  };
+  let qSet = 'p1';
+  const scored = {};
+  function renderQuiz(){
+    const s = QUIZ[qSet];
+    $('quizDesc').textContent = s.desc;
+    updateScore();
+    $('quizBody').innerHTML = s.items.map((it, i) => {
+      const id = `${qSet}_${i}`;
+      if(it.type === 'mcq'){
+        return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+          <div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div>
+          <div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div>
+          <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+      }
+      return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+        <div class="ans-row"><label for="qin_${id}" class="muted" style="font-weight:700">${it.label}</label>
+          <input id="qin_${id}" type="text" inputmode="numeric" placeholder="Answer" autocomplete="off">
+          <button type="button" class="primary" data-chk="${i}">Check Answer</button>
+          <button type="button" data-hint="${i}">Show Hint</button></div>
+        <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+    }).join('');
+  }
+  function updateScore(){
+    const s = QUIZ[qSet];
+    let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; });
+    $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`;
+  }
+  $('quizSets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-set]'); if(!b) return;
+    qSet = b.dataset.set;
+    document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderQuiz();
+  });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]');
+    if(h){ const i = Number(h.dataset.hint); const fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]');
+    if(o){
+      const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`;
+      updateScore(); return;
+    }
+    const c = e.target.closest('button[data-chk]');
+    if(c){
+      const i = Number(c.dataset.chk), val = Number($(`qin_${qSet}_${i}`).value.trim());
+      const fb = $(`qfb_${qSet}_${i}`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite — check why:</strong> ${s.items[i].hint}`;
+      updateScore();
+    }
+  });
+
+  // Init
+  renderRoad(30);
+  renderPerp();
+  renderPyth(5, 13);
+  renderDisc();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
