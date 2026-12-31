@@ -142,6 +142,21 @@
     padding:11px 13px;
   }
   .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{
+    border-color:var(--amber);
+    box-shadow:0 0 0 2px rgba(255,198,66,.35);
+    background:rgba(255,198,66,.12);
+  }
+  .game-stats{
+    display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;
+  }
+  .stat-pill{
+    padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;
+    background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan);
+  }
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
 
   /* Quick Pattern Table */
   .pattern-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
@@ -336,12 +351,26 @@
   <!-- 05 / OWN -->
   <section class="stage" id="own">
     <p class="eyebrow">05 / OWN &bull; Interactive Tap-to-Order Proof Game</p>
-    <h2>Build the &radic;5 Proof in the right order!</h2>
-    <p class="muted">Tap the mixed-up proof cards below in the <strong>exact logical order (Steps 1 &rarr; 6)</strong>. If you can order it here without peeking, you&rsquo;ve got full marks locked in!</p>
+    <h2 id="orderHeading">Build the &radic;5 Proof in the right order!</h2>
+    <p class="muted" id="orderSub">Pick any root below &mdash; <strong>&radic;2, &radic;3, &radic;5, &radic;7</strong>, or <strong>3 + 2&radic;5</strong> &mdash; and tap the shuffled cards in exact logical order. Master all 5 to earn your full-marks badge!</p>
+
+    <div class="game-stats" aria-live="polite">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 5</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+      <span class="stat-pill" id="stepProgressPill">Step: 0 / 6</span>
+    </div>
+
+    <div class="btn-row" id="orderPicker" aria-label="Choose a proof to build">
+      <button type="button" data-order="r2">&radic;2</button>
+      <button type="button" data-order="r3">&radic;3</button>
+      <button type="button" data-order="r5" class="active-tab">&radic;5</button>
+      <button type="button" data-order="r7">&radic;7</button>
+      <button type="button" data-order="combo">3 + 2&radic;5</button>
+    </div>
 
     <div class="btn-row">
-      <button type="button" id="orderMode5" class="active-tab">Build &radic;5 Proof (6 steps)</button>
-      <button type="button" id="orderModeCombo">Build 3 + 2&radic;5 Proof (5 steps)</button>
+      <button type="button" id="randomOrderBtn" class="primary">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
       <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
     </div>
 
@@ -555,24 +584,54 @@
   });
 
   // ---------- Stage 05 Tap-to-Order Proof Builder ----------
+  function makeOrderRoot(p){
+    return {
+      label: `√${p}`,
+      steps: [
+        `Assume √${p} = a/b where a, b are coprime integers (b ≠ 0).`,
+        `Square both sides to get: ${p}b² = a².`,
+        `Since ${p} divides a², prime ${p} must divide a.`,
+        `Put a = ${p}c (integer c) ⇒ ${p}b² = ${p * p}c² ⇒ b² = ${p}c².`,
+        `So ${p} divides b too — contradicts coprime HCF(a, b) = 1!`,
+        `Therefore, our assumption fails: √${p} is irrational.`
+      ],
+      hints: [
+        `Start by pretending √${p} IS rational — a reduced fraction a/b with coprime integers.`,
+        `Next, remove the square root sign by squaring both sides.`,
+        `Look at ${p}b² = a²: what does that tell you about ${p} and a?`,
+        `Now substitute a = ${p}c (for some integer c) to test whether ${p} divides b too.`,
+        `We just showed ${p} divides both a and b — point out the contradiction!`,
+        `Finish the proof with the final conclusion statement.`
+      ]
+    };
+  }
   const ORDER_SETS = {
-    r5: [
-      'Assume √5 = a/b where a, b are coprime integers (b ≠ 0).',
-      'Square both sides to get: 5b² = a².',
-      'Since 5 divides a², prime 5 must divide a.',
-      'Put a = 5c (integer c) ⇒ 5b² = 25c² ⇒ b² = 5c².',
-      'So 5 divides b too — contradicts coprime HCF(a, b) = 1!',
-      'Therefore, our assumption fails: √5 is irrational.'
-    ],
-    combo: [
-      'Assume 3 + 2√5 = a/b where a, b are coprime integers (b ≠ 0).',
-      'Subtract 3 from both sides: 2√5 = (a − 3b) / b.',
-      'Divide by 2: √5 = (a − 3b) / (2b).',
-      'Right side is rational, contradicting that √5 is irrational!',
-      'Therefore, 3 + 2√5 is irrational.'
-    ]
+    r2: makeOrderRoot(2),
+    r3: makeOrderRoot(3),
+    r5: makeOrderRoot(5),
+    r7: makeOrderRoot(7),
+    combo: {
+      label: '3 + 2√5',
+      steps: [
+        'Assume 3 + 2√5 = a/b where a, b are coprime integers (b ≠ 0).',
+        'Subtract 3 from both sides: 2√5 = (a − 3b) / b.',
+        'Divide by 2: √5 = (a − 3b) / (2b).',
+        'Right side is rational, contradicting that √5 is irrational!',
+        'Therefore, 3 + 2√5 is irrational.'
+      ],
+      hints: [
+        'Start by pretending 3 + 2√5 equals a reduced fraction a/b.',
+        'First move the plain number 3 to the right side.',
+        'Next, divide by 2 so √5 stands completely alone on the left.',
+        'Compare the left side (irrational) with the right side (rational).',
+        'Close with the final conclusion statement!'
+      ]
+    }
   };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
   let orderKey = 'r5', orderPicked = [], orderShuffled = [];
+  let streak = 0, hintedIdx = -1;
+  const mastered = new Set();
 
   function shuffle(arr){
     const a = arr.map((text, idx) => ({ text, idx }));
@@ -583,50 +642,91 @@
     if(a.every((x, i) => x.idx === i) && a.length > 1) [a[0], a[1]] = [a[1], a[0]];
     return a;
   }
+  function updateOrderStats(){
+    const total = ORDER_SETS[orderKey].steps.length;
+    $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`;
+    $('streakPill').textContent = `Streak: ${streak}`;
+    $('stepProgressPill').textContent = `Step: ${orderPicked.length} / ${total}`;
+    document.querySelectorAll('#orderPicker button[data-order]').forEach(btn => {
+      const k = btn.dataset.order;
+      const base = ORDER_SETS[k].label;
+      btn.classList.toggle('active-tab', k === orderKey);
+      btn.innerHTML = mastered.has(k) ? `${base}<span class="done-mark" aria-label="mastered">&#10003;</span>` : base;
+    });
+  }
   function startOrder(key){
-    orderKey = key; orderPicked = [];
-    orderShuffled = shuffle(ORDER_SETS[key]);
+    orderKey = key; orderPicked = []; hintedIdx = -1;
+    orderShuffled = shuffle(ORDER_SETS[key].steps);
+    $('orderHeading').textContent = `Build the ${ORDER_SETS[key].label} Proof in the right order!`;
     $('orderFb').className = 'fb';
     renderOrder();
   }
   function renderOrder(){
-    const total = ORDER_SETS[orderKey].length;
-    $('orderSlots').innerHTML = Array.from({ length: total }, (_, i) => {
+    const steps = ORDER_SETS[orderKey].steps;
+    $('orderSlots').innerHTML = Array.from({ length: steps.length }, (_, i) => {
       const text = orderPicked[i];
       return `<div class="slot ${text ? 'filled' : ''}"><span class="num">${i + 1}.</span><span>${text || 'Tap the next logical step below…'}</span></div>`;
     }).join('');
     $('orderPool').innerHTML = orderShuffled.map(item => {
       const used = orderPicked.includes(item.text);
-      return `<button type="button" class="pool-btn ${used ? 'used' : ''}" data-idx="${item.idx}">${item.text}</button>`;
+      const cls = ['pool-btn', used ? 'used' : '', (!used && item.idx === hintedIdx) ? 'hinted' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-idx="${item.idx}">${item.text}</button>`;
     }).join('');
+    updateOrderStats();
   }
   $('orderPool').addEventListener('click', e => {
     const b = e.target.closest('button[data-idx]'); if(!b) return;
     const expected = orderPicked.length;
     const chosen = Number(b.dataset.idx);
+    const set = ORDER_SETS[orderKey];
     const fb = $('orderFb');
     if(chosen === expected){
-      orderPicked.push(ORDER_SETS[orderKey][chosen]);
+      hintedIdx = -1;
+      orderPicked.push(set.steps[chosen]);
+      streak++;
       renderOrder();
-      if(orderPicked.length === ORDER_SETS[orderKey].length){
+      if(orderPicked.length === set.steps.length){
+        mastered.add(orderKey);
+        updateOrderStats();
         fb.className = 'fb show';
-        fb.innerHTML = '<strong>PERFECT PROOF!</strong> Every single step is in exact exam order — you are ready to score full marks on this proof!';
+        if(mastered.size === ORDER_KEYS.length){
+          fb.innerHTML = `<strong>ALL ${ORDER_KEYS.length} PROOFS MASTERED!</strong> You ordered <code>${set.label}</code> perfectly and unlocked full-marks confidence across &radic;2, &radic;3, &radic;5, &radic;7 &amp; 3+2&radic;5!`;
+        } else {
+          fb.innerHTML = `<strong>PERFECT ${set.label} PROOF!</strong> Every step is in exact exam order. Try another root above or tap <strong>Random Challenge</strong>!`;
+        }
       } else {
         fb.className = 'fb info show';
-        fb.textContent = `Step ${orderPicked.length} locked in! What comes right after?`;
+        fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}). What comes right after?`;
       }
     } else {
+      streak = 0;
+      updateOrderStats();
       fb.className = 'fb warn show';
-      fb.textContent = `Not quite Step ${expected + 1} yet — think: what must we state right before "${ORDER_SETS[orderKey][chosen]}"?`;
+      fb.textContent = `Almost there! That comes later — for Step ${expected + 1}: ${set.hints[expected]}`;
     }
   });
-  $('orderMode5').addEventListener('click', () => {
-    $('orderMode5').classList.add('active-tab'); $('orderModeCombo').classList.remove('active-tab');
-    startOrder('r5');
+  $('orderPicker').addEventListener('click', e => {
+    const b = e.target.closest('button[data-order]'); if(!b) return;
+    startOrder(b.dataset.order);
   });
-  $('orderModeCombo').addEventListener('click', () => {
-    $('orderModeCombo').classList.add('active-tab'); $('orderMode5').classList.remove('active-tab');
-    startOrder('combo');
+  $('randomOrderBtn').addEventListener('click', () => {
+    const remaining = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k));
+    const pool = remaining.length ? remaining : ORDER_KEYS.filter(k => k !== orderKey);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    startOrder(next);
+    const fb = $('orderFb');
+    fb.className = 'fb info show';
+    fb.textContent = `Random challenge loaded: ${ORDER_SETS[next].label}! Tap Step 1 to begin.`;
+  });
+  $('hintOrderBtn').addEventListener('click', () => {
+    const set = ORDER_SETS[orderKey];
+    const expected = orderPicked.length;
+    if(expected >= set.steps.length) return;
+    hintedIdx = expected;
+    renderOrder();
+    const fb = $('orderFb');
+    fb.className = 'fb info show';
+    fb.innerHTML = `<strong>Hint for Step ${expected + 1}:</strong> ${set.hints[expected]} (Look for the glowing amber card!)`;
   });
   $('resetOrderBtn').addEventListener('click', () => startOrder(orderKey));
 
