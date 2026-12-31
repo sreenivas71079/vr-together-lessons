@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpolygon points='32,8 16,38 48,38' fill='rgba(56,217,255,.18)' stroke='%2338d9ff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16,38 A16,16 0 0 0 48,38' fill='rgba(255,198,66,.18)' stroke='%23ffc642' stroke-width='3'/%3E%3Cline x1='16' y1='38' x2='48' y2='38' stroke='%23fb7185' stroke-width='2' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+<title>Surface Areas Lab — Combined Solids &amp; Hidden Faces · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);font-size:13.5px;color:var(--muted)}
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  section.stage{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{background:var(--card2);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px}
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+  button{font-family:inherit;cursor:pointer;min-height:44px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line)}
+  button:hover{border-color:var(--amber);background:#193157}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+  .fb{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.11);color:#dcfce7}
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:285px}
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{width:110px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  @media(max-width:600px){main{padding:14px 12px 52px}section.stage{padding:16px 14px}.btn-row button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 12 (PART A)</span>
+  </div>
+  <header>
+    <h1>Surface Areas: Combined Solids &amp; Hidden Faces</h1>
+    <p class="lead"><strong>Golden Paint Rule:</strong> Surface area is ONLY what your paintbrush can touch on the <strong>OUTSIDE</strong>! See the hidden glued circle vanish in dashed red across 4 classic AP SSC solids — never confuse <strong>CSA</strong> with <strong>TSA</strong> again.</p>
+    <div class="companion-strip">
+      <span>Ready for Combined Volumes, Gulab Jamun, Pen Stand &amp; the 8-mark Proof Game?</span>
+      <a href="../solid-volumes/">Open Part B: Volumes &amp; Proof Game &rarr;</a>
+    </div>
+  </header>
+  <nav class="stages"><a href="#predict">01 Predict</a><a href="#explore">02 Explore</a><a href="#discover">03 Discover</a><a href="#understand">04 Understand</a><a href="#own">05 Own</a></nav>
+
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; The Hidden-Face Test</p>
+    <h2>Glue a cone onto a hemisphere — do you paint the middle circle?</h2>
+    <div class="story-box"><strong>Mythili asks:</strong> If you glue a wooden cone tightly onto a hemisphere to make a spinning top, should you <strong>ADD</strong> the flat circle face between them when finding total surface area?</div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="no">NO! That flat circle is trapped INSIDE — paint only CSA of cone + CSA of hemisphere!</button>
+      <button type="button" data-p="yes">Yes — always add TSA of cone + TSA of hemisphere</button>
+    </div>
+    <div class="fb" id="pred1Fb"></div>
+    <h3>Curiosity check #2: which height goes inside &pi;rl?</h3>
+    <p class="muted">For a cone of radius <code>r = 3.5 cm</code> and vertical height <code>h = 12 cm</code>, what is the slant height <strong>l</strong>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="12.5">l = &radic;(r&sup2; + h&sup2;) = &radic;(12.25 + 144) = 12.5 cm!</button>
+      <button type="button" data-p="12">l = h = 12 cm (just use vertical height)</button>
+    </div>
+    <div class="fb" id="pred2Fb"></div>
+  </section>
+
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 4 Classic AP SSC Combined Solids</p>
+    <h2>Outer Skin vs Hidden Glued Faces (&pi; = 22/7)</h2>
+    <p class="muted">Solid cyan/amber = <strong>VISIBLE (add!)</strong>. Dashed coral = <strong>HIDDEN inside (DO NOT add!)</strong>.</p>
+    <div class="btn-row" id="solidBtns">
+      <button type="button" data-s="toy" class="preset-active">Cone + Hemisphere Toy</button>
+      <button type="button" data-s="cap">Medicine Capsule</button>
+      <button type="button" data-s="dome">Cube + Dome Block</button>
+      <button type="button" data-s="tent">Cylinder + Cone Tent</button>
+    </div>
+    <div class="svg-wrap"><svg id="solidSvg" viewBox="0 0 560 270" role="img" aria-label="Cross-section of combined 3D solid highlighting visible surfaces and hidden glued faces"></svg></div>
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k" id="p1K">CSA Cone (&pi;rl)</div><div class="v" id="p1V">137.5 cm&sup2;</div></div>
+      <div class="stat amber"><div class="k" id="p2K">CSA Hemi (2&pi;r&sup2;)</div><div class="v" id="p2V">77 cm&sup2;</div></div>
+      <div class="stat green"><div class="k">Total Surface Area</div><div class="v" id="totV">214.5 cm&sup2;</div></div>
+    </div>
+    <div class="fb info show" id="solidNote" style="font-family:var(--mono)"></div>
+  </section>
+
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step WHY? Walkthroughs</p>
+    <h2>3 Board-Style Combined Surface Area Proofs</h2>
+    <div class="btn-row" id="discTabs">
+      <button type="button" data-tab="toy" class="active-tab">Toy (214.5 cm&sup2;)</button>
+      <button type="button" data-tab="dome">Cube + Dome (332.5 cm&sup2;)</button>
+      <button type="button" data-tab="cap">Capsule (220 mm&sup2;)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 costly Surface Area traps!</h2>
+    <div class="q-card"><div class="q-tag">Trap 1 &bull; Adding Hidden Glued Circles</div><p class="q-prompt">A medicine capsule is a cylinder with two hemispheres glued on its ends. Which formula gives its outer surface area?</p><div class="choices" data-trap="t1"><button type="button" data-ok="true">CSA<sub>cyl</sub> + 2 &times; CSA<sub>hemi</sub> = 2&pi;rh + 4&pi;r&sup2; (skip the 2 hidden circles!)</button><button type="button" data-ok="false">TSA<sub>cyl</sub> + 2 &times; TSA<sub>hemi</sub></button></div><div class="fb" id="t1Fb"></div></div>
+    <div class="q-card"><div class="q-tag">Trap 2 &bull; Height h vs Slant Height l</div><p class="q-prompt">A toy has total height <strong>15.5 cm</strong> and radius <strong>3.5 cm</strong>. What is the height <strong>h</strong> of the <strong>cone part only</strong>?</p><div class="choices" data-trap="t2"><button type="button" data-ok="true">15.5 &minus; 3.5 = 12 cm! (Then l = &radic;(3.5&sup2; + 12&sup2;) = 12.5 cm!)</button><button type="button" data-ok="false">15.5 cm (use the total height directly)</button></div><div class="fb" id="t2Fb"></div></div>
+    <div class="q-card"><div class="q-tag">Trap 3 &bull; Cube + Hemisphere Dome</div><p class="q-prompt">A hemisphere of radius <code>r</code> sits on top of a cube of side <code>a</code>. Why is the formula <strong>6a&sup2; + &pi;r&sup2;</strong> (NOT <code>6a&sup2; + 2&pi;r&sup2;</code>)?</p><div class="choices" data-trap="t3"><button type="button" data-ok="true">Because the dome COVERS a circle &pi;r&sup2; on the cube top! So 6a&sup2; &minus; &pi;r&sup2; + 2&pi;r&sup2; = 6a&sup2; + &pi;r&sup2;!</button><button type="button" data-ok="false">Because hemisphere CSA is only &pi;r&sup2;</button></div><div class="fb" id="t3Fb"></div></div>
+  </section>
+
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Self-Check Practice</p>
+    <h2>Test yourself across 1m, 4m &amp; 8m questions</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Formulas &amp; Slant Height</button>
+      <button type="button" data-set="p2">Part 2 &bull; Combined Surface Areas</button>
+    </div>
+    <div class="quiz-meta"><span id="quizDesc">Pick the right formula &amp; find l</span><span class="score-pill" id="quizScore">Score: 0 / 0</span></div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer><span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span><span><a href="../solid-volumes/">Next: Part B &bull; Volumes &amp; Proof Game &rarr;</a> &nbsp;&bull;&nbsp; <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a></span></footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => { const el = document.createElementNS(SVG_NS, tag); for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); if(text !== null) el.textContent = text; return el; };
+
+  $('pred1').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const fb = $('pred1Fb'); if(b.dataset.p === 'no'){ fb.className = 'fb show'; fb.innerHTML = '<strong>EXACT!</strong> Always ask: <em>&ldquo;Can my paintbrush touch it?&rdquo;</em> Hidden glued circles are NEVER added!'; } else { fb.className = 'fb show warn'; fb.innerHTML = '<strong>Trap alert!</strong> Adding 2 TSAs double-counts the hidden inner flat circle inside the solid!'; } });
+  $('pred2').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const fb = $('pred2Fb'); if(b.dataset.p === '12.5'){ fb.className = 'fb show'; fb.innerHTML = '<strong>Spot on!</strong> <code>&pi;rl</code> ALWAYS uses the tilted slant height <code>l = &radic;(r&sup2; + h&sup2;)</code>!'; } else { fb.className = 'fb show warn'; fb.innerHTML = '<strong>Watch out!</strong> Vertical height <code>h</code> is for volume; surface area needs the slanted edge <code>l = &radic;(3.5&sup2; + 12&sup2;) = 12.5 cm</code>!'; } });
+
+  const SOLIDS = {
+    toy: {
+      p1k: 'CSA Cone (\u03c0rl)', p1v: '137.5 cm\u00b2', p2k: 'CSA Hemi (2\u03c0r\u00b2)', p2v: '77 cm\u00b2', tot: '214.5 cm\u00b2',
+      note: 'r = 3.5 cm, total = 15.5 cm \u21d2 cone h = 12 cm, l = 12.5 cm  |  TSA = 137.5 + 77 = <strong>214.5 cm\u00b2</strong>',
+      draw(svg){
+        svg.appendChild(svgEl('polygon', { points: '280,28 220,170 340,170', fill: 'rgba(56,217,255,.16)', stroke: '#38d9ff', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+        svg.appendChild(svgEl('path', { d: 'M220,170 A60,60 0 0 0 340,170', fill: 'rgba(255,198,66,.16)', stroke: '#ffc642', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('line', { x1: 220, y1: 170, x2: 340, y2: 170, stroke: '#fb7185', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(svgEl('text', { x: 280, y: 162, fill: '#fb7185', 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800 }, 'HIDDEN CIRCLE'));
+        svg.appendChild(svgEl('text', { x: 205, y: 102, fill: '#38d9ff', 'text-anchor': 'end', 'font-size': 12, 'font-weight': 800 }, 'l = 12.5 cm'));
+        svg.appendChild(svgEl('text', { x: 356, y: 102, fill: '#a9bed8', 'font-size': 12, 'font-weight': 700 }, 'cone h = 12 cm'));
+        svg.appendChild(svgEl('text', { x: 280, y: 252, fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800 }, 'r = 3.5 cm  (depth of hemi = 3.5 cm)'));
+      }
+    },
+    cap: {
+      p1k: 'CSA Cyl (2\u03c0rh)', p1v: '141.43 mm\u00b2', p2k: '2 Hemis (4\u03c0r\u00b2)', p2v: '78.57 mm\u00b2', tot: '220 mm\u00b2',
+      note: 'd = 5 mm (r = 2.5), total L = 14 mm \u21d2 cyl h = 9 mm  |  2\u03c0r(h + 2r) = 2(22/7)(2.5)(14) = <strong>220 mm\u00b2</strong>',
+      draw(svg){
+        svg.appendChild(svgEl('rect', { x: 185, y: 88, width: 190, height: 90, fill: 'rgba(56,217,255,.16)', stroke: '#38d9ff', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('path', { d: 'M185,88 A45,45 0 0 0 185,178', fill: 'rgba(255,198,66,.16)', stroke: '#ffc642', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('path', { d: 'M375,88 A45,45 0 0 1 375,178', fill: 'rgba(255,198,66,.16)', stroke: '#ffc642', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('line', { x1: 185, y1: 88, x2: 185, y2: 178, stroke: '#fb7185', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(svgEl('line', { x1: 375, y1: 88, x2: 375, y2: 178, stroke: '#fb7185', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(svgEl('text', { x: 280, y: 138, fill: '#38d9ff', 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800 }, 'cyl h = 9 mm'));
+        svg.appendChild(svgEl('text', { x: 280, y: 215, fill: '#fb7185', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800 }, 'Both red circles are HIDDEN inside!'));
+        svg.appendChild(svgEl('text', { x: 280, y: 66, fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800 }, 'Total length = 14 mm  (2.5 + 9 + 2.5)'));
+      }
+    },
+    dome: {
+      p1k: 'Cube (6a\u00b2)', p1v: '294 cm\u00b2', p2k: '+\u03c0r\u00b2 (2\u03c0r\u00b2\u2212\u03c0r\u00b2)', p2v: '38.5 cm\u00b2', tot: '332.5 cm\u00b2',
+      note: 'a = 7 cm, r = 3.5 cm  |  6a\u00b2 \u2212 \u03c0r\u00b2 + 2\u03c0r\u00b2 = 6(49) + (22/7)(3.5)\u00b2 = 294 + 38.5 = <strong>332.5 cm\u00b2</strong>',
+      draw(svg){
+        svg.appendChild(svgEl('rect', { x: 205, y: 120, width: 150, height: 115, fill: 'rgba(56,217,255,.16)', stroke: '#38d9ff', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('path', { d: 'M218,120 A62,62 0 0 1 342,120', fill: 'rgba(255,198,66,.18)', stroke: '#ffc642', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('line', { x1: 218, y1: 120, x2: 342, y2: 120, stroke: '#fb7185', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(svgEl('text', { x: 280, y: 185, fill: '#38d9ff', 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800 }, 'Cube: a = 7 cm'));
+        svg.appendChild(svgEl('text', { x: 280, y: 92, fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800 }, 'r = 3.5 cm dome'));
+        svg.appendChild(svgEl('text', { x: 280, y: 138, fill: '#fb7185', 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800 }, 'subtract covered \u03c0r\u00b2!'));
+      }
+    },
+    tent: {
+      p1k: 'CSA Cyl (2\u03c0rh)', p1v: '26.4 m\u00b2', p2k: 'CSA Cone (\u03c0rl)', p2v: '17.6 m\u00b2', tot: '44 m\u00b2',
+      note: 'r = 2 m, cyl h = 2.1 m, slant l = 2.8 m  |  26.4 + 17.6 = <strong>44 m\u00b2</strong> (canvas tent — NO floor!)',
+      draw(svg){
+        svg.appendChild(svgEl('polygon', { points: '280,34 195,122 365,122', fill: 'rgba(255,198,66,.16)', stroke: '#ffc642', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+        svg.appendChild(svgEl('rect', { x: 195, y: 122, width: 170, height: 108, fill: 'rgba(56,217,255,.16)', stroke: '#38d9ff', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('line', { x1: 195, y1: 122, x2: 365, y2: 122, stroke: '#fb7185', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(svgEl('text', { x: 280, y: 180, fill: '#38d9ff', 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800 }, 'cyl h = 2.1 m'));
+        svg.appendChild(svgEl('text', { x: 368, y: 74, fill: '#ffc642', 'font-size': 12, 'font-weight': 800 }, 'l = 2.8 m'));
+        svg.appendChild(svgEl('text', { x: 280, y: 252, fill: '#a9bed8', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, 'Base radius r = 2 m  (No floor cloth!)'));
+      }
+    }
+  };
+  function showSolid(k){
+    const s = SOLIDS[k], svg = $('solidSvg'); svg.innerHTML = ''; s.draw(svg);
+    $('p1K').textContent = s.p1k; $('p1V').textContent = s.p1v;
+    $('p2K').textContent = s.p2k; $('p2V').textContent = s.p2v;
+    $('totV').textContent = s.tot; $('solidNote').innerHTML = s.note;
+  }
+  $('solidBtns').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if(!b) return; document.querySelectorAll('#solidBtns button').forEach(x => x.classList.remove('preset-active')); b.classList.add('preset-active'); showSolid(b.dataset.s); });
+
+  const DISC = {
+    toy: [
+      { m: 'Cone height h = 15.5 \u2212 3.5 = 12 cm', w: 'Hemisphere height equals its radius r = 3.5 cm!' },
+      { m: 'Slant height l = \u221a(3.5\u00b2 + 12\u00b2) = \u221a156.25 = 12.5 cm', w: 'Pythagoras gives the tilted edge needed for \u03c0rl.' },
+      { m: 'CSA cone = (22/7)(3.5)(12.5) = 137.5 cm\u00b2', w: 'Note (22/7) \u00d7 3.5 = 11 — super clean mental math!' },
+      { m: 'CSA hemi = 2(22/7)(3.5)\u00b2 = 77 cm\u00b2  \u21d2  Total = 214.5 cm\u00b2', w: 'Add ONLY the two visible outer surfaces!', final: true }
+    ],
+    dome: [
+      { m: 'Cube TSA = 6a\u00b2 = 6 \u00d7 7\u00b2 = 294 cm\u00b2', w: 'Start with all 6 square faces of the cube.' },
+      { m: 'Subtract covered circle + add dome: \u2212\u03c0r\u00b2 + 2\u03c0r\u00b2 = +\u03c0r\u00b2', w: 'That one simplification saves tons of arithmetic!' },
+      { m: '\u03c0r\u00b2 = (22/7)(3.5)(3.5) = 38.5 cm\u00b2  \u21d2  Total = 332.5 cm\u00b2', w: '294 + 38.5 = 332.5 cm\u00b2! Exact AP SSC answer.', final: true }
+    ],
+    cap: [
+      { m: 'Radius r = d/2 = 2.5 mm;  cylinder h = 14 \u2212 2(2.5) = 9 mm', w: 'Two hemispherical caps take 2.5 mm each off the total length!' },
+      { m: 'Outer SA = 2\u03c0rh + 2(2\u03c0r\u00b2) = 2\u03c0r(h + 2r)', w: 'Factor out 2\u03c0r — notice h + 2r = 14, which cancels /7!' },
+      { m: '2 \u00d7 (22/7) \u00d7 2.5 \u00d7 14 = 2 \u00d7 22 \u00d7 2.5 \u00d7 2 = 220 mm\u00b2', w: 'Clean exact answer with zero messy decimals!', final: true }
+    ]
+  };
+  let dTab = 'toy', dShown = 1;
+  function renderDisc(){ const list = DISC[dTab]; $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `<li class="step-item ${s.final ? 'final' : ''}"><div class="step-num">Step ${i + 1} of ${list.length}</div><div class="step-math">${s.m}</div><div class="step-why"><strong>WHY?</strong> ${s.w}</div></li>`).join(''); $('discStatus').textContent = dShown >= list.length ? 'All steps shown!' : `Showing ${dShown} of ${list.length} steps.`; }
+  $('discTabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if(!b) return; dTab = b.dataset.tab; dShown = 1; document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderDisc(); });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  const TRAPS = {
+    t1: { ok: '<strong>Spot on!</strong> Skip both glued flat circles — only <code>2&pi;rh + 4&pi;r&sup2;</code> is visible!', no: '<strong>Trap!</strong> Glued ends are hidden inside the capsule!' },
+    t2: { ok: '<strong>Yes!</strong> Subtract the hemisphere depth (3.5 cm) to get cone <code>h = 12 cm</code>!', no: '<strong>Careful!</strong> 15.5 cm includes the 3.5 cm hemisphere at the bottom.' },
+    t3: { ok: '<strong>Exact!</strong> <code>6a&sup2; &minus; &pi;r&sup2; + 2&pi;r&sup2; = 6a&sup2; + &pi;r&sup2;</code>!', no: '<strong>Check why!</strong> Hemisphere CSA IS <code>2&pi;r&sup2;</code> — we subtract the covered circle <code>&pi;r&sup2;</code>!' }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => { g.addEventListener('click', e => { const b = e.target.closest('button[data-ok]'); if(!b) return; const k = g.dataset.trap, ok = b.dataset.ok === 'true', fb = $(`${k}Fb`); fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no; }); });
+
+  const QUIZ = {
+    p1: { desc: 'Part 1 • Formulas & Slant Height', items: [
+      { tag: '1m • Slant Height', type: 'num', q: 'Find the slant height l (cm) of a cone with r = 3 cm and h = 4 cm.', label: 'l (cm) =', ans: 5, hint: '\u221a(3\u00b2 + 4\u00b2).', explain: '3-4-5 right triangle \u21d2 l = 5 cm!' },
+      { tag: '1m • Hemisphere CSA', type: 'mcq', q: 'Curved surface area (CSA) of a hemisphere of radius r is:', opts: ['2\u03c0r\u00b2', '3\u03c0r\u00b2', '4\u03c0r\u00b2'], ans: 0, hint: 'Half of a sphere\u2019s 4\u03c0r\u00b2!', explain: 'CSA = 2\u03c0r\u00b2 (TSA = 3\u03c0r\u00b2 when you include the flat top).' }
+    ]},
+    p2: { desc: 'Part 2 • Combined Surface Areas (\u03c0 = 22/7)', items: [
+      { tag: '4m • Capsule', type: 'num', q: 'A capsule has total length 14 mm and diameter 5 mm. Find its surface area (mm\u00b2).', label: 'SA =', ans: 220, hint: '2\u03c0r(h + 2r) = 2(22/7)(2.5)(14).', explain: '220 mm\u00b2!' },
+      { tag: '4m • Cube + Dome', type: 'num', q: 'A hemisphere of radius 3.5 cm sits on a cube of side 7 cm. Find the total surface area (cm\u00b2).', label: 'TSA =', ans: 332.5, hint: '6(7\u00b2) + (22/7)(3.5\u00b2) = 294 + 38.5.', explain: '332.5 cm\u00b2!' }
+    ]}
+  };
+  let qSet = 'p1'; const scored = {};
+  function renderQuiz(){ const s = QUIZ[qSet]; $('quizDesc').textContent = s.desc; updateScore(); $('quizBody').innerHTML = s.items.map((it, i) => { const id = `${qSet}_${i}`; return it.type === 'mcq' ? `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div><div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}"></div></div>` : `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="ans-row"><label class="muted" style="font-weight:700">${it.label}</label><input id="qin_${id}" type="text" inputmode="decimal" placeholder="Answer"><button type="button" class="primary" data-chk="${i}">Check</button><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}"></div></div>`; }).join(''); }
+  function updateScore(){ const s = QUIZ[qSet]; let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; }); $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`; }
+  $('quizSets').addEventListener('click', e => { const b = e.target.closest('button[data-set]'); if(!b) return; qSet = b.dataset.set; document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderQuiz(); });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]'); if(h){ const i = Number(h.dataset.hint), fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]'); if(o){ const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans; if(ok) scored[`${qSet}_${i}`] = true; const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`; updateScore(); return; }
+    const c = e.target.closest('button[data-chk]'); if(c){ const i = Number(c.dataset.chk), raw = $(`qin_${qSet}_${i}`).value.trim(), val = Number(raw), fb = $(`qfb_${qSet}_${i}`); if(!Number.isFinite(val) || raw === ''){ fb.className = 'fb warn show'; fb.textContent = 'Type a number.'; return; } const ok = Math.abs(val - s.items[i].ans) < 0.2; if(ok) scored[`${qSet}_${i}`] = true; fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`; updateScore(); }
+  });
+  showSolid('toy'); renderDisc(); renderQuiz();
+})();
+</script>
+</body>
+</html>
