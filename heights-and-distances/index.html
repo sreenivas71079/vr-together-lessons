@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cline x1='10' y1='50' x2='54' y2='50' stroke='%23a9bed8' stroke-width='3'/%3E%3Crect x='42' y='18' width='8' height='32' rx='2' fill='%23ffc642'/%3E%3Cline x1='12' y1='50' x2='46' y2='18' stroke='%2338d9ff' stroke-width='3.5' stroke-dasharray='5 3'/%3E%3Ccircle cx='12' cy='46' r='3.5' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Heights &amp; Distances Lab — Elevation &amp; Depression · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:310px}
+
+  .slider-box{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 09 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Heights &amp; Distances: Measure Without Climbing!</h1>
+    <p class="lead">Use the Trigonometry you just learned to measure <strong>towers, trees, kites &amp; ladders</strong> from the ground! Switch between <strong>Elevation (looking UP)</strong> and <strong>Depression (looking DOWN)</strong> and watch the Z-angle magic live.</p>
+    <div class="companion-strip">
+      <span>Ready for the big 8-mark two-triangle problems (boats, towers &amp; poles)?</span>
+      <a href="../double-triangle-heights/">Open Part B: Double-Triangle 8m Lab &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any formula: how do you measure a tall temple gopuram?</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Imagine standing on the ground looking <strong>straight ahead</strong> (horizontal eye line), then tilting your head <strong>UP</strong> to see the top of a tower. As you <strong>walk closer</strong> to the tower, what happens to that upward angle?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="big">It gets BIGGER (you have to tilt your head back steeper!)</button>
+      <button type="button" data-p="small">It gets smaller</button>
+      <button type="button" data-p="same">It stays the same</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: looking UP vs looking DOWN</h3>
+    <p class="muted">Suppose Rama stands on a balcony looking <strong>DOWN</strong> at a bicycle at a <code>30&deg;</code> angle below his horizontal eye line. What angle of elevation does the bicycle &ldquo;see&rdquo; looking UP at Rama?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="30">Exact same 30&deg; (alternate interior Z-angle!)</button>
+      <button type="button" data-p="60">60&deg; (90&deg; &minus; 30&deg;)</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; Interactive Line-of-Sight Lab</p>
+    <h2>Elevation vs Depression &amp; Which Ratio Fits?</h2>
+    <p class="muted">Switch modes to see the <strong>horizontal eye-level line</strong> move from ground to rooftop — notice how the <strong>Z-angle</strong> keeps the triangle angle equal! Snap to <strong>30&deg;, 45&deg;, or 60&deg;</strong> for exact textbook numbers.</p>
+
+    <div class="btn-row">
+      <button type="button" id="modeElev" class="active-tab">Angle of Elevation (Looking UP)</button>
+      <button type="button" id="modeDep">Angle of Depression (Looking DOWN)</button>
+    </div>
+
+    <div class="btn-row" id="snapBtns">
+      <button type="button" data-ang="30" data-dist="20">Tower: d=20m, 30&deg;</button>
+      <button type="button" data-ang="45" data-dist="15" class="preset-active">Tower: d=15m, 45&deg;</button>
+      <button type="button" data-ang="60" data-dist="10">Tower: d=10m, 60&deg;</button>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="hdSvg" viewBox="0 0 560 300" role="img" aria-label="Interactive height and distance diagram showing line of sight, horizontal eye level, and right triangle"></svg>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head"><span>Angle &theta; (from horizontal line of sight!)</span><span class="val" id="angLabel">45&deg;</span></div>
+      <input id="angSlider" type="range" min="15" max="75" value="45" step="1" aria-label="Sight angle">
+      <div class="slider-head" style="margin-top:8px"><span>Ground distance d from tower foot</span><span class="val" id="distLabel">15 m</span></div>
+      <input id="distSlider" type="range" min="5" max="35" value="15" step="1" aria-label="Ground distance">
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat amber"><div class="k">Height h (= d &times; tan &theta;)</div><div class="v" id="hOut">15.0 m</div></div>
+      <div class="stat cyan"><div class="k">Line of Sight L (= d / cos &theta;)</div><div class="v" id="lOut">21.2 m</div></div>
+      <div class="stat green"><div class="k">Ratio Used (Opp/Adj)</div><div class="v" id="ratioOut">tan 45&deg; = 1</div></div>
+    </div>
+    <p class="muted" id="liveCalc" style="font-family:var(--mono);color:var(--text);font-size:14px;text-align:center"></p>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Walkthroughs with WHY?</p>
+    <h2>Pick the right ratio in 3 seconds — every time</h2>
+
+    <div class="btn-row" id="discTabs" role="tablist">
+      <button type="button" role="tab" data-tab="zangle" class="active-tab">Part 1 &bull; Z-Angle Rule</button>
+      <button type="button" role="tab" data-tab="pick">Part 1 &bull; sin vs cos vs tan</button>
+      <button type="button" role="tab" data-tab="kite">Part 2 &bull; Kite / Ladder (2m)</button>
+      <button type="button" role="tab" data-tab="tree">Part 2 &bull; Broken Tree (4m)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 classic Heights &amp; Distances traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Measuring Depression Against the Wall</div>
+      <p class="q-prompt">From the top of a lighthouse, Veera looks down at a boat at <strong>angle of depression 30&deg;</strong>. Where does the <code>30&deg;</code> sit at the top?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">Between the HORIZONTAL dashed line and the line of sight (so the ground angle at the boat is also 30&deg; by Z-angle!)</button>
+        <button type="button" data-ok="false">Between the vertical lighthouse wall and the line of sight</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Kite String or Ladder = Hypotenuse!</div>
+      <p class="q-prompt">A kite flies with a <strong>60 m tight string</strong> making <code>30&deg;</code> with the ground. Which ratio finds the <strong>height</strong> of the kite?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">tan 30&deg; (because heights usually use tan)</button>
+        <button type="button" data-ok="true">sin 30&deg; — because we want Opposite (height) and we are given Hypotenuse (string)!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Forgetting the Observer&rsquo;s Eye Height</div>
+      <p class="q-prompt">A <strong>1.5 m tall</strong> student stands <code>28.5 m</code> from a chimney and looks up at <code>45&deg;</code>. The triangle gives <code>28.5 m</code>. What is the FULL chimney height?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">30.0 m — always add the observer&rsquo;s 1.5 m eye height: 28.5 + 1.5 = 30 m!</button>
+        <button type="button" data-ok="false">28.5 m</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Test yourself across 1m, 2m &amp; 4m problems</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; Short Answers (2m/4m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick angle &amp; ratio checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../double-triangle-heights/">Next: Part B &bull; Two-Triangle 8m Lab &rarr;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'big'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Exact instinct!</strong> Stand far from a building — easy look. Stand right underneath — you have to crane your neck straight UP! Closer to the tower = <strong>BIGGER angle</strong> (remember this for 8-mark two-boat problems!).';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Imagine sitting in the front row vs back row of a cinema!</strong> Front row (closer) tilts your head WAY higher — so walking closer makes the angle <strong>BIGGER</strong>!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === '30'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>YES!</strong> Both horizontal lines are parallel, so the diagonal line of sight creates equal <strong>alternate interior (Z) angles</strong>: depression <code>30&deg;</code> = elevation <code>30&deg;</code>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Switch to Depression mode below!</strong> The horizontal balcony line and the ground are parallel, making a <strong>Z-shape</strong> — so both angles equal <strong>30&deg;</strong>!';
+    }
+  });
+
+  // ---------- Lab: Single-Triangle Elevation / Depression ----------
+  let mode = 'elev'; // 'elev' or 'dep'
+  function exactTanText(deg){
+    if(deg === 30) return 'tan 30° = 1/√3';
+    if(deg === 45) return 'tan 45° = 1';
+    if(deg === 60) return 'tan 60° = √3';
+    return `tan ${deg}° = ${Math.tan(deg * Math.PI / 180).toFixed(2)}`;
+  }
+  function renderHD(){
+    const deg = Number($('angSlider').value);
+    const d = Number($('distSlider').value);
+    $('angLabel').textContent = `${deg}°`;
+    $('distLabel').textContent = `${d} m`;
+
+    const rad = deg * Math.PI / 180;
+    const h = d * Math.tan(rad);
+    const L = d / Math.cos(rad);
+
+    $('hOut').textContent = `${h.toFixed(1)} m`;
+    $('lOut').textContent = `${L.toFixed(1)} m`;
+    $('ratioOut').textContent = exactTanText(deg);
+    if(deg === 30){
+      $('liveCalc').textContent = `tan 30° = h / ${d}  ⇒  h = ${d} / √3 ≈ ${h.toFixed(2)} m`;
+    } else if(deg === 45){
+      $('liveCalc').textContent = `tan 45° = h / ${d}  ⇒  h = ${d} × 1 = ${d} m (tower height = distance!)`;
+    } else if(deg === 60){
+      $('liveCalc').textContent = `tan 60° = h / ${d}  ⇒  h = ${d}√3 ≈ ${h.toFixed(2)} m`;
+    } else {
+      $('liveCalc').textContent = `tan ${deg}° = h / ${d}  ⇒  h = ${d} × ${Math.tan(rad).toFixed(3)} ≈ ${h.toFixed(2)} m`;
+    }
+
+    const svg = $('hdSvg');
+    svg.innerHTML = '';
+    const gy = 250; // ground y
+    const maxW = 350, maxH = 175;
+    let scale = Math.min(maxW / d, maxH / Math.max(h, 1));
+    scale = Math.max(3, Math.min(scale, 14));
+    const wPx = Math.max(95, Math.min(maxW, d * scale));
+    const hPx = Math.max(55, Math.min(maxH, h * scale));
+    const ox = 110;          // observer/boat x (left)
+    const tx = ox + wPx;     // tower x (right)
+    const ty = gy - hPx;     // tower top y
+
+    // Ground
+    svg.appendChild(svgEl('line', { x1: 45, y1: gy, x2: 520, y2: gy, stroke: '#6c8bb0', 'stroke-width': 2.5 }));
+    // Triangle fill
+    svg.appendChild(svgEl('polygon', { points: `${ox},${gy} ${tx},${gy} ${tx},${ty}`, fill: 'rgba(56,217,255,.11)' }));
+    // Tower
+    svg.appendChild(svgEl('rect', { x: tx, y: ty, width: 16, height: hPx, fill: 'rgba(255,198,66,.22)', stroke: '#ffc642', 'stroke-width': 2.5, rx: 3 }));
+    // 90° square at tower foot
+    svg.appendChild(svgEl('path', { d: `M${tx - 12},${gy} L${tx - 12},${gy - 12} L${tx},${gy - 12}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+    // Line of sight
+    svg.appendChild(svgEl('line', { x1: ox, y1: gy, x2: tx, y2: ty, stroke: '#38d9ff', 'stroke-width': 3, 'stroke-dasharray': '7 4' }));
+
+    // Angle arc at ground
+    const rArc = Math.min(44, wPx * 0.4);
+    const phi = Math.atan2(hPx, wPx);
+    const ax1 = ox + rArc, ay1 = gy;
+    const ax2 = ox + rArc * Math.cos(phi), ay2 = gy - rArc * Math.sin(phi);
+    svg.appendChild(svgEl('path', { d: `M${ax1},${ay1} A${rArc},${rArc} 0 0 0 ${ax2.toFixed(1)},${ay2.toFixed(1)}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2.6 }));
+    svg.appendChild(svgEl('text', { x: ox + rArc + 12, y: gy - 10, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800 }, `${deg}°`));
+
+    if(mode === 'dep'){
+      // Horizontal eye-level dashed line from tower top leftward
+      svg.appendChild(svgEl('line', { x1: ox - 10, y1: ty, x2: tx, y2: ty, stroke: '#fb7185', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
+      // Depression arc at top (below horizontal)
+      const dx1 = tx - rArc, dy1 = ty;
+      const dx2 = tx - rArc * Math.cos(phi), dy2 = ty + rArc * Math.sin(phi);
+      svg.appendChild(svgEl('path', { d: `M${dx1},${dy1} A${rArc},${rArc} 0 0 0 ${dx2.toFixed(1)},${dy2.toFixed(1)}`, fill: 'none', stroke: '#fb7185', 'stroke-width': 2.6 }));
+      svg.appendChild(svgEl('text', { x: tx - rArc - 26, y: ty + 18, fill: '#fda4af', 'font-size': 12.5, 'font-weight': 800 }, `${deg}°`));
+      svg.appendChild(svgEl('text', { x: ox + 20, y: ty - 8, fill: '#fda4af', 'font-size': 11.5, 'font-weight': 700 }, 'Horizontal eye line (Z-angle!)'));
+      // Observer on top, boat/target on ground
+      svg.appendChild(svgEl('circle', { cx: tx + 8, cy: ty - 8, r: 5.5, fill: '#ffc642', stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('circle', { cx: ox, cy: gy, r: 6, fill: '#34d399', stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: ox, y: gy + 22, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'Object / Boat'));
+    } else {
+      // Elevation: observer on ground
+      svg.appendChild(svgEl('circle', { cx: ox, cy: gy, r: 6, fill: '#34d399', stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: ox, y: gy + 22, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'middle' }, 'Observer (Eye)'));
+      svg.appendChild(svgEl('text', { x: (ox + tx) / 2 - 14, y: (gy + ty) / 2 - 10, fill: '#38d9ff', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'end' }, `Line of sight = ${L.toFixed(1)} m`));
+    }
+
+    // Distance & height labels
+    svg.appendChild(svgEl('text', { x: (ox + tx) / 2, y: gy + 22, fill: '#a9bed8', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, `d = ${d} m`));
+    svg.appendChild(svgEl('text', { x: tx + 24, y: (gy + ty) / 2 + 4, fill: '#ffe08a', 'font-size': 12.5, 'font-weight': 800 }, `h = ${h.toFixed(1)} m`));
+  }
+
+  $('modeElev').addEventListener('click', () => {
+    mode = 'elev'; $('modeElev').classList.add('active-tab'); $('modeDep').classList.remove('active-tab'); renderHD();
+  });
+  $('modeDep').addEventListener('click', () => {
+    mode = 'dep'; $('modeDep').classList.add('active-tab'); $('modeElev').classList.remove('active-tab'); renderHD();
+  });
+  $('angSlider').addEventListener('input', renderHD);
+  $('distSlider').addEventListener('input', renderHD);
+  $('snapBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ang]'); if(!b) return;
+    document.querySelectorAll('#snapBtns button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    $('angSlider').value = b.dataset.ang;
+    $('distSlider').value = b.dataset.dist;
+    renderHD();
+  });
+
+  // ---------- Stage 03 Discover Steppers ----------
+  const DISC = {
+    zangle: [
+      { m: 'Draw the horizontal dashed eye-level line FIRST.', w: 'Every angle of elevation OR depression is measured from a flat horizontal line — NEVER from a vertical wall!' },
+      { m: 'Elevation: tilt line of sight UP from horizontal.', w: 'Think: looking UP at a tower top, kite, or aeroplane.' },
+      { m: 'Depression: tilt line of sight DOWN from horizontal.', w: 'Think: standing on a lighthouse or roof looking DOWN at a boat or car.' },
+      { m: 'Angle of depression = Angle of elevation (Z-angle!).', w: 'Because the top horizontal line is parallel to the ground, alternate interior angles are always equal!', final: true }
+    ],
+    pick: [
+      { m: 'Circle the 2 sides in the problem: what is GIVEN & what is ASKED?', w: 'Always label them Opposite (height), Adjacent (ground), or Hypotenuse (string/ladder/ramp).' },
+      { m: 'Height & Ground (Opp & Adj)  →  use  tan θ', w: 'Most tower, shadow, and pole problems use tan 30°=1/√3, tan 45°=1, or tan 60°=√3!' },
+      { m: 'Height & String/Ramp (Opp & Hyp)  →  use  sin θ', w: 'Used for kite strings, ramps, and slanted wires when height is asked.' },
+      { m: 'Ground & Ladder (Adj & Hyp)  →  use  cos θ', w: 'Used when a ladder leans against a wall and you need the foot distance from the wall!', final: true }
+    ],
+    kite: [
+      { m: 'Kite string L = 60 m (Hypotenuse), angle with ground = 30°.', w: 'A tight string flies straight, forming the sloping hypotenuse of a right triangle.' },
+      { m: 'We want height h (Opposite). Choose sin 30° = h / 60.', w: 'Because Opp ÷ Hyp = sin θ!' },
+      { m: 'sin 30° = 1/2  ⇒  1/2 = h / 60  ⇒  h = 60 ÷ 2 = 30 m', w: 'Multiply both sides by 60 to isolate h cleanly!', final: true }
+    ],
+    tree: [
+      { m: 'A tree breaks at B and its top touches the ground at C, 8 m from foot A (∠ACB = 30°).', w: 'Total original height of the tree = standing piece (AB) + bent sloping piece (BC)!' },
+      { m: 'Find standing part: tan 30° = AB / 8  ⇒  AB = 8 / √3 m', w: 'Opposite ÷ Adjacent = tan 30°.' },
+      { m: 'Find bent part: cos 30° = 8 / BC  ⇒  √3/2 = 8 / BC  ⇒  BC = 16 / √3 m', w: 'Adjacent ÷ Hypotenuse = cos 30°.' },
+      { m: 'Total height = 8/√3 + 16/√3 = 24/√3 = (24√3)/3 = 8√3 ≈ 13.86 m', w: 'Rationalise by multiplying top & bottom by √3 (remember √3 × √3 = 3)!', final: true }
+    ]
+  };
+  let dTab = 'zangle', dShown = 1;
+  function renderDisc(){
+    const list = DISC[dTab];
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'All steps shown! Try another tab above.' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    dTab = b.dataset.tab; dShown = 1;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderDisc();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Spot on!</strong> Always draw the flat horizontal line at the top first — that gives a clean Z-angle down at the boat!',
+      no: '<strong>Careful!</strong> Measuring against the vertical wall gives <code>60°</code> instead of <code>30°</code>! Always measure depression from the <strong>horizontal line</strong>.'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> Opposite (height) ÷ Hypotenuse (string) = <strong>sin 30°</strong> → <code>h = 60 × 1/2 = 30 m</code>!',
+      no: '<strong>Check which two sides you have!</strong> String = <strong>Hypotenuse</strong>, Height = <strong>Opposite</strong>. <code>tan</code> needs Adjacent (ground), not Hypotenuse — so use <strong>sin 30°</strong>!'
+    },
+    t3: {
+      ok: '<strong>Yes!</strong> Always check whether the observer has a given height — here <code>28.5 + 1.5 = 30.0 m</code>!',
+      no: '<strong>Don’t stop early!</strong> The triangle sits at the student’s <strong>eye level (1.5 m above ground)</strong> — add <code>1.5 m</code> for the full chimney height!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Quiz ----------
+  const QUIZ = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark checks',
+      items: [
+        { tag: '1m • Equal Shadow', type: 'num', q: 'When a pole’s height equals the length of its shadow, what is the Sun’s angle of elevation (in degrees)?', label: 'Angle (°) =', ans: 45, hint: 'tan θ = height ÷ shadow = 1.', explain: 'tan 45° = 1! Whenever height = shadow, the Sun’s elevation is always 45°!' },
+        { tag: '1m • Walking Closer', type: 'mcq', q: 'If a shadow shrinks from 20 m to 10 m, what happens to the Sun’s angle of elevation?', opts: ['Increases', 'Decreases', 'Stays the same'], ans: 0, hint: 'Shorter shadow = Sun is higher overhead!', explain: 'Shorter shadow means a steeper triangle → the angle of elevation INCREASES!' },
+        { tag: '1m • Z-Angle Check', type: 'num', q: 'From a rooftop, the angle of depression of a car is 60°. What is the angle of elevation of the rooftop from the car (°)?', label: 'Angle (°) =', ans: 60, hint: 'Alternate interior (Z) angles are equal!', explain: 'Always equal — 60°!' }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • Short Answers — 2-mark & 4-mark calculations',
+      items: [
+        { tag: '2m • Kite Height', type: 'num', q: 'A kite flies on a tight 60 m string at 30° to the ground. Find the kite’s height (m).', label: 'Height (m) =', ans: 30, hint: 'h = 60 × sin 30° = 60 × 1/2.', explain: 'h = 60 × 1/2 = 30 m!' },
+        { tag: '2m • Ladder Foot', type: 'num', q: 'A 10 m ladder leans against a wall at 60° to the ground. How far is its foot from the wall (m)?', label: 'Distance (m) =', ans: 5, hint: 'd = 10 × cos 60° = 10 × 1/2.', explain: 'd = 10 × 1/2 = 5 m!' },
+        { tag: '4m • Observer Height', type: 'num', q: 'A 1.5 m tall observer stands 28.5 m from a tower; elevation to top is 45°. Find the FULL height of the tower (m).', label: 'Full height (m) =', ans: 30, hint: 'First find h = 28.5 × tan 45°, then add 1.5 m!', explain: '28.5 × 1 + 1.5 = 30 m!' }
+      ]
+    }
+  };
+  let qSet = 'p1';
+  const scored = {};
+  function renderQuiz(){
+    const s = QUIZ[qSet];
+    $('quizDesc').textContent = s.desc;
+    updateScore();
+    $('quizBody').innerHTML = s.items.map((it, i) => {
+      const id = `${qSet}_${i}`;
+      if(it.type === 'mcq'){
+        return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+          <div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div>
+          <div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div>
+          <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+      }
+      return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+        <div class="ans-row"><label for="qin_${id}" class="muted" style="font-weight:700">${it.label}</label>
+          <input id="qin_${id}" type="text" inputmode="numeric" placeholder="Answer" autocomplete="off">
+          <button type="button" class="primary" data-chk="${i}">Check Answer</button>
+          <button type="button" data-hint="${i}">Show Hint</button></div>
+        <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+    }).join('');
+  }
+  function updateScore(){
+    const s = QUIZ[qSet];
+    let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; });
+    $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`;
+  }
+  $('quizSets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-set]'); if(!b) return;
+    qSet = b.dataset.set;
+    document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderQuiz();
+  });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]');
+    if(h){ const i = Number(h.dataset.hint); const fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]');
+    if(o){
+      const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`;
+      updateScore(); return;
+    }
+    const c = e.target.closest('button[data-chk]');
+    if(c){
+      const i = Number(c.dataset.chk), val = Number($(`qin_${qSet}_${i}`).value.trim());
+      const fb = $(`qfb_${qSet}_${i}`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite — check why:</strong> ${s.items[i].hint}`;
+      updateScore();
+    }
+  });
+
+  // Init
+  renderHD();
+  renderDisc();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
