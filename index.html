@@ -4,32 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d1a">
-<title>V R TOGETHER — Interactive Math Lessons</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>V R TOGETHER — AP SSC 10th Maths Interactive Lessons</title>
 <style>
-  :root{--bg:#060b16;--card:#0e1b31;--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--text:#f4f8ff;--muted:#a9bed8;}
+  :root{
+    --bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;
+    --text:#f4f8ff;--muted:#a9bed8;
+  }
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
-       background:radial-gradient(circle at 30% 15%,#162b4f 0%,#060b16 62%);}
-  main{max-width:860px;margin:0 auto;padding:44px 20px 64px}
+       background:radial-gradient(circle at 30% 12%,#162b4f 0%,#060b16 62%);line-height:1.5}
+  main{max-width:920px;margin:0 auto;padding:40px 20px 64px}
   .badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);
-         color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.08em;background:rgba(255,198,66,.08)}
-  h1{margin:16px 0 10px;font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.02em}
-  .lead{color:var(--muted);font-size:18px;line-height:1.55;max-width:640px;margin:0 0 28px}
-  .seq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+         color:var(--amber);font-weight:700;font-size:12.5px;letter-spacing:.08em;background:rgba(255,198,66,.08)}
+  h1{margin:16px 0 10px;font-size:clamp(30px,6vw,50px);line-height:1.08;letter-spacing:-.02em}
+  .lead{color:var(--muted);font-size:17.5px;line-height:1.55;max-width:680px;margin:0 0 22px}
+  .exam-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;padding:14px 16px;border-radius:16px;
+              background:rgba(14,27,49,.88);border:1px solid rgba(255,198,66,.35)}
+  .exam-pill{font-size:13px;font-weight:700;color:var(--text);padding:5px 10px;border-radius:999px;
+             background:var(--card2);border:1px solid rgba(255,255,255,.12)}
+  .exam-pill strong{color:var(--amber)}
+  .exam-pill.green strong{color:var(--green)}
+  .seq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
   .seq span{padding:7px 12px;border-radius:10px;background:rgba(56,217,255,.09);border:1px solid rgba(56,217,255,.28);
             color:var(--cyan);font-size:13px;font-weight:600}
-  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-  .card{background:var(--card);border:1px solid rgba(56,217,255,.32);border-radius:20px;padding:24px;
-        text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px;
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
+  .section-head h2{margin:0;font-size:21px;color:var(--text)}
+  .section-head span{font-size:13px;color:var(--muted)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
+  .card{background:var(--card);border:1px solid rgba(56,217,255,.32);border-radius:20px;padding:22px;
+        text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;
         transition:transform .16s ease,border-color .16s ease}
-  .card:hover{transform:translateY(-3px);border-color:var(--amber)}
-  .tag{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
-  .card h2{margin:0;font-size:22px}
-  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-  .cta{margin-top:8px;color:var(--amber);font-weight:700;font-size:15px}
-  .soon{opacity:.68;border-style:dashed}
-  .soon .tag{color:var(--muted)}
-  footer{margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);
+  a.card:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .tag{font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase}
+  .tag.w1{color:var(--amber)}
+  .tag.w2{color:var(--cyan)}
+  .card h3{margin:0;font-size:20px;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .cta{margin-top:auto;padding-top:8px;color:var(--amber);font-weight:700;font-size:14.5px}
+  .soon{opacity:.78;border-style:dashed;border-color:rgba(169,190,216,.28);padding:16px 18px}
+  .soon h3{font-size:17px}
+  .soon p{font-size:13.5px}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .marks{font-size:11.5px;font-weight:700;color:var(--text);padding:3px 8px;border-radius:999px;
+         background:rgba(255,255,255,.08);white-space:nowrap}
+  .note{margin-top:16px;font-size:12.5px;color:var(--muted)}
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
          color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   footer a{color:var(--cyan);text-decoration:none;font-weight:600}
 </style>
@@ -38,34 +59,124 @@
 <main>
   <span class="badge">V R TOGETHER &bull; THINK &bull; DISCOVER &bull; GROW</span>
   <h1>Interactive Math Lessons</h1>
-  <p class="lead">Where Mathematics is not memorised — it is discovered. Play with graphs, test your predictions, catch common traps, and verify your own reasoning right on your phone.</p>
-  <div class="seq">
+  <p class="lead">Built for <strong>AP SSC 10th Class</strong> students to discover Maths visually — free, fast, and phone-ready. Play with graphs, test your predictions, catch common exam traps, and build real confidence.</p>
+
+  <div class="exam-strip" aria-label="AP SSC 2027 study targets">
+    <span class="exam-pill green"><strong>5 of 14</strong> chapters live</span>
+    <span class="exam-pill">Target Complete: <strong>Feb 28, 2027</strong></span>
+    <span class="exam-pill">AP SSC Maths Exam: <strong>Mar 23, 2027</strong></span>
+    <span class="exam-pill">Paper: <strong>100 Marks</strong> (33 Qs)</span>
+  </div>
+
+  <div class="seq" aria-label="5-stage learning method">
     <span>1. Predict</span><span>2. Explore</span><span>3. Discover</span><span>4. Understand</span><span>5. Own</span>
+  </div>
+
+  <div class="section-head">
+    <h2>Live Interactive Lessons</h2>
+    <span>Start exploring right now on your phone</span>
   </div>
   <div class="grid">
     <a class="card" href="./quadratic/">
-      <span class="tag">Live &bull; Class 10 Algebra</span>
-      <h2>Quadratic Equations &amp; Discriminant</h2>
+      <div class="meta-row">
+        <span class="tag">Live &bull; Ch 04 Algebra</span>
+        <span class="marks">Ref: 7m</span>
+      </div>
+      <h3>Quadratic Equations &amp; Discriminant</h3>
       <p>Type any quadratic like <strong>x&sup2;&minus;5x+6</strong>, inspect the live parabola, watch roots, vertex &amp; symmetry, spot misconceptions, and solve step by step.</p>
       <span class="cta">Open Interactive Lesson &rarr;</span>
     </a>
     <a class="card" href="./linear-graph/">
-      <span class="tag">Live &bull; Class 9 &amp; 10 Graphs</span>
-      <h2>Linear Graphs: 3 Points &amp; Elevator Rule</h2>
+      <div class="meta-row">
+        <span class="tag">Live &bull; Ch 03 Core &bull; EP 03</span>
+        <span class="marks">Ref: 11m</span>
+      </div>
+      <h3>Linear Graphs: 3 Points &amp; Elevator Rule</h3>
       <p>Turn equations like <strong>2x+3y=6</strong> into clean integer points (no ugly fractions!), animate Aadi&rsquo;s Elevator Rule, catch errors with a 3rd point, and test yourself.</p>
       <span class="cta">Open Interactive Lesson &rarr;</span>
     </a>
+    <a class="card" href="./probability/">
+      <div class="meta-row">
+        <span class="tag">Live &bull; Ch 14 &bull; EP 05</span>
+        <span class="marks">Ref: 13m</span>
+      </div>
+      <h3>Probability: Coins, Dice &amp; Cards</h3>
+      <p>Run live coins, dice &amp; playing-card experiments, see why every outcome matters, catch 1m/4m/8m exam traps, and practice step by step.</p>
+      <span class="cta">Open Interactive Lesson &rarr;</span>
+    </a>
+    <a class="card" href="./statistics/">
+      <div class="meta-row">
+        <span class="tag">Live &bull; Ch 13 &bull; EP 06</span>
+        <span class="marks">Ref: 12m</span>
+      </div>
+      <h3>Statistics: Mean, Median &amp; Mode</h3>
+      <p>Build grouped frequency tables, inspect dynamic &ldquo;WHY?&rdquo; notes for every column and formula step, and master 8-mark problems with 4 quiz sets.</p>
+      <span class="cta">Open Interactive Lesson &rarr;</span>
+    </a>
+    <a class="card" href="./coordinate-geometry/">
+      <div class="meta-row">
+        <span class="tag">Live &bull; Ch 07 &bull; EP 07</span>
+        <span class="marks">Ref: 10m</span>
+      </div>
+      <h3>Coordinate Geometry</h3>
+      <p>Plot custom points on a live grid, explore Distance, Section, Midpoint, Trisection &amp; collinearity visually, and practice across 4 quiz sets.</p>
+      <span class="cta">Open Interactive Lesson &rarr;</span>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2>AP SSC 2027 Chapter Roadmap (by Priority)</h2>
+    <span>Publishing Wave by Wave through Feb 28</span>
+  </div>
+  <div class="grid">
     <div class="card soon">
-      <span class="tag">Coming Soon</span>
-      <h2>Arithmetic Progressions</h2>
-      <p>Visual step patterns, nth term, and sum intuition guided by Vasishta Sir, Rama, Mythili, Aadi &amp; Veera.</p>
+      <div class="meta-row"><span class="tag w1">Wave 1 &bull; Ch 01</span><span class="marks">Ref: 9m</span></div>
+      <h3>Real Numbers</h3>
+      <p>Factor trees, HCF&times;LCM intuition &amp; structured &radic;2 / &radic;3 irrationality proofs.</p>
     </div>
     <div class="card soon">
-      <span class="tag">Coming Soon</span>
-      <h2>Trigonometry &amp; Heights</h2>
-      <p>Interactive right triangles, angle sliders, and real-world elevation &amp; depression experiments.</p>
+      <div class="meta-row"><span class="tag w2">Wave 2 &bull; Ch 02</span><span class="marks">Ref: 7m</span></div>
+      <h3>Polynomials</h3>
+      <p>Zeros on the graph &amp; live sum/product relationship checks (no choice — must master).</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag w2">Wave 2 &bull; Ch 08</span><span class="marks">Ref: 7m</span></div>
+      <h3>Introduction to Trigonometry</h3>
+      <p>Right-triangle ratio sliders, 0&deg;&ndash;90&deg; table builder &amp; identity step proofs.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag w2">Wave 2 &bull; Ch 10</span><span class="marks">Ref: 7m</span></div>
+      <h3>Circles</h3>
+      <p>Interactive tangents, perpendicular radii &amp; equal tangent length explorer.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag">Wave 3 &bull; Ch 05</span><span class="marks">Ref: 5+(8)m</span></div>
+      <h3>Arithmetic Progressions</h3>
+      <p>Visual step patterns, nth term &amp; sum intuition with Vasishta Sir, Rama, Mythili, Aadi &amp; Veera.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag">Wave 3 &bull; Ch 12</span><span class="marks">Ref: 5+(8)m</span></div>
+      <h3>Surface Areas &amp; Volumes</h3>
+      <p>Combined solids visualizer comparing curved vs total surface area traps.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag">Wave 3 &bull; Ch 06</span><span class="marks">Ref: 3+(8)m</span></div>
+      <h3>Triangles</h3>
+      <p>Basic Proportionality Theorem (Thales) slider &amp; similarity proof builder.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag">Wave 3 &bull; Ch 09</span><span class="marks">Ref: 3+(8)m</span></div>
+      <h3>Applications of Trigonometry</h3>
+      <p>Interactive elevation &amp; depression angle experiments for height &amp; distance problems.</p>
+    </div>
+    <div class="card soon">
+      <div class="meta-row"><span class="tag">Wave 3 &bull; Ch 11</span><span class="marks">Ref: 1+(8)m</span></div>
+      <h3>Areas Related to Circles</h3>
+      <p>Dynamic sector &amp; segment area slices linking angle &theta; to fraction of circle.</p>
     </div>
   </div>
+  <p class="note">*Chapter marks reflect the 2026&ndash;27 AP SSC reference blueprint; <code>(8)</code> indicates an internal-choice 8-mark alternative in Section IV. Always verify final weights with the official BSEAP 2027 blueprint PDF.</p>
+
   <footer>
     <span>V R TOGETHER &bull; Mathematics made visual, smart, and memorable.</span>
     <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">Watch on YouTube (@VRTOGETHER-VRSS) &rarr;</a>

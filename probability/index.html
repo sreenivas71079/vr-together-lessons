@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16' stroke='%2338d9ff' stroke-width='3'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='%230e1b31' stroke='%23ffc642' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='3.5' fill='%2338d9ff'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%2338d9ff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23ffc642'/%3E%3C/svg%3E">
+<title>Probability Lab — Coins, Dice &amp; Cards · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#15294a 0%,#060b16 62%);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:840px;margin:0 auto;padding:22px 14px 64px}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:10px;flex-wrap:wrap;margin-bottom:14px
+  }
+  .back{
+    display:inline-flex;align-items:center;min-height:44px;
+    color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    padding:6px 4px
+  }
+  .back:hover,.back:focus-visible{color:var(--amber);outline:none}
+  .brand{
+    padding:6px 13px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);
+    color:var(--amber);background:rgba(255,198,66,.08);
+    font-size:12px;font-weight:800;letter-spacing:.08em
+  }
+  h1{margin:4px 0 8px;font-size:clamp(26px,5.2vw,40px);line-height:1.12;letter-spacing:-.02em}
+  .sub{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.55}
+  .stage-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+  .stage-strip a{
+    display:inline-flex;align-items:center;min-height:36px;
+    padding:4px 11px;border-radius:9px;text-decoration:none;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+    color:var(--cyan);font-size:12.5px;font-weight:700;transition:.14s ease
+  }
+  .stage-strip a:hover{border-color:var(--amber);color:var(--amber)}
+  .meta-pill{
+    display:inline-block;padding:3px 9px;border-radius:999px;
+    background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);
+    color:var(--green);font-size:12px;font-weight:700;margin-left:4px;vertical-align:middle
+  }
+  section{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:18px 16px;margin-bottom:16px
+  }
+  @media(min-width:640px){section{padding:22px 22px}}
+  .kicker{
+    font-size:12px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--amber);margin:0 0 6px
+  }
+  h2{margin:0 0 8px;font-size:clamp(19px,3.6vw,23px);line-height:1.25}
+  h3{margin:0 0 8px;font-size:16px;color:var(--text)}
+  p{margin:0 0 10px;color:var(--muted);font-size:15px}
+  .mono{font-family:ui-monospace,Consolas,monospace}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{
+    min-height:44px;padding:10px 15px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.2);
+    background:var(--card2);color:var(--text);
+    font-family:inherit;font-size:14.5px;font-weight:700;
+    cursor:pointer;transition:.14s ease;touch-action:manipulation
+  }
+  button:hover{border-color:var(--cyan)}
+  button:focus-visible,input:focus-visible,a:focus-visible{
+    outline:2px solid var(--amber);outline-offset:2px
+  }
+  button.primary{
+    background:linear-gradient(135deg,#0f6d5c,#148f77);
+    border-color:var(--green);color:#fff
+  }
+  button.primary:hover{filter:brightness(1.08)}
+  button.amber{
+    background:rgba(255,198,66,.14);border-color:var(--amber);color:var(--amber)
+  }
+  button.active,button[aria-pressed="true"]{
+    border-color:var(--amber);background:rgba(255,198,66,.18);color:var(--amber)
+  }
+  button.chip{min-height:44px;padding:8px 12px;font-size:13.5px;border-radius:10px}
+  button.chip.active{
+    border-color:var(--green);background:rgba(52,211,153,.18);color:#d1fae5
+  }
+  button.trap-ok{
+    border-color:var(--green)!important;background:rgba(52,211,153,.2)!important;color:#d1fae5!important
+  }
+  button.trap-no{
+    border-color:var(--coral)!important;background:rgba(251,113,133,.2)!important;color:#ffe4e6!important
+  }
+  .fb{
+    margin-top:11px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;display:none
+  }
+  .fb.show{display:block}
+  .fb.ok{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.55);color:#d1fae5}
+  .fb.warn{background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.55);color:#ffe4e6}
+  .fb.info{background:rgba(56,217,255,.11);border:1px solid rgba(56,217,255,.45);color:#e0f7ff}
+  .callout{
+    margin:12px 0;padding:11px 14px;border-radius:12px;
+    background:rgba(255,198,66,.1);border:1px solid rgba(255,198,66,.45);
+    color:#fef3c7;font-size:14px
+  }
+  .callout strong{color:var(--amber)}
+
+  /* Tabs */
+  .tabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    margin:12px 0 16px;padding:6px;border-radius:14px;
+    background:var(--card2);border:1px solid rgba(56,217,255,.22)
+  }
+  .tab-btn{
+    min-height:46px;padding:8px 8px;border:1px solid transparent;
+    border-radius:10px;background:transparent;color:var(--muted);
+    font-size:13.5px;font-weight:800;text-align:center
+  }
+  .tab-btn[aria-selected="true"]{
+    background:linear-gradient(135deg,rgba(56,217,255,.2),rgba(255,198,66,.12));
+    border-color:var(--cyan);color:var(--text)
+  }
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* Controls & stat cards */
+  .ctrl-bar{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+    gap:10px;margin-bottom:12px
+  }
+  .btn-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .stage-box{
+    background:var(--card2);border:1px solid rgba(56,217,255,.26);
+    border-radius:16px;padding:14px;margin-bottom:12px
+  }
+  .coin-arena{
+    display:flex;justify-content:center;align-items:center;gap:22px;
+    min-height:112px;padding:8px 0;flex-wrap:wrap
+  }
+  .coin-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .coin-svg{width:84px;height:84px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .coin-svg.flipping{animation:coinSpin .48s ease-in-out}
+  @keyframes coinSpin{
+    0%{transform:rotateY(0) scale(1)}
+    45%{transform:rotateY(90deg) scale(1.12)}
+    100%{transform:rotateY(0) scale(1)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .coin-svg.flipping{animation:none}
+    html{scroll-behavior:auto}
+  }
+  .coin-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .sample-row{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    justify-content:center;margin-top:8px
+  }
+  .ss-chip{
+    min-width:56px;padding:7px 12px;border-radius:10px;text-align:center;
+    background:#10203a;border:1px solid rgba(255,255,255,.15);
+    font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:14.5px;
+    color:var(--muted);transition:.18s ease
+  }
+  .ss-chip.hit{
+    background:rgba(255,198,66,.2);border-color:var(--amber);
+    color:var(--amber);transform:translateY(-2px);
+    box-shadow:0 0 0 2px rgba(255,198,66,.18)
+  }
+  .svg-wrap{
+    background:var(--card2);border:1px solid rgba(56,217,255,.26);
+    border-radius:16px;padding:10px;margin-top:10px
+  }
+  .svg-wrap svg{width:100%;height:auto;display:block}
+  table{
+    width:100%;border-collapse:collapse;margin-top:10px;
+    background:var(--card2);border-radius:12px;overflow:hidden
+  }
+  th,td{
+    padding:9px 6px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px
+  }
+  th{color:var(--cyan);font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:rgba(56,217,255,.06)}
+  td.mono{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+  tr:last-child td{border-bottom:none}
+
+  /* Stat readout grid */
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px
+  }
+  @media(min-width:560px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+  .stat{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:12px;padding:10px 10px;text-align:center
+  }
+  .stat .lbl{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .stat .val{
+    font-family:ui-monospace,Consolas,monospace;font-size:clamp(16px,3.2vw,19px);font-weight:800;
+    margin-top:3px;color:var(--green);line-height:1.2
+  }
+  .stat .subval{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+  .stat.amber .val{color:var(--amber)}
+  .stat.cyan .val{color:var(--cyan)}
+  .stat.coral .val{color:var(--coral)}
+  .outcomes-list{
+    margin-top:10px;padding:10px 12px;border-radius:12px;
+    background:var(--card2);border:1px solid rgba(255,255,255,.1);
+    font-size:13.5px;color:var(--muted);word-break:break-word
+  }
+  .outcomes-list strong{color:var(--text)}
+
+  /* 6x6 Dice Grid */
+  .dice-grid-wrap{margin-top:12px;background:var(--card2);border:1px solid rgba(56,217,255,.26);border-radius:16px;padding:10px}
+  .dice-grid{
+    display:grid;
+    grid-template-columns:28px repeat(6,minmax(0,1fr));
+    gap:4px;align-items:stretch
+  }
+  .dice-hdr{
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;color:var(--cyan);
+    padding:4px 0;font-family:ui-monospace,Consolas,monospace
+  }
+  .dice-hdr.corner{color:var(--muted);font-size:10.5px}
+  .die-cell{
+    min-height:44px;padding:4px 2px;border-radius:9px;
+    border:1px solid rgba(255,255,255,.12);
+    background:#0d1a30;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;
+    line-height:1.15;cursor:pointer;transition:.12s ease
+  }
+  @media(min-width:520px){.die-cell{font-size:13px;min-height:48px}}
+  .die-cell .sum-mini{font-size:10px;color:rgba(169,190,216,.72);margin-top:1px;font-weight:600}
+  .die-cell.match{
+    background:rgba(52,211,153,.2);border-color:var(--green);color:#ecfdf5
+  }
+  .die-cell.match .sum-mini{color:var(--green)}
+  .die-cell.match-alt{
+    background:rgba(255,198,66,.22);border-color:var(--amber);color:#fffbeb
+  }
+  .die-cell.match-alt .sum-mini{color:var(--amber)}
+  .die-cell.selected{
+    box-shadow:0 0 0 2px var(--cyan);border-color:var(--cyan)
+  }
+  .dice-inspector{
+    margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:10px 12px;border-radius:12px;background:#0c182c;
+    border:1px solid rgba(56,217,255,.2);font-size:14px;color:var(--muted)
+  }
+  .dice-pair-svg{width:84px;height:38px;flex-shrink:0}
+
+  /* 52 Cards */
+  .suit-block{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:10px;margin-bottom:8px
+  }
+  .suit-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:8px;font-size:13px;font-weight:800
+  }
+  .suit-head .count{font-family:ui-monospace,Consolas,monospace;color:var(--cyan);font-size:12px}
+  .suit-red{color:var(--coral)}
+  .suit-blk{color:#e2eeff}
+  .cards-row{
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px
+  }
+  @media(min-width:640px){.cards-row{grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}}
+  .p-card{
+    min-height:48px;padding:4px 2px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.14);
+    background:#10203a;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:800;
+    line-height:1.1;cursor:pointer;transition:.12s ease
+  }
+  .p-card.red{color:#fda4af}
+  .p-card.blk{color:#dce8f8}
+  .p-card .sym{font-size:13px;margin-top:2px}
+  .p-card.match{
+    background:rgba(52,211,153,.22);border-color:var(--green);color:#ecfdf5;
+    box-shadow:inset 0 0 0 1px rgba(52,211,153,.35)
+  }
+  .p-card.match-face{
+    background:rgba(255,198,66,.22);border-color:var(--amber);color:#fffbeb;
+    box-shadow:inset 0 0 0 1px rgba(255,198,66,.35)
+  }
+  .p-card.dim{opacity:.42}
+  .p-card.selected{box-shadow:0 0 0 2px var(--cyan);border-color:var(--cyan);opacity:1}
+
+  /* Discover Steps */
+  .problem-box{
+    background:var(--card2);border-left:4px solid var(--cyan);
+    border-radius:12px;padding:12px 14px;margin:10px 0 12px;
+    color:var(--text);font-size:15px
+  }
+  .step-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .step-card{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:14px;padding:12px 14px;display:none
+  }
+  .step-card.show{display:block;animation:fadeUp .22s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step-card.final{
+    border-color:var(--green);background:rgba(52,211,153,.09)
+  }
+  .step-head{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;flex-wrap:wrap;margin-bottom:6px
+  }
+  .step-num{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+  .mark-tag{
+    padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+    background:rgba(56,217,255,.12);border:1px solid var(--line);color:var(--cyan)
+  }
+  .step-body{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .step-body strong{color:var(--text)}
+  .formula-pill{
+    display:inline-block;padding:4px 10px;border-radius:8px;
+    background:rgba(255,198,66,.12);border:1px solid rgba(255,198,66,.4);
+    color:var(--amber);font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:14px
+  }
+  .boxed-ans{
+    border:2px solid var(--green);border-radius:12px;padding:10px 12px;
+    background:#07191f;color:#ecfdf5;font-size:14.5px;margin-top:6px
+  }
+
+  /* Traps */
+  .trap-card{
+    background:var(--card2);border:1px solid rgba(56,217,255,.22);
+    border-radius:14px;padding:14px;margin-top:12px
+  }
+  .trap-q{font-weight:700;color:var(--text);font-size:15px;margin-bottom:8px}
+
+  /* Quiz */
+  .quiz-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.22);
+    border-radius:14px;padding:14px;margin-top:12px
+  }
+  .quiz-q{font-weight:700;color:var(--text);font-size:15px;margin-bottom:6px}
+  .quiz-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  input[type=text]{
+    min-height:44px;padding:10px 12px;border-radius:12px;
+    border:1px solid rgba(56,217,255,.4);
+    background:#060f1f;color:var(--text);
+    font-size:16px;font-family:ui-monospace,Consolas,monospace;
+    width:180px;max-width:100%
+  }
+  .score-box{
+    margin-top:14px;padding:14px 16px;border-radius:14px;
+    background:rgba(56,217,255,.1);border:1px solid rgba(56,217,255,.4);
+    display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+  }
+  .score-box.show{display:flex}
+  .score-num{font-family:ui-monospace,Consolas,monospace;font-size:26px;font-weight:900;color:var(--amber)}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  .hint-line{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  footer{
+    margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-direction:column;gap:10px;align-items:center;
+    text-align:center;color:var(--muted);font-size:13.5px
+  }
+  .footer-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--amber)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="topbar">
+      <a class="back" href="../">&larr; All Interactive Lessons</a>
+      <span class="brand">V R TOGETHER &bull; CH 14</span>
+    </div>
+    <h1>Probability Lab &mdash; Coins, Dice &amp; Cards</h1>
+    <p class="sub">
+      AP SSC 10th Class Mathematics <span class="meta-pill">Ref: 13 marks (1 + 4 + 8)</span><br>
+      Follow <strong>Predict &rarr; Explore &rarr; Discover &rarr; Understand &rarr; Own</strong> to master every experiment visually right on your phone.
+    </p>
+    <p class="hint-line" style="margin:-8px 0 14px">Note: 13 marks (1 + 4 + 8) is a reference blueprint figure &mdash; verify final weights against the official BSEAP 2027 blueprint PDF.</p>
+    <nav class="stage-strip" aria-label="Lesson stages">
+      <a href="#s-predict">01 Predict</a>
+      <a href="#s-explore">02 Explore</a>
+      <a href="#s-discover">03 Discover</a>
+      <a href="#s-understand">04 Understand</a>
+      <a href="#s-own">05 Own It</a>
+    </nav>
+  </header>
+
+  <!-- 01 / PREDICT -->
+  <section id="s-predict" aria-labelledby="h-predict">
+    <p class="kicker">01 / Predict</p>
+    <h2 id="h-predict">When you toss a fair coin 2 times, which result is MORE likely?</h2>
+    <p>Make your guess first &mdash; before checking any formula or tossing a coin!</p>
+    <div class="choices" id="predictBtns" role="group" aria-label="Prediction options">
+      <button type="button" data-ans="hh">2 Heads (HH)</button>
+      <button type="button" data-ans="mix">1 Head &amp; 1 Tail (HT/TH)</button>
+      <button type="button" data-ans="eq">Both are equally likely</button>
+    </div>
+    <div class="fb" id="predictFb" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section id="s-explore" aria-labelledby="h-explore">
+    <p class="kicker">02 / Explore &mdash; Interactive Probability Lab</p>
+    <h2 id="h-explore">Test coins, roll two dice, and inspect all 52 cards</h2>
+    <p>Switch tabs below to run live experiments and see exact fractions, decimals, percentages, and complements instantly.</p>
+
+    <div class="tabs" role="tablist" aria-label="Probability experiments">
+      <button type="button" class="tab-btn" role="tab" id="tab-coins" aria-controls="panel-coins" aria-selected="true" tabindex="0">Coins</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-dice" aria-controls="panel-dice" aria-selected="false" tabindex="-1">Two Dice (36)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" tabindex="-1">52 Cards</button>
+    </div>
+
+    <!-- PANEL: COINS -->
+    <div class="panel active" id="panel-coins" role="tabpanel" aria-labelledby="tab-coins">
+      <div class="ctrl-bar">
+        <div class="btn-group" role="group" aria-label="Number of coins">
+          <button type="button" id="mode1Btn" class="active" aria-pressed="true">1 Coin</button>
+          <button type="button" id="mode2Btn" aria-pressed="false">2 Coins</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="toss1Btn" class="primary">Toss 1&times;</button>
+          <button type="button" id="toss10Btn" class="amber">Toss 10&times;</button>
+          <button type="button" id="coinResetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="stage-box">
+        <div class="coin-arena" id="coinArena" aria-live="polite"></div>
+        <p class="hint-line" style="text-align:center;margin-top:2px">
+          Sample space <span class="mono" style="color:var(--cyan)" id="coinSpaceLabel">S = { H, T }</span> &bull; Total tosses: <strong class="mono" style="color:var(--amber)" id="coinTotal">0</strong>
+        </p>
+        <div class="sample-row" id="coinSampleChips" aria-label="Coin sample space outcomes"></div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="coinChartSvg" viewBox="0 0 600 220" role="img" aria-label="Experimental versus theoretical probability bar chart for coin tosses"></svg>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--cyan)"></span>Experimental % (your tosses)</span>
+        <span><span class="dot" style="background:var(--amber)"></span>Theoretical % (exact math)</span>
+      </div>
+
+      <table aria-label="Coin toss comparison table">
+        <thead>
+          <tr><th>Outcome</th><th>Count</th><th>Exp. Fraction</th><th>Exp. %</th><th>Theoretical</th></tr>
+        </thead>
+        <tbody id="coinTableBody"></tbody>
+      </table>
+      <p class="hint-line" id="coinInsight">Tap <strong>Toss 10&times;</strong> a few times and watch the cyan bars settle closer to the amber theoretical bars!</p>
+    </div>
+
+    <!-- PANEL: TWO DICE (36) -->
+    <div class="panel" id="panel-dice" role="tabpanel" aria-labelledby="tab-dice">
+      <p>Tap an event button to highlight matching pairs in the 6&times;6 sample space (<span class="mono">n(S) = 36</span>). Tap any cell to inspect its dice faces.</p>
+      <div class="choices" id="diceEventBtns" role="group" aria-label="Two dice event filters">
+        <button type="button" class="chip active" data-ev="sum7">Sum = 7</button>
+        <button type="button" class="chip" data-ev="sum8">Sum = 8</button>
+        <button type="button" class="chip" data-ev="sumGe10">Sum &ge; 10</button>
+        <button type="button" class="chip" data-ev="sumLe4">Sum &le; 4</button>
+        <button type="button" class="chip" data-ev="doubles">Doubles (same)</button>
+        <button type="button" class="chip" data-ev="bothEven">Both Even</button>
+        <button type="button" class="chip" data-ev="sumPrime">Sum is Prime</button>
+        <button type="button" class="chip" data-ev="no6">No 6 appears</button>
+      </div>
+
+      <div class="dice-grid-wrap">
+        <div class="dice-grid" id="diceGrid" role="grid" aria-label="6 by 6 sample space for two dice"></div>
+        <div class="dice-inspector" id="diceInspector" aria-live="polite">
+          <svg class="dice-pair-svg" id="diceInspectSvg" viewBox="0 0 88 38" role="img" aria-label="Selected pair of dice"></svg>
+          <span id="diceInspectText">Tap any cell above to inspect the pair and its sum.</span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="diceGaugeSvg" viewBox="0 0 600 58" role="img" aria-label="Probability gauge showing P(E) versus P(not E) for two dice"></svg>
+      </div>
+
+      <div class="stats-grid" id="diceStats">
+        <div class="stat"><div class="lbl">Event Count</div><div class="val" id="dFracRaw">6 / 36</div></div>
+        <div class="stat amber"><div class="lbl">Simplified</div><div class="val" id="dFracSimp">1/6</div></div>
+        <div class="stat cyan"><div class="lbl">Decimal / %</div><div class="val" id="dDecPct">0.167</div></div>
+        <div class="stat coral"><div class="lbl">P(not E)</div><div class="val" id="dComp">5/6</div></div>
+      </div>
+      <div class="outcomes-list" id="diceOutcomes"></div>
+    </div>
+
+    <!-- PANEL: 52 CARDS -->
+    <div class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="callout">
+        <strong>Board Exam Reminder:</strong> An <strong>Ace (A) is NOT a face card!</strong> Only <strong>J, Q, K</strong> are face cards &mdash; 4 suits &times; 3 = <strong>12 face cards</strong> (and 4 Aces + 36 number cards 2&ndash;10 = 52 total).
+      </div>
+
+      <div class="svg-wrap" style="margin-top:0;margin-bottom:12px">
+        <svg id="deckOverviewSvg" viewBox="0 0 600 92" role="img" aria-label="Breakdown of standard 52-card deck: 4 suits of 13 cards, 26 red and 26 black, 12 face cards, 4 aces, 36 number cards"></svg>
+      </div>
+
+      <p>Tap an event button to highlight matching cards across all 4 suits (<span class="mono">n(S) = 52</span>):</p>
+      <div class="choices" id="cardEventBtns" role="group" aria-label="52-card deck event filters">
+        <button type="button" class="chip active" data-ev="red">Red card</button>
+        <button type="button" class="chip" data-ev="black">Black card</button>
+        <button type="button" class="chip" data-ev="face">Face card (J,Q,K)</button>
+        <button type="button" class="chip" data-ev="ace">Ace</button>
+        <button type="button" class="chip" data-ev="notAce">Not an Ace</button>
+        <button type="button" class="chip" data-ev="queenHearts">Queen of Hearts</button>
+        <button type="button" class="chip" data-ev="spade">Spade</button>
+        <button type="button" class="chip" data-ev="redFace">Red Face card</button>
+        <button type="button" class="chip" data-ev="number">Number card (2&ndash;10)</button>
+      </div>
+
+      <div id="cardsDeckWrap" style="margin-top:12px"></div>
+      <p class="hint-line" id="cardInspectText" aria-live="polite">Tap any card above to check its suit, colour, and category (Face / Ace / Number).</p>
+
+      <div class="svg-wrap">
+        <svg id="cardGaugeSvg" viewBox="0 0 600 58" role="img" aria-label="Probability gauge showing P(E) versus P(not E) for 52 cards"></svg>
+      </div>
+
+      <div class="stats-grid" id="cardStats">
+        <div class="stat"><div class="lbl">Event Count</div><div class="val" id="cFracRaw">26 / 52</div></div>
+        <div class="stat amber"><div class="lbl">Simplified</div><div class="val" id="cFracSimp">1/2</div></div>
+        <div class="stat cyan"><div class="lbl">Decimal / %</div><div class="val" id="cDecPct">0.500</div></div>
+        <div class="stat coral"><div class="lbl">P(not E)</div><div class="val" id="cComp">1/2</div></div>
+      </div>
+      <div class="outcomes-list" id="cardOutcomes"></div>
+    </div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section id="s-discover" aria-labelledby="h-discover">
+    <p class="kicker">03 / Discover &mdash; 8-Mark Board Exam Template</p>
+    <h2 id="h-discover">Step-by-step BSEAP full-marks solution</h2>
+    <div class="problem-box">
+      <strong>Problem:</strong> Two fair dice are thrown simultaneously. Find the probability of getting:
+      <br>(i) a sum of 8, &nbsp; (ii) a doublet, &nbsp; (iii) a sum greater than 10.
+    </div>
+    <p>Follow the 6 exact steps examiners look for. Use <strong>Teach Me</strong> to reveal one step at a time or <strong>Solve Fully</strong> to see the complete sheet.</p>
+    <div class="choices">
+      <button type="button" id="teachBtn" class="primary">Teach Me (Step 1 / 6)</button>
+      <button type="button" id="solveAllBtn" class="amber">Solve Fully</button>
+      <button type="button" id="resetStepsBtn">Hide Steps</button>
+    </div>
+
+    <div class="step-list" id="stepList" aria-live="polite">
+      <article class="step-card" data-step="1">
+        <div class="step-head">
+          <span class="step-num">Step 1 &bull; Sample Space</span>
+          <span class="mark-tag">Ref: 2 marks</span>
+        </div>
+        <div class="step-body">
+          When two fair dice are thrown simultaneously, each die shows 1 to 6, giving <strong>6 &times; 6 = 36</strong> equally likely outcomes:
+          <div class="mono" style="margin:8px 0;padding:10px;border-radius:10px;background:#060f1f;border:1px solid rgba(56,217,255,.2);font-size:12px;line-height:1.7;overflow-x:auto;white-space:nowrap">
+            S = {<br>
+            &nbsp;&nbsp;(1,1), (1,2), (1,3), (1,4), (1,5), (1,6),<br>
+            &nbsp;&nbsp;(2,1), (2,2), (2,3), (2,4), (2,5), (2,6),<br>
+            &nbsp;&nbsp;(3,1), (3,2), (3,3), (3,4), (3,5), (3,6),<br>
+            &nbsp;&nbsp;(4,1), (4,2), (4,3), (4,4), (4,5), (4,6),<br>
+            &nbsp;&nbsp;(5,1), (5,2), (5,3), (5,4), (5,5), (5,6),<br>
+            &nbsp;&nbsp;(6,1), (6,2), (6,3), (6,4), (6,5), (6,6)<br>
+            }
+          </div>
+          Therefore, total number of possible outcomes: <span class="formula-pill">n(S) = 36</span>
+        </div>
+      </article>
+
+      <article class="step-card" data-step="2">
+        <div class="step-head">
+          <span class="step-num">Step 2 &bull; Formula</span>
+          <span class="mark-tag">Ref: 1 mark</span>
+        </div>
+        <div class="step-body">
+          Always write the classical probability formula clearly before substituting:<br>
+          <span class="formula-pill">P(E) = Number of favourable outcomes / Total outcomes = n(E) / n(S)</span>
+        </div>
+      </article>
+
+      <article class="step-card" data-step="3">
+        <div class="step-head">
+          <span class="step-num">Step 3 &bull; (i) Sum of 8</span>
+          <span class="mark-tag">Ref: 1&frac12; marks</span>
+        </div>
+        <div class="step-body">
+          Let <strong>E<sub>1</sub></strong> be the event of getting a sum of 8.<br>
+          <span class="mono">E<sub>1</sub> = { (2,6), (3,5), (4,4), (5,3), (6,2) }</span> &rArr; <strong>n(E<sub>1</sub>) = 5</strong><br>
+          <span class="mono">P(E<sub>1</sub>) = n(E<sub>1</sub>) / n(S) = <strong>5/36</strong></span> &nbsp;(already in lowest form, &approx; 0.139)
+        </div>
+      </article>
+
+      <article class="step-card" data-step="4">
+        <div class="step-head">
+          <span class="step-num">Step 4 &bull; (ii) A Doublet (same number on both dice)</span>
+          <span class="mark-tag">Ref: 1&frac12; marks</span>
+        </div>
+        <div class="step-body">
+          Let <strong>E<sub>2</sub></strong> be the event of getting a doublet.<br>
+          <span class="mono">E<sub>2</sub> = { (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) }</span> &rArr; <strong>n(E<sub>2</sub>) = 6</strong><br>
+          <span class="mono">P(E<sub>2</sub>) = n(E<sub>2</sub>) / n(S) = 6/36 = <strong>1/6</strong></span> &nbsp;(divide numerator &amp; denominator by GCD 6, &approx; 0.167)
+        </div>
+      </article>
+
+      <article class="step-card" data-step="5">
+        <div class="step-head">
+          <span class="step-num">Step 5 &bull; (iii) Sum Greater Than 10 &amp; Range Check</span>
+          <span class="mark-tag">Ref: 1 mark</span>
+        </div>
+        <div class="step-body">
+          &ldquo;Greater than 10&rdquo; means sum = <strong>11 or 12</strong> (do <em>not</em> include 10!). Let <strong>E<sub>3</sub></strong> be this event.<br>
+          <span class="mono">E<sub>3</sub> = { (5,6), (6,5), (6,6) }</span> &rArr; <strong>n(E<sub>3</sub>) = 3</strong><br>
+          <span class="mono">P(E<sub>3</sub>) = n(E<sub>3</sub>) / n(S) = 3/36 = <strong>1/12</strong></span> &nbsp;(divide numerator &amp; denominator by 3 to lowest terms, &approx; 0.083)<br>
+          <strong>Sanity Check:</strong> Notice <span class="mono">0 &le; P(E) &le; 1</span> holds for all three, and complements are
+          <span class="mono">P(<span style="text-decoration:overline">E</span><sub>1</sub>)=31/36</span>, <span class="mono">P(<span style="text-decoration:overline">E</span><sub>2</sub>)=5/6</span>, <span class="mono">P(<span style="text-decoration:overline">E</span><sub>3</sub>)=11/12</span>.
+        </div>
+      </article>
+
+      <article class="step-card final" data-step="6">
+        <div class="step-head">
+          <span class="step-num">Step 6 &bull; Final Boxed Statement</span>
+          <span class="mark-tag" style="color:var(--green);border-color:rgba(52,211,153,.45)">Ref: 1 mark</span>
+        </div>
+        <div class="step-body">
+          Write the conclusion neatly in a box so the evaluator spots all three reduced answers at a glance:
+          <div class="boxed-ans">
+            <strong>Therefore, the required probabilities are:</strong><br>
+            (i) P(sum of 8) = <strong style="color:var(--green)">5/36</strong><br>
+            (ii) P(a doublet) = <strong style="color:var(--green)">1/6</strong><br>
+            (iii) P(sum &gt; 10) = <strong style="color:var(--green)">1/12</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section id="s-understand" aria-labelledby="h-understand">
+    <p class="kicker">04 / Understand &mdash; 3 AP SSC Exam Traps</p>
+    <h2 id="h-understand">Spot the mistakes students lose easy marks on!</h2>
+    <p>Tap your answer for each trap to catch the misconception before exam day.</p>
+
+    <div class="trap-card" data-trap="1">
+      <div class="trap-q">Trap 1: Which of these CANNOT be the probability of an event?</div>
+      <div class="choices" role="group" aria-label="Trap 1 choices">
+        <button type="button" data-val="0">0</button>
+        <button type="button" data-val="0.75">0.75</button>
+        <button type="button" data-val="1">1</button>
+        <button type="button" data-val="1.2">1.2</button>
+      </div>
+      <div class="fb" id="trapFb1" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="trap-card" data-trap="2">
+      <div class="trap-q">Trap 2: How many face cards are in a standard 52-card deck?</div>
+      <div class="choices" role="group" aria-label="Trap 2 choices">
+        <button type="button" data-val="4">4</button>
+        <button type="button" data-val="12">12</button>
+        <button type="button" data-val="16">16</button>
+      </div>
+      <div class="fb" id="trapFb2" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="trap-card" data-trap="3">
+      <div class="trap-q">Trap 3: If P(winning) = 0.35, what is P(not winning)?</div>
+      <div class="choices" role="group" aria-label="Trap 3 choices">
+        <button type="button" data-val="0.35">0.35</button>
+        <button type="button" data-val="0.65">0.65</button>
+        <button type="button" data-val="1.35">1.35</button>
+      </div>
+      <div class="fb" id="trapFb3" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN IT -->
+  <section id="s-own" aria-labelledby="h-own">
+    <p class="kicker">05 / Own It &mdash; Self-Check Mini Quiz</p>
+    <h2 id="h-own">Check your readiness with 3 board-style questions</h2>
+    <p>Type fractions (like <code>7/10</code>), decimals (like <code>0.95</code>), or percentages (like <code>70%</code>) and check your score.</p>
+
+    <form id="quizForm" novalidate>
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="mark-tag">1 mark</span> &nbsp;Q1. If P(E) = 0.05, find P(not E).</div>
+        <div class="quiz-row">
+          <label for="q1Input" class="hint-line" style="margin:0">P(not E) =</label>
+          <input id="q1Input" type="text" autocomplete="off" placeholder="e.g. 0.95" aria-label="Answer for Question 1">
+        </div>
+        <div class="fb" id="q1Fb" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="mark-tag">4 marks</span> &nbsp;Q2. A bag has 3 red, 5 black, and 2 green balls. One ball is drawn at random. Find P(not red).</div>
+        <div class="svg-wrap" style="padding:8px 10px;margin:8px 0">
+          <svg viewBox="0 0 420 52" role="img" aria-label="Bag containing 3 red balls, 5 black balls, and 2 green balls (10 total)">
+            <rect x="4" y="4" width="412" height="44" rx="12" fill="#071020" stroke="rgba(56,217,255,.25)" stroke-width="1.5"/>
+            <g transform="translate(28,26)">
+              <circle cx="0" cy="0" r="13" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.5"/><text x="0" y="4" text-anchor="middle" fill="#060b16" font-size="11" font-weight="800">R</text>
+              <circle cx="34" cy="0" r="13" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.5"/><text x="34" y="4" text-anchor="middle" fill="#060b16" font-size="11" font-weight="800">R</text>
+              <circle cx="68" cy="0" r="13" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.5"/><text x="68" y="4" text-anchor="middle" fill="#060b16" font-size="11" font-weight="800">R</text>
+
+              <circle cx="116" cy="0" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="116" y="4" text-anchor="middle" fill="#f4f8ff" font-size="11" font-weight="800">B</text>
+              <circle cx="150" cy="0" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="150" y="4" text-anchor="middle" fill="#f4f8ff" font-size="11" font-weight="800">B</text>
+              <circle cx="184" cy="0" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="184" y="4" text-anchor="middle" fill="#f4f8ff" font-size="11" font-weight="800">B</text>
+              <circle cx="218" cy="0" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="218" y="4" text-anchor="middle" fill="#f4f8ff" font-size="11" font-weight="800">B</text>
+              <circle cx="252" cy="0" r="13" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="252" y="4" text-anchor="middle" fill="#f4f8ff" font-size="11" font-weight="800">B</text>
+
+              <circle cx="300" cy="0" r="13" fill="#34d399" stroke="#d1fae5" stroke-width="1.5"/><text x="300" y="4" text-anchor="middle" fill="#060b16" font-size="11" font-weight="800">G</text>
+              <circle cx="334" cy="0" r="13" fill="#34d399" stroke="#d1fae5" stroke-width="1.5"/><text x="334" y="4" text-anchor="middle" fill="#060b16" font-size="11" font-weight="800">G</text>
+            </g>
+            <text x="392" y="30" text-anchor="middle" fill="#ffc642" font-size="11.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">10</text>
+          </svg>
+        </div>
+        <div class="quiz-row">
+          <label for="q2Input" class="hint-line" style="margin:0">P(not red) =</label>
+          <input id="q2Input" type="text" autocomplete="off" placeholder="e.g. 7/10 or 0.7" aria-label="Answer for Question 2">
+        </div>
+        <div class="fb" id="q2Fb" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q"><span class="mark-tag">4m / 8m</span> &nbsp;Q3. Two dice are thrown once. How many outcomes give a sum of 8?</div>
+        <div class="quiz-row">
+          <label for="q3Input" class="hint-line" style="margin:0">Count n(E) =</label>
+          <input id="q3Input" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter a number" aria-label="Answer for Question 3">
+        </div>
+        <div class="fb" id="q3Fb" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="choices" style="margin-top:14px">
+        <button type="submit" class="primary">Check My Answers</button>
+        <button type="button" id="quizResetBtn">Reset Quiz</button>
+      </div>
+    </form>
+
+    <div class="score-box" id="scoreBox" role="status" aria-live="polite">
+      <div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-weight:800">Your Score</div>
+        <div id="scoreMsg" style="font-size:14.5px;color:var(--text);margin-top:2px"></div>
+      </div>
+      <div class="score-num" id="scoreNum">0 / 3</div>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>V R TOGETHER &bull; Think &bull; Discover &bull; Grow</strong></span>
+    <div class="footer-links">
+      <a href="../">&larr; All Interactive Lessons</a>
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">Watch on YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Math Helpers ---------- */
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function fmtSimp(num, den) {
+    if (num <= 0) return '0';
+    if (num >= den) return '1';
+    const g = gcd(num, den);
+    return (num / g) + '/' + (den / g);
+  }
+  function fmtDec(val) {
+    return val.toFixed(3);
+  }
+  function fmtPct(val) {
+    return (val * 100).toFixed(1) + '%';
+  }
+  function setFb(el, ok, html) {
+    el.className = 'fb show ' + (ok === 'info' ? 'info' : ok ? 'ok' : 'warn');
+    el.innerHTML = html;
+  }
+
+  /* ---------- Shared Probability Gauge SVG ---------- */
+  function renderGauge(svgId, num, den, label) {
+    const svg = document.getElementById(svgId);
+    const p = num / den;
+    const comp = 1 - p;
+    const barX = 16, barY = 24, barW = 568, barH = 22;
+    const wE = Math.round(barW * p);
+    const wC = barW - wE;
+    const pctE = (p * 100).toFixed(1) + '%';
+    const pctC = (comp * 100).toFixed(1) + '%';
+    svg.setAttribute('aria-label', label + ': P(E) is ' + pctE + ' and P(not E) is ' + pctC);
+    svg.innerHTML =
+      '<text x="' + barX + '" y="16" fill="#34d399" font-size="12" font-weight="800" font-family="ui-monospace,Consolas,monospace">' +
+      'P(E) = ' + num + '/' + den + ' (' + pctE + ')</text>' +
+      '<text x="' + (barX + barW) + '" y="16" text-anchor="end" fill="#fb7185" font-size="12" font-weight="800" font-family="ui-monospace,Consolas,monospace">' +
+      'P(not E) = ' + (den - num) + '/' + den + ' (' + pctC + ')</text>' +
+      '<rect x="' + barX + '" y="' + barY + '" width="' + barW + '" height="' + barH + '" rx="8" fill="#0d1a30" stroke="rgba(255,255,255,.15)" stroke-width="1"/>' +
+      (wE > 0 ? '<rect x="' + barX + '" y="' + barY + '" width="' + wE + '" height="' + barH + '" rx="8" fill="#34d399"/>' : '') +
+      (wC > 0 ? '<rect x="' + (barX + wE) + '" y="' + barY + '" width="' + wC + '" height="' + barH + '" rx="8" fill="rgba(251,113,133,.52)"/>' : '') +
+      (wE > 6 && wC > 6 ? '<line x1="' + (barX + wE) + '" y1="' + (barY - 2) + '" x2="' + (barX + wE) + '" y2="' + (barY + barH + 2) + '" stroke="#f4f8ff" stroke-width="2"/>' : '');
+  }
+
+  /* ---------- 01 / PREDICT ---------- */
+  const predictBtns = document.getElementById('predictBtns');
+  const predictFb = document.getElementById('predictFb');
+  predictBtns.addEventListener('click', function(e) {
+    const btn = e.target.closest('button[data-ans]');
+    if (!btn) return;
+    predictBtns.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const ans = btn.dataset.ans;
+    if (ans === 'mix') {
+      setFb(predictFb, true,
+        '<strong>Spot on!</strong> When you toss 2 fair coins, there are <strong>4 equally likely outcomes</strong>: ' +
+        '<span class="mono">{HH, HT, TH, TT}</span>. ' +
+        'So <strong>2 Heads (HH) = 1/4 (25%)</strong>, while <strong>1 Head &amp; 1 Tail (HT or TH) = 2/4 = 1/2 (50%)</strong> &mdash; twice as likely!');
+    } else if (ans === 'hh') {
+      setFb(predictFb, false,
+        '<strong>Good try &mdash; check all 4 pairs!</strong> The sample space is ' +
+        '<span class="mono">{HH, HT, TH, TT}</span>. There is only <strong>1 way</strong> to get HH (<span class="mono">1/4 = 25%</span>), ' +
+        'but <strong>2 ways</strong> to get 1 Head &amp; 1 Tail: <strong>HT and TH</strong> (<span class="mono">2/4 = 1/2 = 50%</span>).');
+    } else {
+      setFb(predictFb, false,
+        '<strong>Careful! That&rsquo;s a classic exam trap.</strong> Each ordered pair <span class="mono">HH, HT, TH, TT</span> is equally likely (<span class="mono">1/4</span> each). ' +
+        'Because &ldquo;1 Head &amp; 1 Tail&rdquo; includes <strong>both HT and TH</strong>, its probability is <span class="mono">2/4 = 1/2</span>, whereas <span class="mono">HH</span> is only <span class="mono">1/4</span>.');
+    }
+  });
+
+  /* ---------- 02 / TABS ---------- */
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  function activateTab(idx) {
+    tabBtns.forEach((btn, i) => {
+      const sel = i === idx;
+      btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+      btn.setAttribute('tabindex', sel ? '0' : '-1');
+      panels[i].classList.toggle('active', sel);
+    });
+  }
+  tabBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => activateTab(i));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { activateTab((i + 1) % tabBtns.length); tabBtns[(i + 1) % tabBtns.length].focus(); }
+      if (e.key === 'ArrowLeft') { activateTab((i - 1 + tabBtns.length) % tabBtns.length); tabBtns[(i - 1 + tabBtns.length) % tabBtns.length].focus(); }
+    });
+  });
+
+  /* ---------- 02A / COINS LAB ---------- */
+  let coinMode = 1; // 1 or 2
+  let coinCounts = { H: 0, T: 0 };
+  let lastCoinOutcome = null;
+  const coinArena = document.getElementById('coinArena');
+  const coinSampleChips = document.getElementById('coinSampleChips');
+  const coinSpaceLabel = document.getElementById('coinSpaceLabel');
+  const coinTotalEl = document.getElementById('coinTotal');
+  const coinTableBody = document.getElementById('coinTableBody');
+  const coinChartSvg = document.getElementById('coinChartSvg');
+  const coinInsight = document.getElementById('coinInsight');
+  const mode1Btn = document.getElementById('mode1Btn');
+  const mode2Btn = document.getElementById('mode2Btn');
+
+  function getCoinOutcomes() {
+    return coinMode === 1 ? ['H', 'T'] : ['HH', 'HT', 'TH', 'TT'];
+  }
+  function coinSvgMarkup(face, idx, spinning) {
+    const isH = face === 'H';
+    const ring = isH ? '#ffc642' : '#38d9ff';
+    const inner = isH ? '#2b220a' : '#092238';
+    const sub = isH ? 'HEAD' : 'TAIL';
+    return (
+      '<div class="coin-slot">' +
+      '<svg class="coin-svg' + (spinning ? ' flipping' : '') + '" viewBox="0 0 90 90" role="img" aria-label="Coin ' + (idx + 1) + ' showing ' + sub + '">' +
+      '<circle cx="45" cy="45" r="40" fill="' + inner + '" stroke="' + ring + '" stroke-width="5"/>' +
+      '<circle cx="45" cy="45" r="32" fill="none" stroke="' + ring + '" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7"/>' +
+      '<text x="45" y="49" text-anchor="middle" fill="' + ring + '" font-size="30" font-weight="900" font-family="ui-monospace,Consolas,monospace">' + face + '</text>' +
+      '<text x="45" y="67" text-anchor="middle" fill="#f4f8ff" font-size="9.5" font-weight="700" letter-spacing="1.4">' + sub + '</text>' +
+      '</svg>' +
+      '<span class="coin-label">Coin ' + (idx + 1) + '</span>' +
+      '</div>'
+    );
+  }
+  function resetCoins(newMode) {
+    if (newMode) coinMode = newMode;
+    const outcomes = getCoinOutcomes();
+    coinCounts = {};
+    outcomes.forEach(o => { coinCounts[o] = 0; });
+    lastCoinOutcome = null;
+    mode1Btn.classList.toggle('active', coinMode === 1);
+    mode1Btn.setAttribute('aria-pressed', coinMode === 1 ? 'true' : 'false');
+    mode2Btn.classList.toggle('active', coinMode === 2);
+    mode2Btn.setAttribute('aria-pressed', coinMode === 2 ? 'true' : 'false');
+    renderCoins(false);
+  }
+  function tossCoins(times) {
+    const outcomes = getCoinOutcomes();
+    let res = '';
+    for (let i = 0; i < times; i++) {
+      res = coinMode === 1
+        ? (Math.random() < 0.5 ? 'H' : 'T')
+        : (Math.random() < 0.5 ? 'H' : 'T') + (Math.random() < 0.5 ? 'H' : 'T');
+      coinCounts[res] += 1;
+    }
+    lastCoinOutcome = res;
+    renderCoins(true);
+  }
+  function renderCoins(animate) {
+    const outcomes = getCoinOutcomes();
+    const total = outcomes.reduce((s, o) => s + coinCounts[o], 0);
+    const displayFaces = lastCoinOutcome ? lastCoinOutcome.split('') : (coinMode === 1 ? ['H'] : ['H', 'T']);
+    coinArena.innerHTML = displayFaces.map((f, i) => coinSvgMarkup(f, i, animate)).join('');
+    coinSpaceLabel.textContent = 'S = { ' + outcomes.join(', ') + ' }';
+    coinTotalEl.textContent = String(total);
+
+    coinSampleChips.innerHTML = outcomes.map(o =>
+      '<span class="ss-chip' + (lastCoinOutcome === o ? ' hit' : '') + '">' + o + '</span>'
+    ).join('');
+
+    const theoP = 1 / outcomes.length;
+    const theoPct = (theoP * 100).toFixed(1) + '%';
+    const theoFrac = '1/' + outcomes.length;
+
+    coinTableBody.innerHTML = outcomes.map(o => {
+      const c = coinCounts[o];
+      const frac = total === 0 ? '—' : c + '/' + total + ' (' + fmtSimp(c, total) + ')';
+      const pct = total === 0 ? '—' : (c / total * 100).toFixed(1) + '%';
+      return '<tr><td class="mono" style="color:' + (lastCoinOutcome === o ? 'var(--amber)' : 'var(--text)') + '">' + o + '</td>' +
+        '<td class="mono">' + c + '</td>' +
+        '<td class="mono">' + frac + '</td>' +
+        '<td class="mono" style="color:var(--cyan)">' + pct + '</td>' +
+        '<td class="mono" style="color:var(--amber)">' + theoFrac + ' (' + theoPct + ')</td></tr>';
+    }).join('');
+
+    // Draw SVG grouped bar chart
+    const padL = 46, padR = 18, padT = 22, padB = 38;
+    const W = 600, H = 220;
+    const chartW = W - padL - padR, chartH = H - padT - padB;
+    const peakPct = Math.max(theoP * 100, ...outcomes.map(o => total > 0 ? (coinCounts[o] / total) * 100 : 0));
+    const maxPct = coinMode === 1 ? 100 : Math.min(100, Math.max(60, Math.ceil(peakPct / 20) * 20));
+    const yFor = pct => padT + chartH - Math.min(pct, maxPct) / maxPct * chartH;
+
+    let grid = '';
+    const ticks = maxPct === 100 ? [0, 25, 50, 75, 100] : (maxPct === 80 ? [0, 20, 40, 60, 80] : [0, 20, 40, 60]);
+    ticks.forEach(t => {
+      const y = yFor(t);
+      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(255,255,255,.09)" stroke-width="1"/>' +
+        '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#a9bed8" font-size="11" font-family="ui-monospace,Consolas,monospace">' + t + '%</text>';
+    });
+    const theoY = yFor(theoP * 100);
+    grid += '<line x1="' + padL + '" y1="' + theoY + '" x2="' + (W - padR) + '" y2="' + theoY + '" stroke="#ffc642" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75"/>';
+
+    const groupW = chartW / outcomes.length;
+    const barW = Math.min(46, groupW * 0.28);
+    let bars = '';
+    outcomes.forEach((o, i) => {
+      const cx = padL + groupW * i + groupW / 2;
+      const expPct = total > 0 ? (coinCounts[o] / total) * 100 : 0;
+      const expY = yFor(expPct);
+      const expH = (padT + chartH) - expY;
+      const thPct = theoP * 100;
+      const thY = yFor(thPct);
+      const thH = (padT + chartH) - thY;
+
+      bars += '<rect x="' + (cx - barW - 4) + '" y="' + expY + '" width="' + barW + '" height="' + expH + '" rx="5" fill="#38d9ff"/>' +
+        '<text x="' + (cx - barW / 2 - 4) + '" y="' + Math.max(14, expY - 5) + '" text-anchor="middle" fill="#38d9ff" font-size="10.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">' + (total > 0 ? expPct.toFixed(1) + '%' : '0.0%') + '</text>' +
+        '<rect x="' + (cx + 4) + '" y="' + thY + '" width="' + barW + '" height="' + thH + '" rx="5" fill="#ffc642" opacity="0.88"/>' +
+        '<text x="' + (cx + barW / 2 + 4) + '" y="' + Math.max(14, thY - 5) + '" text-anchor="middle" fill="#ffc642" font-size="10.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">' + thPct.toFixed(1) + '%</text>' +
+        '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="#f4f8ff" font-size="13.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">' + o + '</text>';
+    });
+    coinChartSvg.innerHTML = grid + bars;
+
+    if (total === 0) {
+      coinInsight.innerHTML = 'Tap <strong>Toss 1&times;</strong> or <strong>Toss 10&times;</strong> to compare your live experimental results with theory.';
+    } else if (coinMode === 2) {
+      const mix = coinCounts.HT + coinCounts.TH;
+      coinInsight.innerHTML = 'After <strong>' + total + '</strong> double-coin tosses: <strong style="color:var(--green)">1H &amp; 1T (HT+TH)</strong> occurred <strong>' + mix + '/' + total + ' (' + (mix / total * 100).toFixed(1) + '%)</strong> vs theoretical <strong>50.0%</strong>; <strong>HH</strong> occurred <strong>' + coinCounts.HH + '/' + total + ' (' + (coinCounts.HH / total * 100).toFixed(1) + '%)</strong> vs <strong>25.0%</strong>.';
+    } else {
+      const diff = Math.abs(coinCounts.H / total - 0.5) * 100;
+      coinInsight.innerHTML = 'After <strong>' + total + '</strong> tosses, Heads is <strong>' + diff.toFixed(1) + ' percentage points</strong> from the theoretical 50%. Toss more times to see it settle closer!';
+    }
+  }
+  mode1Btn.addEventListener('click', () => resetCoins(1));
+  mode2Btn.addEventListener('click', () => resetCoins(2));
+  document.getElementById('toss1Btn').addEventListener('click', () => tossCoins(1));
+  document.getElementById('toss10Btn').addEventListener('click', () => tossCoins(10));
+  document.getElementById('coinResetBtn').addEventListener('click', () => resetCoins());
+  resetCoins(1);
+
+  /* ---------- 02B / TWO DICE (36) ---------- */
+  const PRIMES = new Set([2, 3, 5, 7, 11]);
+  const diceEvents = {
+    sum7:     { label: 'Sum = 7',        alt: false, fn: (a, b) => a + b === 7 },
+    sum8:     { label: 'Sum = 8',        alt: false, fn: (a, b) => a + b === 8 },
+    sumGe10:  { label: 'Sum ≥ 10',       alt: true,  fn: (a, b) => a + b >= 10 },
+    sumLe4:   { label: 'Sum ≤ 4',        alt: true,  fn: (a, b) => a + b <= 4 },
+    doubles:  { label: 'Doubles (same)', alt: true,  fn: (a, b) => a === b },
+    bothEven: { label: 'Both Even',      alt: false, fn: (a, b) => a % 2 === 0 && b % 2 === 0 },
+    sumPrime: { label: 'Sum is Prime (2,3,5,7,11)', alt: false, fn: (a, b) => PRIMES.has(a + b) },
+    no6:      { label: 'No 6 appears',   alt: false, fn: (a, b) => a !== 6 && b !== 6 }
+  };
+  let activeDiceEv = 'sum7';
+  let selectedDiePair = [1, 6];
+
+  const pipMap = {
+    1: [[16,16]],
+    2: [[9,9],[23,23]],
+    3: [[9,9],[16,16],[23,23]],
+    4: [[9,9],[23,9],[9,23],[23,23]],
+    5: [[9,9],[23,9],[16,16],[9,23],[23,23]],
+    6: [[9,8],[23,8],[9,16],[23,16],[9,24],[23,24]]
+  };
+  function drawDieSvg(val, xOff, stroke) {
+    const pips = pipMap[val].map(([cx, cy]) =>
+      '<circle cx="' + (cx + xOff) + '" cy="' + (cy + 3) + '" r="2.7" fill="' + stroke + '"/>'
+    ).join('');
+    return '<rect x="' + (xOff + 1) + '" y="4" width="30" height="30" rx="6" fill="#0e1b31" stroke="' + stroke + '" stroke-width="2"/>' + pips;
+  }
+  function updateDiceInspector() {
+    const [a, b] = selectedDiePair;
+    const ev = diceEvents[activeDiceEv];
+    const inEv = ev.fn(a, b);
+    document.getElementById('diceInspectSvg').innerHTML =
+      drawDieSvg(a, 2, '#38d9ff') + drawDieSvg(b, 52, '#ffc642');
+    document.getElementById('diceInspectText').innerHTML =
+      'Selected pair <strong class="mono" style="color:var(--text)">(' + a + ', ' + b + ')</strong> &bull; ' +
+      'Sum = <strong class="mono" style="color:var(--amber)">' + (a + b) + '</strong> &bull; ' +
+      (inEv ? '<strong style="color:var(--green)">Matches &ldquo;' + ev.label + '&rdquo; ✓</strong>' : 'Does not match &ldquo;' + ev.label + '&rdquo;');
+  }
+
+  const diceGrid = document.getElementById('diceGrid');
+  function buildDiceGrid() {
+    let html = '<div class="dice-hdr corner">D1\\D2</div>';
+    for (let c = 1; c <= 6; c++) html += '<div class="dice-hdr">' + c + '</div>';
+    for (let r = 1; r <= 6; r++) {
+      html += '<div class="dice-hdr">' + r + '</div>';
+      for (let c = 1; c <= 6; c++) {
+        html += '<button type="button" class="die-cell" data-r="' + r + '" data-c="' + c + '" aria-label="Die 1 is ' + r + ', Die 2 is ' + c + ', sum ' + (r + c) + '">' +
+          '<span>(' + r + ',' + c + ')</span><span class="sum-mini">s=' + (r + c) + '</span></button>';
+      }
+    }
+    diceGrid.innerHTML = html;
+  }
+  function renderDiceEvent() {
+    const ev = diceEvents[activeDiceEv];
+    const hits = [];
+    diceGrid.querySelectorAll('.die-cell').forEach(cell => {
+      const r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+      const isHit = ev.fn(r, c);
+      cell.classList.toggle('match', isHit && !ev.alt);
+      cell.classList.toggle('match-alt', isHit && ev.alt);
+      cell.classList.toggle('selected', r === selectedDiePair[0] && c === selectedDiePair[1]);
+      if (isHit) hits.push('(' + r + ',' + c + ')');
+    });
+    const n = hits.length, den = 36, p = n / den;
+    document.getElementById('dFracRaw').textContent = n + ' / ' + den;
+    document.getElementById('dFracSimp').textContent = fmtSimp(n, den);
+    document.getElementById('dDecPct').innerHTML = fmtDec(p) + '<span class="subval">' + fmtPct(p) + '</span>';
+    document.getElementById('dComp').textContent = fmtSimp(den - n, den);
+    document.getElementById('diceOutcomes').innerHTML =
+      '<strong>' + ev.label + '</strong> &mdash; ' + n + ' favourable outcome' + (n === 1 ? '' : 's') + ': ' +
+      '<span class="mono">' + hits.join(', ') + '</span>' +
+      '<br><span style="color:var(--coral)">Complement P(not E) = ' + (den - n) + '/36 = ' + fmtSimp(den - n, den) + ' = ' + fmtDec(1 - p) + ' (' + fmtPct(1 - p) + ')</span>';
+    renderGauge('diceGaugeSvg', n, den, ev.label);
+    updateDiceInspector();
+  }
+  buildDiceGrid();
+  document.getElementById('diceEventBtns').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ev]');
+    if (!btn) return;
+    document.querySelectorAll('#diceEventBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeDiceEv = btn.dataset.ev;
+    renderDiceEvent();
+  });
+  diceGrid.addEventListener('click', (e) => {
+    const cell = e.target.closest('.die-cell');
+    if (!cell) return;
+    selectedDiePair = [Number(cell.dataset.r), Number(cell.dataset.c)];
+    diceGrid.querySelectorAll('.die-cell').forEach(c => c.classList.remove('selected'));
+    cell.classList.add('selected');
+    updateDiceInspector();
+  });
+  renderDiceEvent();
+
+  /* ---------- 02C / 52 CARDS ---------- */
+  const SUITS = [
+    { key: 'S', name: 'Spades',   sym: '♠', color: 'blk', label: 'Black' },
+    { key: 'C', name: 'Clubs',    sym: '♣', color: 'blk', label: 'Black' },
+    { key: 'H', name: 'Hearts',   sym: '♥', color: 'red', label: 'Red' },
+    { key: 'D', name: 'Diamonds', sym: '♦', color: 'red', label: 'Red' }
+  ];
+  const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const FACE_RANKS = new Set(['J','Q','K']);
+  const cardEvents = {
+    red:         { label: 'Red card (♥ or ♦)',       faceMode: false, fn: c => c.suit.color === 'red' },
+    black:       { label: 'Black card (♠ or ♣)',     faceMode: false, fn: c => c.suit.color === 'blk' },
+    face:        { label: 'Face card (J, Q, K)',     faceMode: true,  fn: c => FACE_RANKS.has(c.rank) },
+    ace:         { label: 'Ace (A)',                 faceMode: true,  fn: c => c.rank === 'A' },
+    notAce:      { label: 'Not an Ace',              faceMode: false, fn: c => c.rank !== 'A' },
+    queenHearts: { label: 'Queen of Hearts (Q♥)',    faceMode: true,  fn: c => c.suit.key === 'H' && c.rank === 'Q' },
+    spade:       { label: 'Spade (♠)',               faceMode: false, fn: c => c.suit.key === 'S' },
+    redFace:     { label: 'Red Face card',           faceMode: true,  fn: c => c.suit.color === 'red' && FACE_RANKS.has(c.rank) },
+    number:      { label: 'Number card (2–10)',      faceMode: false, fn: c => c.rank !== 'A' && !FACE_RANKS.has(c.rank) }
+  };
+  let activeCardEv = 'red';
+  let selectedCardId = null;
+
+  function renderDeckOverview() {
+    const svg = document.getElementById('deckOverviewSvg');
+    svg.innerHTML =
+      '<rect x="6" y="8" width="146" height="76" rx="12" fill="#0d1a30" stroke="rgba(220,232,248,.35)" stroke-width="1.5"/>' +
+      '<text x="79" y="34" text-anchor="middle" fill="#e2eeff" font-size="14" font-weight="800">♠ ♣ Black</text>' +
+      '<text x="79" y="57" text-anchor="middle" fill="#38d9ff" font-size="19" font-weight="900" font-family="ui-monospace,Consolas,monospace">26</text>' +
+      '<text x="79" y="74" text-anchor="middle" fill="#a9bed8" font-size="10.2">13 Spades + 13 Clubs</text>' +
+
+      '<rect x="159" y="8" width="162" height="76" rx="12" fill="#0d1a30" stroke="rgba(251,113,133,.45)" stroke-width="1.5"/>' +
+      '<text x="240" y="34" text-anchor="middle" fill="#fb7185" font-size="14" font-weight="800">♥ ♦ Red</text>' +
+      '<text x="240" y="57" text-anchor="middle" fill="#fb7185" font-size="19" font-weight="900" font-family="ui-monospace,Consolas,monospace">26</text>' +
+      '<text x="240" y="74" text-anchor="middle" fill="#a9bed8" font-size="10.2">13 Hearts + 13 Diamonds</text>' +
+
+      '<rect x="328" y="8" width="130" height="76" rx="12" fill="#0d1a30" stroke="rgba(255,198,66,.5)" stroke-width="1.5"/>' +
+      '<text x="393" y="34" text-anchor="middle" fill="#ffc642" font-size="13.5" font-weight="800">Face (J,Q,K)</text>' +
+      '<text x="393" y="57" text-anchor="middle" fill="#ffc642" font-size="19" font-weight="900" font-family="ui-monospace,Consolas,monospace">12</text>' +
+      '<text x="393" y="74" text-anchor="middle" fill="#a9bed8" font-size="10.2">6 Red + 6 Black</text>' +
+
+      '<rect x="465" y="8" width="129" height="76" rx="12" fill="#0d1a30" stroke="rgba(52,211,153,.45)" stroke-width="1.5"/>' +
+      '<text x="529.5" y="34" text-anchor="middle" fill="#34d399" font-size="13.5" font-weight="800">Aces + 2–10</text>' +
+      '<text x="529.5" y="57" text-anchor="middle" fill="#34d399" font-size="19" font-weight="900" font-family="ui-monospace,Consolas,monospace">4 + 36</text>' +
+      '<text x="529.5" y="74" text-anchor="middle" fill="#a9bed8" font-size="10.2">40 Non-face cards</text>';
+  }
+  const ALL_CARDS = [];
+  SUITS.forEach(suit => RANKS.forEach(rank => ALL_CARDS.push({ id: rank + suit.key, rank, suit })));
+
+  const cardsDeckWrap = document.getElementById('cardsDeckWrap');
+  function buildDeckGrid() {
+    cardsDeckWrap.innerHTML = SUITS.map(suit => {
+      const cls = suit.color === 'red' ? 'suit-red' : 'suit-blk';
+      const btns = RANKS.map(rank => {
+        const id = rank + suit.key;
+        const cat = FACE_RANKS.has(rank) ? 'face card' : (rank === 'A' ? 'ace (not a face card)' : 'number card');
+        return '<button type="button" class="p-card ' + suit.color + '" data-id="' + id + '" aria-label="' + rank + ' of ' + suit.name + ', ' + suit.label + ' ' + cat + '">' +
+          '<span>' + rank + '</span><span class="sym" aria-hidden="true">' + suit.sym + '</span></button>';
+      }).join('');
+      return '<div class="suit-block">' +
+        '<div class="suit-head"><span class="' + cls + '">' + suit.sym + ' ' + suit.name + ' (' + suit.label + ')</span><span class="count" id="suitCount-' + suit.key + '">0/13</span></div>' +
+        '<div class="cards-row">' + btns + '</div></div>';
+    }).join('');
+  }
+  function renderCardEvent() {
+    const ev = cardEvents[activeCardEv];
+    const suitHits = { S: 0, C: 0, H: 0, D: 0 };
+    const matchedLabels = [];
+    ALL_CARDS.forEach(card => {
+      const el = cardsDeckWrap.querySelector('button[data-id="' + card.id + '"]');
+      const hit = ev.fn(card);
+      el.classList.toggle('match', hit && !ev.faceMode);
+      el.classList.toggle('match-face', hit && ev.faceMode);
+      el.classList.toggle('dim', !hit);
+      el.classList.toggle('selected', card.id === selectedCardId);
+      if (hit) {
+        suitHits[card.suit.key]++;
+        matchedLabels.push(card.rank + card.suit.sym);
+      }
+    });
+    SUITS.forEach(s => {
+      document.getElementById('suitCount-' + s.key).textContent = suitHits[s.key] + '/13';
+    });
+    const n = matchedLabels.length, den = 52, p = n / den;
+    document.getElementById('cFracRaw').textContent = n + ' / ' + den;
+    document.getElementById('cFracSimp').textContent = fmtSimp(n, den);
+    document.getElementById('cDecPct').innerHTML = fmtDec(p) + '<span class="subval">' + fmtPct(p) + '</span>';
+    document.getElementById('cComp').textContent = fmtSimp(den - n, den);
+    const preview = matchedLabels.length > 16
+      ? matchedLabels.slice(0, 14).join(', ') + ' … (+' + (matchedLabels.length - 14) + ' more)'
+      : matchedLabels.join(', ');
+    document.getElementById('cardOutcomes').innerHTML =
+      '<strong>' + ev.label + '</strong> &mdash; ' + n + ' card' + (n === 1 ? '' : 's') + ': ' +
+      '<span class="mono">' + preview + '</span>' +
+      '<br><span style="color:var(--coral)">Complement P(not E) = ' + (den - n) + '/52 = ' + fmtSimp(den - n, den) + ' = ' + fmtDec(1 - p) + ' (' + fmtPct(1 - p) + ')</span>';
+    renderGauge('cardGaugeSvg', n, den, ev.label);
+  }
+  renderDeckOverview();
+  buildDeckGrid();
+  document.getElementById('cardEventBtns').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-ev]');
+    if (!btn) return;
+    document.querySelectorAll('#cardEventBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCardEv = btn.dataset.ev;
+    renderCardEvent();
+  });
+  cardsDeckWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-id]');
+    if (!btn) return;
+    selectedCardId = btn.dataset.id;
+    const card = ALL_CARDS.find(c => c.id === selectedCardId);
+    const cat = FACE_RANKS.has(card.rank) ? 'Face card (J/Q/K)' : (card.rank === 'A' ? 'Ace — NOT a face card!' : 'Number card (2–10)');
+    const inEv = cardEvents[activeCardEv].fn(card);
+    document.getElementById('cardInspectText').innerHTML =
+      'Selected <strong class="mono" style="color:var(--text)">' + card.rank + card.suit.sym + ' (' + card.suit.name + ')</strong> &bull; ' +
+      card.suit.label + ' &bull; <strong>' + cat + '</strong> &bull; ' +
+      (inEv ? '<strong style="color:var(--green)">Included in filter ✓</strong>' : 'Not in current filter');
+    cardsDeckWrap.querySelectorAll('.p-card').forEach(el => el.classList.toggle('selected', el.dataset.id === selectedCardId));
+  });
+  renderCardEvent();
+
+  /* ---------- 03 / DISCOVER: 6-STEP TEMPLATE ---------- */
+  const stepCards = Array.from(document.querySelectorAll('#stepList .step-card'));
+  const teachBtn = document.getElementById('teachBtn');
+  let revealedSteps = 0;
+  function updateSteps() {
+    stepCards.forEach((card, i) => card.classList.toggle('show', i < revealedSteps));
+    if (revealedSteps < stepCards.length) {
+      teachBtn.textContent = 'Teach Me (Step ' + (revealedSteps + 1) + ' / ' + stepCards.length + ')';
+      teachBtn.disabled = false;
+    } else {
+      teachBtn.textContent = 'All 6 Steps Revealed ✓';
+      teachBtn.disabled = true;
+    }
+  }
+  teachBtn.addEventListener('click', () => {
+    if (revealedSteps < stepCards.length) { revealedSteps++; updateSteps(); }
+  });
+  document.getElementById('solveAllBtn').addEventListener('click', () => {
+    revealedSteps = stepCards.length; updateSteps();
+  });
+  document.getElementById('resetStepsBtn').addEventListener('click', () => {
+    revealedSteps = 0; updateSteps();
+  });
+  updateSteps();
+
+  /* ---------- 04 / UNDERSTAND: 3 TRAPS ---------- */
+  const trapData = {
+    1: {
+      ans: '1.2',
+      ok: '<strong>Correct!</strong> Probability always lies between <strong>0 and 1 inclusive</strong> (<span class="mono">0 &le; P(E) &le; 1</span>). So <strong>1.2</strong> is impossible! (0 = impossible event, 1 = sure event.)',
+      no: '<strong>Watch out!</strong> That value <em>can</em> be a probability because <span class="mono">0 &le; P(E) &le; 1</span>. Only values <strong>&lt; 0 or &gt; 1</strong> (like <strong>1.2</strong>) can NEVER be a probability.'
+    },
+    2: {
+      ans: '12',
+      ok: '<strong>Exactly right!</strong> Only <strong>J, Q, K</strong> are face cards: 4 suits &times; 3 = <strong>12 face cards</strong>. Aces (4 cards) have no face &mdash; don&rsquo;t add them to make 16!',
+      no: '<strong>Classic AP SSC trap!</strong> Choosing 16 happens when students accidentally count the 4 Aces as face cards; choosing 4 counts only one suit. Only <strong>J, Q, K</strong> across 4 suits are face cards: <strong>4 &times; 3 = 12</strong>.'
+    },
+    3: {
+      ans: '0.65',
+      ok: '<strong>Well done!</strong> Using the complement rule <span class="mono">P(E) + P(<span style="text-decoration:overline">E</span>) = 1</span>, we get <span class="mono">P(not winning) = 1 &minus; 0.35 = <strong>0.65</strong></span>.',
+      no: '<strong>Remember the complement rule!</strong> An event and its complement always add up to <strong>1</strong>: <span class="mono">P(not winning) = 1 &minus; P(winning) = 1 &minus; 0.35 = <strong>0.65</strong></span>.'
+    }
+  };
+  document.querySelectorAll('.trap-card').forEach(card => {
+    const id = card.dataset.trap;
+    const fb = document.getElementById('trapFb' + id);
+    card.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-val]');
+      if (!btn) return;
+      card.querySelectorAll('button').forEach(b => b.classList.remove('trap-ok', 'trap-no'));
+      const isOk = btn.dataset.val === trapData[id].ans;
+      btn.classList.add(isOk ? 'trap-ok' : 'trap-no');
+      setFb(fb, isOk, isOk ? trapData[id].ok : trapData[id].no);
+    });
+  });
+
+  /* ---------- 05 / OWN IT: SELF-CHECK QUIZ ---------- */
+  function parseProbValue(raw) {
+    const s = raw.trim().replace(/\s+/g, '');
+    if (!s) return null;
+    if (s.endsWith('%')) {
+      const numStr = s.slice(0, -1);
+      if (!numStr) return null;
+      const n = Number(numStr);
+      return Number.isFinite(n) ? n / 100 : null;
+    }
+    if (s.includes('/')) {
+      const parts = s.split('/');
+      if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+      const num = Number(parts[0]), den = Number(parts[1]);
+      if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return null;
+      return num / den;
+    }
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  const quizForm = document.getElementById('quizForm');
+  const scoreBox = document.getElementById('scoreBox');
+  const scoreNum = document.getElementById('scoreNum');
+  const scoreMsg = document.getElementById('scoreMsg');
+
+  quizForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let score = 0;
+
+    // Q1: 0.95
+    const v1 = parseProbValue(document.getElementById('q1Input').value);
+    const fb1 = document.getElementById('q1Fb');
+    if (v1 !== null && Math.abs(v1 - 0.95) < 1e-6) {
+      score++;
+      setFb(fb1, true, '<strong>Correct!</strong> <span class="mono">P(not E) = 1 &minus; 0.05 = <strong>0.95</strong></span> (also <span class="mono">19/20</span> or <span class="mono">95%</span>).');
+    } else {
+      setFb(fb1, false, '<strong>Not quite.</strong> Use <span class="mono">P(E) + P(not E) = 1</span> &rArr; <span class="mono">P(not E) = 1 &minus; 0.05 = <strong>0.95</strong></span> (or <span class="mono">19/20</span>).');
+    }
+
+    // Q2: 7/10 = 0.7
+    const v2 = parseProbValue(document.getElementById('q2Input').value);
+    const fb2 = document.getElementById('q2Fb');
+    if (v2 !== null && Math.abs(v2 - 0.7) < 1e-6) {
+      score++;
+      setFb(fb2, true, '<strong>Correct!</strong> Total balls = <span class="mono">3 + 5 + 2 = 10</span>. Not red = <span class="mono">5 + 2 = 7</span>. So <span class="mono">P(not red) = <strong>7/10</strong> = 0.7</span> (70%).');
+    } else {
+      setFb(fb2, false, '<strong>Check the ball counts!</strong> Total = <span class="mono">3 + 5 + 2 = 10</span>. Non-red balls (black + green) = <span class="mono">5 + 2 = 7</span>. So <span class="mono">P(not red) = <strong>7/10</strong></span> (or <span class="mono">0.7</span>).');
+    }
+
+    // Q3: 5 (count, not probability)
+    const raw3 = document.getElementById('q3Input').value.trim().replace(/\s+/g, '');
+    const fb3 = document.getElementById('q3Fb');
+    if (raw3 !== '' && !raw3.includes('/') && Number.isFinite(Number(raw3)) && Number(raw3) === 5) {
+      score++;
+      setFb(fb3, true, '<strong>Correct!</strong> The <strong>5</strong> outcomes giving a sum of 8 are <span class="mono">(2,6), (3,5), (4,4), (5,3), (6,2)</span>.');
+    } else if (raw3 === '5/36') {
+      setFb(fb3, false, '<strong>So close!</strong> <span class="mono">5/36</span> is the <em>probability</em>. The question asked <em>how many outcomes</em> give a sum of 8 &mdash; the count is <strong>5</strong>: <span class="mono">(2,6), (3,5), (4,4), (5,3), (6,2)</span>.');
+    } else {
+      setFb(fb3, false, '<strong>Let&rsquo;s list them!</strong> Pairs summing to 8: <span class="mono">(2,6), (3,5), (4,4), (5,3), (6,2)</span> &rarr; <strong>5 outcomes</strong> (remember: 1+7 isn&rsquo;t possible on a standard die!).');
+    }
+
+    scoreNum.textContent = score + ' / 3';
+    scoreBox.classList.add('show');
+    if (score === 3) {
+      scoreMsg.textContent = 'Full marks! You are ready for AP SSC Probability problems.';
+    } else if (score === 2) {
+      scoreMsg.textContent = 'Great progress — review the highlighted feedback and retry!';
+    } else {
+      scoreMsg.textContent = 'Keep exploring the Coins, Dice & Cards tabs, then give it another go!';
+    }
+  });
+
+  document.getElementById('quizResetBtn').addEventListener('click', () => {
+    quizForm.reset();
+    ['q1Fb', 'q2Fb', 'q3Fb'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'fb'; el.innerHTML = '';
+    });
+    scoreBox.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>
