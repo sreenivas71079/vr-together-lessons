@@ -11,7 +11,9 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (5 of 14 Chapters Live — 6 Labs)
+## Live Interactive Lessons (6 of 14 Chapters Live — 8 Labs)
+- **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
+- **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
 - **Ch 03 (Core) — Linear Graphs: 3 Points & Elevator Rule (`EP 03`):** [`linear-graph/index.html`](linear-graph/index.html)
 - **Ch 03 (Pairs) — Two Lines Together: Consistency & Pairs:** [`linear-pairs/index.html`](linear-pairs/index.html)
@@ -27,7 +29,7 @@ Every interactive lesson follows:
 | Live | 14 | Probability | 1+4+8 = 13m | `probability/` | Live |
 | Live | 13 | Statistics | 4+8 = 12m | `statistics/` | Live |
 | Live | 7 | Coordinate Geometry | 2+8 = 10m | `coordinate-geometry/` | Live |
-| Wave 1 | 1 | Real Numbers | 1+8 = 9m | `real-numbers/` | Planned (Jan 18–20) |
+| Live | 1 | Real Numbers | 1+8 = 9m | `real-numbers/`, `irrational-proofs/` | Live (2 Labs) |
 | Wave 2 | 2 | Polynomials | 1+2+4 = 7m | `polynomials/` | Planned (Jan 21–24) |
 | Wave 2 | 8 | Introduction to Trigonometry | 1+2+4 = 7m | `trigonometry/` | Planned (Jan 28–31) |
 | Wave 2 | 10 | Circles | 1+2+4 = 7m | `circles/` | Planned (Feb 1–5) |

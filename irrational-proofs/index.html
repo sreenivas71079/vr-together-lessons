@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpath d='M12 36 L20 48 L30 18 L52 18' fill='none' stroke='%2338d9ff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='39' y='47' fill='%23ffc642' font-size='24' font-family='ui-monospace,Consolas,monospace' font-weight='800' text-anchor='middle'%3E2%3C/text%3E%3C/svg%3E">
+<title>Irrationality Proof Builder — &radic;2, &radic;3, &radic;5 &amp; More · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(56,217,255,.32);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{color:var(--amber);text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:16px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  /* Proof Steps */
+  .proof-head{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+    padding:12px 14px;border-radius:14px;background:var(--card2);
+    border:1px solid rgba(255,198,66,.38);margin:12px 0;
+  }
+  .proof-head .title{font-family:var(--mono);font-size:clamp(16px,3.2vw,20px);font-weight:800;color:var(--amber)}
+  .mark-pill{
+    padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;
+    color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);
+  }
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.contra{border-left-color:var(--coral);background:rgba(251,113,133,.08)}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.09)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:15px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  /* Tap-to-Order Builder */
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{
+    padding:10px 12px;border-radius:12px;background:#0a162a;
+    border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;
+    color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px;
+  }
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{
+    text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;
+    padding:11px 13px;
+  }
+  .pool-btn.used{opacity:.38;pointer-events:none}
+
+  /* Quick Pattern Table */
+  .pattern-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+  .pat-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+  .pat-card strong{color:var(--amber);display:block;margin-bottom:4px;font-size:14px}
+  .pat-card code{font-family:var(--mono);color:var(--cyan);font-size:13px}
+
+  /* Visual Decimal Probe */
+  .probe-box{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:14px;padding:14px;margin:12px 0;
+  }
+  .decimal-bar{
+    font-family:var(--mono);font-size:clamp(16px,3.2vw,20px);font-weight:800;
+    color:var(--cyan);letter-spacing:.03em;word-break:break-all;margin:6px 0;
+  }
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 01 (PART B)</span>
+  </div>
+
+  <header>
+    <h1>Irrationality Proof Builder</h1>
+    <p class="lead">Master the <strong>most famous 8-mark proof in AP SSC Maths</strong>! Understand <em>why</em> every single line of the <strong>&radic;2, &radic;3, &radic;5</strong> and <strong>3 + 2&radic;5</strong> proofs works — zero scary memorizing.</p>
+    <div class="companion-strip">
+      <span>Need Factor Trees &amp; HCF/LCM first?</span>
+      <a href="../real-numbers/">&larr; Open Part A: Factor Trees, HCF &amp; LCM</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Proof Steps</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Build It</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before the proof: why can&rsquo;t we just &ldquo;check the decimals&rdquo;?</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> On a calculator, <code>&radic;2 = 1.41421356&hellip;</code> shows no repeat. Rama asks: <em>&ldquo;What if it starts repeating after 100 digits?&rdquo;</em> How do mathematicians prove <strong>for 100% certainty</strong> that NO fraction <code>a/b</code> can ever equal <code>&radic;2</code>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="calc">Check the first 1,000 digits on a bigger calculator</button>
+      <button type="button" data-p="contra">Pretend &radic;2 = a/b (lowest terms) and watch it break its own rule (Proof by Contradiction!)</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Quick detective check: what does &ldquo;a and b are coprime&rdquo; mean?</h3>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="cop">They share NO common factor bigger than 1 (fraction is fully reduced!)</button>
+      <button type="button" data-p="both">Both a and b must be prime numbers</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; See the Key Theorem First</p>
+    <h2>Test the Secret Weapon: &ldquo;If p divides a&sup2;, then p divides a!&rdquo;</h2>
+    <p class="muted"><strong>WHY does this proof work?</strong> When you square a number, its prime factors just get <strong>doubled</strong> — no brand-new prime can magically appear! Tap a prime <code>p</code> and test numbers below.</p>
+
+    <div class="btn-row" id="primePick">
+      <button type="button" data-prime="2" class="preset-active">Test p = 2</button>
+      <button type="button" data-prime="3">Test p = 3</button>
+      <button type="button" data-prime="5">Test p = 5</button>
+      <button type="button" data-prime="7">Test p = 7</button>
+    </div>
+
+    <div class="probe-box" id="theoremDemo"></div>
+
+    <h3>Look at the endless non-repeating decimals (for intuition!)</h3>
+    <div class="btn-row" id="decPick">
+      <button type="button" data-d="2" class="active-tab">&radic;2</button>
+      <button type="button" data-d="3">&radic;3</button>
+      <button type="button" data-d="5">&radic;5</button>
+      <button type="button" data-d="7">&radic;7</button>
+    </div>
+    <div class="probe-box">
+      <div class="muted" id="decTitle">&radic;2 (non-terminating, non-repeating):</div>
+      <div class="decimal-bar" id="decVal">1.4142135623730950488016887&hellip;</div>
+      <div class="muted">Closest simple fractions fail: <code id="decCheck">14/10 = 1.4 (1.96 &lt; 2), 141/100 = 1.41 (1.9881 &lt; 2)</code></div>
+    </div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Full Board-Exam Proof Generator</p>
+    <h2>Pick ANY AP SSC Proof &amp; walk through every single line</h2>
+    <p class="muted">Notice a huge secret: <strong>&radic;2, &radic;3, &radic;5, and &radic;7 use the EXACT SAME 6 steps</strong> — only the prime number changes! And the <strong>combo proofs (3 + 2&radic;5, 5 &minus; &radic;3, 1/&radic;2)</strong> are even shorter!</p>
+
+    <div class="btn-row" id="proofPick">
+      <button type="button" data-key="r2" class="preset-active">&radic;2</button>
+      <button type="button" data-key="r3">&radic;3</button>
+      <button type="button" data-key="r5">&radic;5</button>
+      <button type="button" data-key="r7">&radic;7</button>
+      <button type="button" data-key="3p2r5">3 + 2&radic;5</button>
+      <button type="button" data-key="5mr3">5 &minus; &radic;3</button>
+      <button type="button" data-key="3r2">3&radic;2</button>
+      <button type="button" data-key="1or2">1 / &radic;2</button>
+    </div>
+
+    <div class="proof-head">
+      <span class="title" id="proofTitle">Prove that &radic;2 is irrational.</span>
+      <span class="mark-pill" id="proofMarks">Full 8-Mark / 4-Mark Proof</span>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+
+    <ol class="step-list" id="stepList" aria-live="polite"></ol>
+    <p class="muted" id="stepStatus"></p>
+
+    <div class="pattern-grid">
+      <div class="pat-card">
+        <strong>Pattern A &bull; Single Root (8m / 4m)</strong>
+        <code>&radic;2, &radic;3, &radic;5, &radic;7</code><br>
+        <span class="muted">Square both sides &rarr; show prime <code>p</code> divides <code>a</code> AND <code>b</code> &rarr; contradicts coprime!</span>
+      </div>
+      <div class="pat-card">
+        <strong>Pattern B &bull; Combo Root (4m / 2m)</strong>
+        <code>3+2&radic;5, 5&minus;&radic;3, 3&radic;2, 1/&radic;2</code><br>
+        <span class="muted">Isolate the root alone on one side &rarr; <code>&radic;p = rational</code> &rarr; contradiction!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Don&rsquo;t lose easy marks on these 3 wording traps</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Forgetting &ldquo;coprime&rdquo; in Line 1</div>
+      <p class="q-prompt">A student starts with <em>&ldquo;Let &radic;5 = a/b where b &ne; 0&rdquo;</em> — without saying <strong>a and b are coprime</strong>. Why can the examiner cut 1–2 marks?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">Because without &ldquo;coprime&rdquo;, showing 5 divides both a and b isn&rsquo;t a contradiction yet (e.g., 10/15 also shares a factor of 5)!</button>
+        <button type="button" data-ok="false">Because coprime just makes the handwriting neater</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Writing &ldquo;a = 5c&rdquo; without saying &ldquo;c is an integer&rdquo;</div>
+      <p class="q-prompt">When proving <code>&radic;5</code> is irrational, we write <code>a = 5c</code>. Why must we add <strong>&ldquo;for some integer c&rdquo;</strong>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">To make it sound complicated</button>
+        <button type="button" data-ok="true">Because saying &ldquo;5 divides a&rdquo; only means a is a WHOLE-number multiple of 5 (not 5 &times; 0.3)!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Trying to square &ldquo;3 + 2&radic;5&rdquo;</div>
+      <p class="q-prompt">What is the <strong>easiest, cleanest</strong> first move when proving <code>3 + 2&radic;5 = a/b</code> is impossible?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">Isolate &radic;5 alone: &radic;5 = (a/b &minus; 3) &divide; 2 = (a &minus; 3b) / 2b!</button>
+        <button type="button" data-ok="false">Square both sides immediately and expand everything</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Interactive Tap-to-Order Proof Game</p>
+    <h2>Build the &radic;5 Proof in the right order!</h2>
+    <p class="muted">Tap the mixed-up proof cards below in the <strong>exact logical order (Steps 1 &rarr; 6)</strong>. If you can order it here without peeking, you&rsquo;ve got full marks locked in!</p>
+
+    <div class="btn-row">
+      <button type="button" id="orderMode5" class="active-tab">Build &radic;5 Proof (6 steps)</button>
+      <button type="button" id="orderModeCombo">Build 3 + 2&radic;5 Proof (5 steps)</button>
+      <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
+    </div>
+
+    <h3>Your Proof so far:</h3>
+    <div class="order-slots" id="orderSlots"></div>
+
+    <h3>Tap the NEXT logical step:</h3>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb" role="status"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../real-numbers/">&larr; Factor Trees Lab</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'contra'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Yes!</strong> You can never check infinitely many decimals — so mathematicians play a clever detective trick: <strong>assume √2 IS rational</strong> (reduced fraction <code>a/b</code>), follow true algebra steps, and watch it crash into an impossible contradiction!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Good thought, but even a supercomputer can’t finish infinite digits!</strong> What if it repeated at digit 1,000,001? Instead, mathematicians use <strong>Proof by Contradiction</strong>: pretend <code>√2 = a/b</code> and prove that breaks its own rule!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'cop'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Spot on!</strong> For example, <code>8</code> and <code>9</code> are coprime (neither is prime, yet their only shared factor is 1!). Writing <code>a/b</code> with coprime integers simply means the fraction is in <strong>lowest reduced form</strong>.';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Super common mix-up!</strong> Look at <code>4/9</code>: neither 4 nor 9 is prime, yet they share NO common factor except 1 — so they <strong>are</strong> coprime! Coprime simply means <code>HCF(a, b) = 1</code>.';
+    }
+  });
+
+  // ---------- Stage 02 Explore ----------
+  const PRIME_EXAMPLES = {
+    2: { ok: 6, no: 5 },
+    3: { ok: 6, no: 4 },
+    5: { ok: 10, no: 6 },
+    7: { ok: 14, no: 5 }
+  };
+  function showPrimeDemo(p){
+    const ex = PRIME_EXAMPLES[p];
+    $('theoremDemo').innerHTML = `
+      <div style="margin-bottom:8px"><strong>Try a = ${ex.ok} (has factor ${p}):</strong><br>
+      <code>a = ${ex.ok}</code> &rarr; <code>a&sup2; = ${ex.ok * ex.ok}</code>. Does <code>${p}</code> divide <code>${ex.ok * ex.ok}</code>? <strong>YES</strong> (${ex.ok * ex.ok} &divide; ${p} = ${(ex.ok * ex.ok) / p}) &rarr; so <code>${p}</code> divides <code>${ex.ok}</code>!</div>
+      <div><strong>Try a = ${ex.no} (NO factor ${p}):</strong><br>
+      <code>a = ${ex.no}</code> &rarr; <code>a&sup2; = ${ex.no * ex.no}</code>. Does <code>${p}</code> divide <code>${ex.no * ex.no}</code>? <strong>NO!</strong> Squaring never creates a brand-new prime factor!</div>
+    `;
+  }
+  $('primePick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-prime]'); if(!b) return;
+    document.querySelectorAll('#primePick button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    showPrimeDemo(Number(b.dataset.prime));
+  });
+
+  const DEC_DATA = {
+    2: { title: '√2 (non-terminating, non-repeating):', val: '1.4142135623730950488016887…', chk: '14/10 = 1.4 (1.96 < 2),  141/100 = 1.41 (1.9881 < 2)' },
+    3: { title: '√3 (non-terminating, non-repeating):', val: '1.7320508075688772935274463…', chk: '17/10 = 1.7 (2.89 < 3),  173/100 = 1.73 (2.9929 < 3)' },
+    5: { title: '√5 (non-terminating, non-repeating):', val: '2.2360679774997896964091736…', chk: '22/10 = 2.2 (4.84 < 5),  223/100 = 2.23 (4.9729 < 5)' },
+    7: { title: '√7 (non-terminating, non-repeating):', val: '2.6457513110645905905016157…', chk: '26/10 = 2.6 (6.76 < 7),  264/100 = 2.64 (6.9696 < 7)' }
+  };
+  $('decPick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if(!b) return;
+    document.querySelectorAll('#decPick button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    const d = DEC_DATA[b.dataset.d];
+    $('decTitle').textContent = d.title;
+    $('decVal').textContent = d.val;
+    $('decCheck').textContent = d.chk;
+  });
+
+  // ---------- Stage 03 Proof Generator ----------
+  function singleRootProof(p){
+    const p2 = p * p;
+    return {
+      title: `Prove that √${p} is irrational.`,
+      marks: 'Guaranteed 8m / 4m Pattern',
+      steps: [
+        { m: `Assume (to the contrary) that √${p} is rational.`, w: 'This is Proof by Contradiction: pretend the opposite is true and see if it breaks math.' },
+        { m: `So √${p} = a / b, where a and b are coprime integers (HCF = 1) and b ≠ 0.`, w: 'Every rational number can be reduced to lowest terms so a and b share NO common factor bigger than 1.' },
+        { m: `Multiply by b & square both sides:  √${p}·b = a  ⇒  ${p}b² = a²  ...(1)`, w: `Squaring removes the square root sign completely so we can use whole-number divisibility!` },
+        { m: `${p} divides a²  ⇒  ${p} divides a.`, w: `Because a² = ${p}×(b²), ${p} divides a². Since ${p} is prime, ${p} must also divide a itself!` },
+        { m: `Write a = ${p}c (for some integer c). Plug into (1):  ${p}b² = (${p}c)² = ${p2}c²  ⇒  b² = ${p}c²`, w: `Dividing both sides by ${p} turns ${p}b² = ${p2}c² into b² = ${p}c² — so ${p} divides b² too!` },
+        { m: `${p} divides b²  ⇒  ${p} divides b.  So ${p} divides BOTH a and b!`, w: `Wait! We assumed a and b were coprime (shared factor = 1), yet ${p} divides BOTH! That is a direct CONTRADICTION.`, cls: 'contra' },
+        { m: `Our assumption was false. Therefore, √${p} is irrational. (Q.E.D.)`, w: 'When a true chain of algebra ends in an impossible contradiction, the opening assumption must be wrong!', cls: 'final' }
+      ]
+    };
+  }
+  const PROOFS = {
+    r2: singleRootProof(2),
+    r3: singleRootProof(3),
+    r5: singleRootProof(5),
+    r7: singleRootProof(7),
+    '3p2r5': {
+      title: 'Prove that 3 + 2√5 is irrational.',
+      marks: 'Short 4m / 2m Combo Proof',
+      steps: [
+        { m: 'Assume (to the contrary) that 3 + 2√5 is rational.', w: 'We use Proof by Contradiction — pretend it can be written as a fraction.' },
+        { m: 'So 3 + 2√5 = a / b, where a and b are coprime integers and b ≠ 0.', w: 'Standard opening line! (Here we assume the known fact that √5 is irrational — write that clearly in the exam!)' },
+        { m: 'Move 3 to the right:  2√5 = a/b − 3 = (a − 3b) / b', w: 'Our single goal is to leave √5 completely alone on the left side — no need to square anything!' },
+        { m: 'Divide both sides by 2:  √5 = (a − 3b) / (2b)', w: 'Since a, b, 3, and 2 are all integers (and 2b ≠ 0), the entire right side is a fraction of integers — RATIONAL!' },
+        { m: 'This says √5 is rational — CONTRADICTION! (We know √5 is irrational.)', w: 'A rational number cannot equal an irrational number. So our assumption breaks!', cls: 'contra' },
+        { m: 'Therefore, 3 + 2√5 is irrational. (Q.E.D.)', w: 'Clean, 6-line proof — safe full marks!', cls: 'final' }
+      ]
+    },
+    '5mr3': {
+      title: 'Prove that 5 − √3 is irrational.',
+      marks: 'Short 4m / 2m Combo Proof',
+      steps: [
+        { m: 'Assume (to the contrary) that 5 − √3 is rational.', w: 'Start with Proof by Contradiction.' },
+        { m: 'So 5 − √3 = a / b, where a and b are integers and b ≠ 0.', w: 'Write it as a fraction of integers.' },
+        { m: 'Rearrange to keep √3 positive:  5 − a/b = √3  ⇒  √3 = (5b − a) / b', w: 'Moving −√3 to the right avoids sign mistakes!' },
+        { m: 'Since a, b, and 5 are integers, (5b − a) / b is rational.', w: 'Integer ÷ nonzero integer is always rational.' },
+        { m: 'This contradicts the known fact that √3 is irrational!', w: 'Contradiction shows our assumption was impossible.', cls: 'contra' },
+        { m: 'Therefore, 5 − √3 is irrational. (Q.E.D.)', w: 'Done in 6 crisp lines!', cls: 'final' }
+      ]
+    },
+    '3r2': {
+      title: 'Prove that 3√2 is irrational.',
+      marks: 'Short 4m / 2m Combo Proof',
+      steps: [
+        { m: 'Assume (to the contrary) that 3√2 is rational.', w: 'Start with Proof by Contradiction.' },
+        { m: 'So 3√2 = a / b, where a and b are integers and b ≠ 0.', w: 'Represent it as a fraction.' },
+        { m: 'Divide both sides by 3:  √2 = a / (3b)', w: 'Isolate √2 completely on the left!' },
+        { m: 'Since a, b, and 3 are integers (3b ≠ 0), a / (3b) is rational.', w: 'So √2 would have to be rational.' },
+        { m: 'Contradiction! We know √2 is irrational.', w: 'Our opening assumption failed!', cls: 'contra' },
+        { m: 'Therefore, 3√2 is irrational. (Q.E.D.)', w: 'Short, crystal clear, full marks!', cls: 'final' }
+      ]
+    },
+    '1or2': {
+      title: 'Prove that 1 / √2 is irrational.',
+      marks: 'Short 4m / 2m Combo Proof',
+      steps: [
+        { m: 'Assume (to the contrary) that 1 / √2 is rational.', w: 'Start with Proof by Contradiction.' },
+        { m: 'So 1 / √2 = a / b, where a and b are integers (a ≠ 0, b ≠ 0).', w: 'Notice 1/√2 ≠ 0, so a cannot be 0 either — that lets us flip both fractions safely!' },
+        { m: 'Take the reciprocal of both sides:  √2 = b / a', w: 'Flipping both sides instantly puts √2 alone on top!' },
+        { m: 'Since b and a are integers (a ≠ 0), b / a is rational.', w: 'So √2 would have to be rational.' },
+        { m: 'Contradiction! We know √2 is irrational.', w: 'Impossible!', cls: 'contra' },
+        { m: 'Therefore, 1 / √2 is irrational. (Q.E.D.)', w: 'Flipping both fractions makes it the shortest proof in the chapter!', cls: 'final' }
+      ]
+    }
+  };
+
+  let curKey = 'r2', shown = 1;
+  function renderProof(){
+    const p = PROOFS[curKey];
+    $('proofTitle').textContent = p.title;
+    $('proofMarks').textContent = p.marks;
+    $('stepList').innerHTML = p.steps.slice(0, shown).map((s, i) => `
+      <li class="step-item ${s.cls || ''}">
+        <div class="step-num">Step ${i + 1} of ${p.steps.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('stepStatus').textContent = shown >= p.steps.length
+      ? 'Full proof shown! Try switching to another root above to see the exact same rhythm.'
+      : `Showing ${shown} of ${p.steps.length} steps. Tap "Next Step" to read calmly one line at a time.`;
+  }
+  $('proofPick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-key]'); if(!b) return;
+    document.querySelectorAll('#proofPick button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    curKey = b.dataset.key; shown = 1; renderProof();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(shown < PROOFS[curKey].steps.length){ shown++; renderProof(); } });
+  $('allStepsBtn').addEventListener('click', () => { shown = PROOFS[curKey].steps.length; renderProof(); });
+  $('resetStepsBtn').addEventListener('click', () => { shown = 1; renderProof(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Yes!</strong> Without saying <em>a and b are coprime</em>, finding a shared factor of 5 would prove nothing. Always write <strong>“coprime integers, b ≠ 0”</strong> in Line 1!',
+      no: '<strong>Careful — examiners check Line 1 first!</strong> A non-reduced fraction like <code>10/15</code> easily shares a factor of 5 without any contradiction. Saying <strong>coprime</strong> locks the trap shut!'
+    },
+    t2: {
+      ok: '<strong>Spot on!</strong> Writing <code>“for some integer c”</code> keeps everything inside whole-number divisibility so we can apply the prime divisibility theorem rigorously.',
+      no: '<strong>Watch out!</strong> Even <code>7 = 5 × 1.4</code>! The number 5 only divides 7 if the multiplier <code>c</code> is an <strong>integer</strong>.'
+    },
+    t3: {
+      ok: '<strong>Smart choice!</strong> Isolating <code>√5 = (a − 3b) / (2b)</code> takes just 2 lines and never risks messy squaring errors!',
+      no: '<strong>You can save yourself a lot of algebra!</strong> For combo proofs like <code>3 + 2√5</code>, simply isolate <code>√5</code> on one side — right side is rational, contradiction done!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Tap-to-Order Proof Builder ----------
+  const ORDER_SETS = {
+    r5: [
+      'Assume √5 = a/b where a, b are coprime integers (b ≠ 0).',
+      'Square both sides to get: 5b² = a².',
+      'Since 5 divides a², prime 5 must divide a.',
+      'Put a = 5c (integer c) ⇒ 5b² = 25c² ⇒ b² = 5c².',
+      'So 5 divides b too — contradicts coprime HCF(a, b) = 1!',
+      'Therefore, our assumption fails: √5 is irrational.'
+    ],
+    combo: [
+      'Assume 3 + 2√5 = a/b where a, b are coprime integers (b ≠ 0).',
+      'Subtract 3 from both sides: 2√5 = (a − 3b) / b.',
+      'Divide by 2: √5 = (a − 3b) / (2b).',
+      'Right side is rational, contradicting that √5 is irrational!',
+      'Therefore, 3 + 2√5 is irrational.'
+    ]
+  };
+  let orderKey = 'r5', orderPicked = [], orderShuffled = [];
+
+  function shuffle(arr){
+    const a = arr.map((text, idx) => ({ text, idx }));
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if(a.every((x, i) => x.idx === i) && a.length > 1) [a[0], a[1]] = [a[1], a[0]];
+    return a;
+  }
+  function startOrder(key){
+    orderKey = key; orderPicked = [];
+    orderShuffled = shuffle(ORDER_SETS[key]);
+    $('orderFb').className = 'fb';
+    renderOrder();
+  }
+  function renderOrder(){
+    const total = ORDER_SETS[orderKey].length;
+    $('orderSlots').innerHTML = Array.from({ length: total }, (_, i) => {
+      const text = orderPicked[i];
+      return `<div class="slot ${text ? 'filled' : ''}"><span class="num">${i + 1}.</span><span>${text || 'Tap the next logical step below…'}</span></div>`;
+    }).join('');
+    $('orderPool').innerHTML = orderShuffled.map(item => {
+      const used = orderPicked.includes(item.text);
+      return `<button type="button" class="pool-btn ${used ? 'used' : ''}" data-idx="${item.idx}">${item.text}</button>`;
+    }).join('');
+  }
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-idx]'); if(!b) return;
+    const expected = orderPicked.length;
+    const chosen = Number(b.dataset.idx);
+    const fb = $('orderFb');
+    if(chosen === expected){
+      orderPicked.push(ORDER_SETS[orderKey][chosen]);
+      renderOrder();
+      if(orderPicked.length === ORDER_SETS[orderKey].length){
+        fb.className = 'fb show';
+        fb.innerHTML = '<strong>PERFECT PROOF!</strong> Every single step is in exact exam order — you are ready to score full marks on this proof!';
+      } else {
+        fb.className = 'fb info show';
+        fb.textContent = `Step ${orderPicked.length} locked in! What comes right after?`;
+      }
+    } else {
+      fb.className = 'fb warn show';
+      fb.textContent = `Not quite Step ${expected + 1} yet — think: what must we state right before "${ORDER_SETS[orderKey][chosen]}"?`;
+    }
+  });
+  $('orderMode5').addEventListener('click', () => {
+    $('orderMode5').classList.add('active-tab'); $('orderModeCombo').classList.remove('active-tab');
+    startOrder('r5');
+  });
+  $('orderModeCombo').addEventListener('click', () => {
+    $('orderModeCombo').classList.add('active-tab'); $('orderMode5').classList.remove('active-tab');
+    startOrder('combo');
+  });
+  $('resetOrderBtn').addEventListener('click', () => startOrder(orderKey));
+
+  // Initial load
+  showPrimeDemo(2);
+  renderProof();
+  startOrder('r5');
+})();
+</script>
+</body>
+</html>

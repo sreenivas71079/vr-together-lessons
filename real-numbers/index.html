@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cline x1='32' y1='18' x2='18' y2='42' stroke='%2338d9ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='18' x2='46' y2='42' stroke='%2338d9ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23ffc642'/%3E%3Ccircle cx='18' cy='45' r='7.5' fill='%2334d399'/%3E%3Ccircle cx='46' cy='45' r='7.5' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Real Numbers Lab — Factor Trees, HCF &amp; LCM · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:16px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .input-row input{
+    width:130px;min-height:44px;padding:8px 12px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:16px;font-weight:700;
+  }
+  .input-row input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(56,217,255,.2)}
+
+  .tree-wrap{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:16px;padding:10px;margin:12px 0;overflow-x:auto;
+  }
+  .tree-wrap svg{display:block;width:100%;height:auto;max-height:360px;min-width:290px}
+  .factor-banner{
+    background:var(--card2);border:1px solid rgba(52,211,153,.45);
+    border-radius:14px;padding:14px;margin:10px 0;text-align:center;
+    font-family:var(--mono);font-size:clamp(16px,3.2vw,22px);font-weight:800;color:var(--green);
+    word-break:break-word;
+  }
+
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:20px 0}
+
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+  .stat-card{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;
+  }
+  .stat-card .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat-card .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text);word-break:break-word}
+  .stat-card.cyan{border-color:rgba(56,217,255,.45)} .stat-card.cyan .v{color:var(--cyan)}
+  .stat-card.amber{border-color:rgba(255,198,66,.45)} .stat-card.amber .v{color:var(--amber)}
+  .stat-card.green{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)} .stat-card.green .v{color:var(--green)}
+  .stat-card.coral{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.08)} .stat-card.coral .v{color:var(--coral)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:15px;font-weight:700;margin:4px 0 6px;word-break:break-word}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:130px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.09);text-align:center}
+  th{color:var(--amber);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  td.mono{font-family:var(--mono);font-weight:700}
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 01 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Factor Trees, HCF &amp; LCM</h1>
+    <p class="lead">Split any number into its <strong>unique prime building blocks</strong>, master <strong>HCF &times; LCM = a &times; b</strong>, and see <em>why</em> numbers like <strong>6&#8319;</strong> can never end in 0.</p>
+    <div class="companion-strip">
+      <span>Ready for the guaranteed 8-mark proof?</span>
+      <a href="../irrational-proofs/">Next Lab: &radic;2, &radic;3 &amp; &radic;5 Irrationality Proofs &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any rule: can 6&#8319; ever end in the digit 0?</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Check <code>6&sup1; = 6</code>, <code>6&sup2; = 36</code>, <code>6&sup3; = 216</code>, <code>6&#8308; = 1296</code>. What if Veera keeps multiplying by 6 a million times — could <strong>6&#8319;</strong> ever end with a <strong>0</strong>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="yes">Yes — eventually a big power of 6 will end in 0</button>
+      <button type="button" data-p="no">No — because 6 has NO prime factor of 5!</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Quick check #2: compare HCF &times; LCM with a &times; b</h3>
+    <p class="muted">For <code>a = 6</code> and <code>b = 20</code>, <code>HCF = 2</code> and <code>LCM = 60</code>. Notice anything about <code>2 &times; 60</code> vs <code>6 &times; 20</code>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="eq">Both equal 120 — exact match!</button>
+      <button type="button" data-p="neq">HCF &times; LCM is smaller than a &times; b</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; Visual Factor Tree &amp; HCF/LCM Lab</p>
+    <h2>Build any Factor Tree live</h2>
+    <p class="muted">Think of prime numbers (<code>2, 3, 5, 7, 11, 13&hellip;</code>) as the <strong>unbreakable LEGO bricks</strong> of math. Tap a textbook preset or type any whole number (2 to 99999).</p>
+
+    <div class="btn-row" id="treePresets">
+      <button type="button" data-n="140">140</button>
+      <button type="button" data-n="156">156</button>
+      <button type="button" data-n="3825">3825</button>
+      <button type="button" data-n="5005">5005</button>
+      <button type="button" data-n="7429">7429</button>
+    </div>
+    <div class="input-row">
+      <label for="treeNum" class="muted" style="font-weight:700">Number:</label>
+      <input id="treeNum" type="number" min="2" max="99999" value="140" inputmode="numeric">
+      <button type="button" id="buildTreeBtn" class="primary">Build Factor Tree</button>
+    </div>
+    <div class="fb warn" id="treeErr" role="alert"></div>
+
+    <div class="tree-wrap">
+      <svg id="treeSvg" viewBox="0 0 600 280" role="img" aria-label="Visual prime factor tree diagram"></svg>
+    </div>
+    <div class="factor-banner" id="factorBanner">140 = 2&sup2; &times; 5 &times; 7</div>
+    <p class="muted" id="treeNote" style="text-align:center"></p>
+
+    <hr class="divider">
+
+    <h2>Compare 2 numbers: HCF &amp; LCM by Prime Powers</h2>
+    <p class="muted"><strong>WHY this works:</strong> Every prime keeps its <em>smallest shared power</em> for HCF (what both numbers have in common), and its <em>largest power</em> for LCM (enough to contain both numbers!).</p>
+
+    <div class="btn-row" id="pairPresets">
+      <button type="button" data-a="6" data-b="20">6 &amp; 20</button>
+      <button type="button" data-a="26" data-b="91">26 &amp; 91</button>
+      <button type="button" data-a="510" data-b="92">510 &amp; 92</button>
+      <button type="button" data-a="336" data-b="54">336 &amp; 54</button>
+      <button type="button" id="show3TrapBtn" class="amber">Show 3-Number Trap (6, 72, 120)</button>
+    </div>
+
+    <div class="input-row">
+      <label for="numA" class="muted" style="font-weight:700">a =</label>
+      <input id="numA" type="number" min="2" max="9999" value="6" inputmode="numeric">
+      <label for="numB" class="muted" style="font-weight:700">b =</label>
+      <input id="numB" type="number" min="2" max="9999" value="20" inputmode="numeric">
+      <button type="button" id="calcPairBtn" class="primary">Find HCF &amp; LCM</button>
+    </div>
+    <div class="fb warn" id="pairErr" role="alert"></div>
+
+    <div class="table-scroll" id="primePowerTable"></div>
+
+    <div class="grid-2" id="pairCards">
+      <div class="stat-card cyan"><div class="k">HCF (Smallest Shared)</div><div class="v" id="outHcf">&mdash;</div></div>
+      <div class="stat-card amber"><div class="k">LCM (Largest Powers)</div><div class="v" id="outLcm">&mdash;</div></div>
+      <div class="stat-card green"><div class="k">HCF &times; LCM</div><div class="v" id="outProdHL">&mdash;</div></div>
+      <div class="stat-card green"><div class="k">a &times; b</div><div class="v" id="outProdAB">&mdash;</div></div>
+    </div>
+
+    <div class="fb warn" id="trap3Box">
+      <strong>3-Number Trap Check (6, 72, 120):</strong><br>
+      <code>6 = 2 &times; 3</code>, <code>72 = 2&sup3; &times; 3&sup2;</code>, <code>120 = 2&sup3; &times; 3 &times; 5</code>.<br>
+      <code>HCF = 2 &times; 3 = 6</code>, <code>LCM = 2&sup3; &times; 3&sup2; &times; 5 = 360</code>.<br>
+      <code>HCF &times; LCM = 6 &times; 360 = 2,160</code> &nbsp;&ne;&nbsp; <code>6 &times; 72 &times; 120 = 51,840</code>!<br>
+      <strong>Remember:</strong> <code>HCF &times; LCM = Product</code> is guaranteed for <strong>2 numbers only</strong>!
+    </div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Board Proofs with WHY?</p>
+    <h2>Understand every proof line — zero rote memorizing</h2>
+
+    <div class="btn-row" id="proofTabs" role="tablist">
+      <button type="button" role="tab" data-tab="fta" class="active-tab">Part 1 &bull; Why Unique? (FTA)</button>
+      <button type="button" role="tab" data-tab="end0">Part 2 &bull; Why 6&#8319; &ne; ...0 (2m)</button>
+      <button type="button" role="tab" data-tab="comp">Part 2 &bull; Composite Proof (2m/4m)</button>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+
+    <ol class="step-list" id="proofSteps" aria-live="polite"></ol>
+    <p class="muted" id="proofStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 traps before the exam does</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Is 1 a Prime Number?</div>
+      <p class="q-prompt">Mythili writes the prime factorisation of <code>15</code> as <code>1 &times; 3 &times; 5</code>. Why does Vasishta Sir gently remove the <code>1</code>?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">1 is neither prime nor composite! If 1 counted as prime, factorisation would stop being unique (1 &times; 1 &times; 3 &times; 5 = 15 too!).</button>
+        <button type="button" data-ok="false">Because 15 is not divisible by 1</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; 2 Numbers vs 3 Numbers</div>
+      <p class="q-prompt">Does <code>HCF(a, b, c) &times; LCM(a, b, c) = a &times; b &times; c</code> hold for all three numbers?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">Yes, it works for any count of numbers</button>
+        <button type="button" data-ok="true">No! For 3 numbers it is usually FALSE (for 6, 72, 120: 2160 &ne; 51840). Use it only for 2 numbers!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Even Base &ne; Ends in 0</div>
+      <p class="q-prompt"><code>12 = 2&sup2; &times; 3</code> has <strong>two</strong> factors of 2! Does <code>12&#8319;</code> ever end in 0?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="false">Yes, because it has extra 2s</button>
+        <button type="button" data-ok="true">No! To end in 0, a number needs 10 = 2 &times; 5. No matter how many 2s you have, without a 5 it never makes 10!</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Test yourself — earn every mark with confidence</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; Short Answers (2m/4m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick prime factor &amp; HCF/LCM checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../irrational-proofs/">Next: &radic;2 / &radic;3 Proofs &rarr;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const SUP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+  const toSup = n => String(n).split('').map(ch => SUP[ch] || ch).join('');
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'no'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Brilliant!</strong> A number ends in 0 only when it is divisible by <code>10 = 2 &times; 5</code>. Since <code>6 = 2 &times; 3</code> has no <code>5</code>, no power <code>6&#8319;</code> can ever gain a <code>5</code>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Great curiosity!</strong> To end in 0, you need a factor of <strong>10 = 2 &times; 5</strong>. Every time you multiply by 6, you only add more <code>2</code>s and <code>3</code>s — never a <code>5</code>! So 6&#8319; always ends in <strong>6</strong>.';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'eq'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Yes!</strong> <code>2 &times; 60 = 120</code> and <code>6 &times; 20 = 120</code>. Every shared prime goes into HCF once and into LCM once (at its bigger power) — together they rebuild <strong>a &times; b</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Quick check!</strong> <code>2 &times; 60 = 120</code> and <code>6 &times; 20 = 120</code>! They are <strong>equal</strong> — a super handy shortcut in 1-mark &amp; 2-mark AP SSC questions!';
+    }
+  });
+
+  // ---------- Prime Factorisation ----------
+  function smallestFactor(n){
+    if(n % 2 === 0) return 2;
+    for(let d = 3; d * d <= n; d += 2){
+      if(n % d === 0) return d;
+    }
+    return n;
+  }
+  function factorMap(n){
+    const m = new Map();
+    let cur = n;
+    while(cur > 1){
+      const p = smallestFactor(cur);
+      m.set(p, (m.get(p) || 0) + 1);
+      cur /= p;
+    }
+    return m;
+  }
+  function formatFactorMap(m){
+    return [...m.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([p, e]) => e === 1 ? String(p) : `${p}${toSup(e)}`)
+      .join(' × ');
+  }
+
+  // ---------- Visual Factor Tree (SVG) ----------
+  function drawTree(n){
+    const err = $('treeErr');
+    if(!Number.isInteger(n) || n < 2 || n > 99999){
+      err.className = 'fb warn show';
+      err.textContent = 'Please enter a whole number between 2 and 99,999.';
+      return;
+    }
+    err.className = 'fb warn';
+
+    // Build ladder chain: [cur] -> left=smallestFactor (prime), right=cur/p
+    const levels = [];
+    let cur = n;
+    while(true){
+      const p = smallestFactor(cur);
+      if(p === cur){
+        levels.push({ val: cur, prime: true });
+        break;
+      }
+      levels.push({ val: cur, left: p, right: cur / p, prime: false });
+      cur = cur / p;
+      if(levels.length > 10) break;
+    }
+
+    const rowH = 56;
+    const rows = Math.max(2, levels.length);
+    const W = 600, H = Math.max(160, rows * rowH + 46);
+    const svg = $('treeSvg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = '';
+
+    // Place nodes diagonally so even deep trees stay crisp & uncrowded on phones
+    const stepX = Math.min(54, 240 / Math.max(1, levels.length));
+    const startX = Math.max(120, W / 2 - ((levels.length - 1) * stepX) / 2);
+    const startY = 36;
+
+    const coords = levels.map((lv, i) => ({ x: startX + i * stepX, y: startY + i * rowH, lv }));
+
+    // Draw lines first
+    coords.forEach((c, i) => {
+      if(c.lv.prime) return;
+      const lx = c.x - 52, ly = c.y + rowH;
+      const nx = coords[i + 1] ? coords[i + 1].x : c.x + 52;
+      const ny = coords[i + 1] ? coords[i + 1].y : c.y + rowH;
+      svg.appendChild(svgEl('line', { x1: c.x, y1: c.y, x2: lx, y2: ly, stroke: '#34d399', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('line', { x1: c.x, y1: c.y, x2: nx, y2: ny, stroke: '#38d9ff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    });
+
+    // Draw nodes
+    const drawNode = (x, y, val, isPrime) => {
+      const text = String(val);
+      const rx = Math.max(22, text.length * 6 + 12);
+      svg.appendChild(svgEl('rect', {
+        x: x - rx, y: y - 16, width: rx * 2, height: 32, rx: 16,
+        fill: isPrime ? 'rgba(52,211,153,.18)' : 'rgba(255,198,66,.16)',
+        stroke: isPrime ? '#34d399' : '#ffc642',
+        'stroke-width': isPrime ? 2.4 : 2
+      }));
+      svg.appendChild(svgEl('text', {
+        x, y: y + 5, fill: isPrime ? '#6ee7b7' : '#ffe08a',
+        'font-size': 14, 'font-weight': 800, 'text-anchor': 'middle',
+        'font-family': 'ui-monospace,Consolas,monospace'
+      }, text));
+    };
+
+    coords.forEach(c => {
+      if(c.lv.prime){
+        drawNode(c.x, c.y, c.lv.val, true);
+      } else {
+        drawNode(c.x, c.y, c.lv.val, false);
+        drawNode(c.x - 52, c.y + rowH, c.lv.left, true);
+      }
+    });
+
+    const fm = factorMap(n);
+    const isPrimeNum = smallestFactor(n) === n;
+    $('factorBanner').textContent = `${n} = ${formatFactorMap(fm)}`;
+    $('treeNote').textContent = isPrimeNum
+      ? `${n} is already a prime number — it cannot be split further!`
+      : `Green circles are prime leaves. Multiply them all together and you get ${n} back!`;
+  }
+
+  $('treePresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-n]'); if(!b) return;
+    document.querySelectorAll('#treePresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    $('treeNum').value = b.dataset.n;
+    drawTree(Number(b.dataset.n));
+  });
+  $('buildTreeBtn').addEventListener('click', () => {
+    document.querySelectorAll('#treePresets button').forEach(x => x.classList.remove('preset-active'));
+    drawTree(Number($('treeNum').value));
+  });
+
+  // ---------- HCF & LCM Lab ----------
+  function calcPair(a, b){
+    const err = $('pairErr');
+    if(!Number.isInteger(a) || !Number.isInteger(b) || a < 2 || b < 2 || a > 9999 || b > 9999){
+      err.className = 'fb warn show';
+      err.textContent = 'Please enter two whole numbers between 2 and 9,999.';
+      return;
+    }
+    err.className = 'fb warn';
+    $('trap3Box').className = 'fb warn';
+
+    const fa = factorMap(a), fb = factorMap(b);
+    const primes = [...new Set([...fa.keys(), ...fb.keys()])].sort((x, y) => x - y);
+
+    let hcf = 1, lcm = 1;
+    const hcfTerms = [], lcmTerms = [];
+    const rows = primes.map(p => {
+      const ea = fa.get(p) || 0, eb = fb.get(p) || 0;
+      const mn = Math.min(ea, eb), mx = Math.max(ea, eb);
+      if(mn > 0){ hcf *= Math.pow(p, mn); hcfTerms.push(mn === 1 ? `${p}` : `${p}${toSup(mn)}`); }
+      if(mx > 0){ lcm *= Math.pow(p, mx); lcmTerms.push(mx === 1 ? `${p}` : `${p}${toSup(mx)}`); }
+      return `<tr>
+        <td class="mono" style="color:var(--text)">${p}</td>
+        <td class="mono">${ea ? `${p}${ea > 1 ? toSup(ea) : ''}` : '— (0)'}</td>
+        <td class="mono">${eb ? `${p}${eb > 1 ? toSup(eb) : ''}` : '— (0)'}</td>
+        <td class="mono" style="color:var(--cyan)">${mn ? `${p}${mn > 1 ? toSup(mn) : ''}` : '1'}</td>
+        <td class="mono" style="color:var(--amber)">${p}${mx > 1 ? toSup(mx) : ''}</td>
+      </tr>`;
+    }).join('');
+
+    $('primePowerTable').innerHTML = `<table>
+      <thead><tr><th>Prime</th><th>In ${a}</th><th>In ${b}</th><th>Min (HCF)</th><th>Max (LCM)</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+    $('outHcf').textContent = `${hcf} (${hcfTerms.length ? hcfTerms.join('×') : '1'})`;
+    $('outLcm').textContent = `${lcm.toLocaleString('en-IN')} (${lcmTerms.join('×')})`;
+    $('outProdHL').textContent = (hcf * lcm).toLocaleString('en-IN');
+    $('outProdAB').textContent = (a * b).toLocaleString('en-IN');
+  }
+
+  $('pairPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if(!b) return;
+    $('numA').value = b.dataset.a;
+    $('numB').value = b.dataset.b;
+    calcPair(Number(b.dataset.a), Number(b.dataset.b));
+  });
+  $('calcPairBtn').addEventListener('click', () => calcPair(Number($('numA').value), Number($('numB').value)));
+  $('show3TrapBtn').addEventListener('click', () => {
+    $('trap3Box').classList.toggle('show');
+  });
+
+  // ---------- Stage 03 Discover Steppers ----------
+  const PROOFS = {
+    fta: [
+      { m: 'Fundamental Theorem of Arithmetic (FTA)', w: 'Every composite number can be written as a product of prime numbers in one UNIQUE way (ignoring the order of multiplication).' },
+      { m: 'Example: 12 = 2 × 2 × 3 = 3 × 2 × 2 = 2² × 3', w: 'You can start splitting 12 as 2×6 OR as 3×4 — either way you end up at the exact same prime leaves {2, 2, 3}!' },
+      { m: 'Why primes are called "atoms" of numbers', w: 'Just like water (H₂O) always breaks into 2 Hydrogen + 1 Oxygen atoms, 140 always breaks into 2² × 5 × 7.', final: true }
+    ],
+    end0: [
+      { m: 'Question: Can 6ⁿ end with the digit 0 for any natural number n?', w: 'Remember: we test what a number MUST contain if its last digit is 0.' },
+      { m: 'If 6ⁿ ended in 0, then 10 would divide 6ⁿ.', w: 'Any number ending in 0 (like 10, 40, 320) is a multiple of 10 = 2 × 5 — so 5 MUST appear in its prime factors.' },
+      { m: 'Factorise the base: 6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ', w: 'The only primes inside 6ⁿ are 2 and 3. The prime 5 is completely missing!' },
+      { m: 'By FTA, the prime factorisation of 6ⁿ is UNIQUE.', w: 'So no secret 5 can ever appear from anywhere else. Therefore, 6ⁿ can NEVER end with the digit 0!', final: true }
+    ],
+    comp: [
+      { m: 'Explain why 7 × 11 × 13 + 13 is a composite number.', w: 'A composite number is any whole number (>1) that has MORE than two factors (1 and itself).' },
+      { m: 'Spot the common factor: 13 appears in BOTH terms!', w: 'Don’t waste time multiplying 7 × 11 × 13 first — pull out the shared 13 to keep arithmetic tiny and safe!' },
+      { m: '7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × (77 + 1) = 13 × 78', w: 'Now it is written clearly as a product of two numbers both bigger than 1.' },
+      { m: '13 × 78 = 13 × 2 × 3 × 13 (more than 2 factors!)', w: 'Therefore, 7 × 11 × 13 + 13 is definitely a composite number! Same trick works for 7×6×5×4×3×2×1 + 5.', final: true }
+    ]
+  };
+  let activeTab = 'fta', shown = 1;
+  function renderProof(){
+    const list = PROOFS[activeTab];
+    $('proofSteps').innerHTML = list.slice(0, shown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('proofStatus').textContent = shown >= list.length
+      ? 'All steps shown! Try another proof tab above.'
+      : `Showing ${shown} of ${list.length} steps.`;
+  }
+  $('proofTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    activeTab = b.dataset.tab; shown = 1;
+    document.querySelectorAll('#proofTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderProof();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(shown < PROOFS[activeTab].length){ shown++; renderProof(); } });
+  $('allStepsBtn').addEventListener('click', () => { shown = PROOFS[activeTab].length; renderProof(); });
+  $('resetStepsBtn').addEventListener('click', () => { shown = 1; renderProof(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Spot on!</strong> Excluding 1 keeps every number’s prime factorisation strictly unique — that is the heart of FTA!',
+      no: '<strong>Careful!</strong> 1 divides everything, so writing 1 as a prime would let us write 15 = 1×3×5 = 1×1×3×5 forever. Primes must have <em>exactly two</em> distinct factors (so 2 is the smallest prime).'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> You caught the classic exam trap. Use <code>HCF &times; LCM = a &times; b</code> strictly for <strong>two numbers</strong>.',
+      no: '<strong>Watch out!</strong> That formula works for <strong>2 numbers only</strong>! Tap “Show 3-Number Trap” in 02 Explore to see <code>6, 72, 120</code> break it right in front of your eyes.'
+    },
+    t3: {
+      ok: '<strong>Exactly right!</strong> Ending in 0 requires a <code>2 &times; 5</code> pair. Without a 5, <code>12&#8319;</code> can never end in 0!',
+      no: '<strong>Try 12&sup1;=12, 12&sup2;=144, 12&sup3;=1728!</strong> Even bases only give you <code>2</code>s — to make <code>10</code> you MUST also have a prime factor of <code>5</code>!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Quiz ----------
+  const QUIZ = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark checks',
+      items: [
+        { tag: '1m • Smallest Prime', type: 'num', q: 'What is the smallest even prime number (and the only even prime)?', label: 'Answer =', ans: 2, hint: 'List the primes: 2, 3, 5, 7, 11…', explain: '2 has exactly two factors (1 and 2). Every larger even number is divisible by 2, so 2 is the only even prime!' },
+        { tag: '1m • Sum of Exponents', type: 'num', q: 'In 140 = 2² × 5¹ × 7¹, what is the sum of the exponents of all prime factors?', label: 'Sum =', ans: 4, hint: 'Add the powers: 2 + 1 + 1.', explain: 'Exponents are 2, 1, and 1 → 2 + 1 + 1 = 4! (Very popular AP SSC 1-mark question!)' },
+        { tag: '1m • Last Digit Check', type: 'mcq', q: 'Which of these can end with the digit 0 for some natural number n?', opts: ['4ⁿ', '10ⁿ', '6ⁿ'], ans: 1, hint: 'Which base contains BOTH 2 and 5?', explain: '10 = 2 × 5 has both 2 and 5, so 10ⁿ always ends in 0 (10, 100, 1000…). 4ⁿ and 6ⁿ lack the factor 5!' }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • Short Answers — 2-mark & 4-mark HCF/LCM problems',
+      items: [
+        { tag: '2m • Shortcut Formula', type: 'num', q: 'Given HCF(306, 657) = 9, find LCM(306, 657).', label: 'LCM =', ans: 22338, hint: 'LCM = (306 × 657) ÷ 9 = 34 × 657.', explain: 'LCM = (306 × 657) ÷ 9 = 34 × 657 = 22,338! Check: 9 × 22,338 = 201,042 = 306 × 657 ✓' },
+        { tag: '2m • HCF of Primes', type: 'num', q: 'What is the HCF of 17, 23, and 29?', label: 'HCF =', ans: 1, hint: 'All three are prime numbers — what factor do they share?', explain: '17, 23, and 29 are all prime, so their only common factor is 1!' },
+        { tag: '4m • Bell / Track Problem', type: 'num', q: 'Rama takes 18 minutes and Mythili takes 12 minutes to run one round. Starting together, after how many minutes will they meet at the start again?', label: 'Minutes =', ans: 36, hint: 'Find LCM(18, 12): 18 = 2×3², 12 = 2²×3.', explain: 'LCM(18, 12) = 2² × 3² = 4 × 9 = 36 minutes! (Rama finishes 2 rounds, Mythili finishes 3 rounds.)' }
+      ]
+    }
+  };
+  let qSet = 'p1';
+  const scored = {};
+  function renderQuiz(){
+    const s = QUIZ[qSet];
+    $('quizDesc').textContent = s.desc;
+    updateScore();
+    $('quizBody').innerHTML = s.items.map((it, i) => {
+      const id = `${qSet}_${i}`;
+      if(it.type === 'mcq'){
+        return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+          <div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div>
+          <div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div>
+          <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+      }
+      return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p>
+        <div class="ans-row"><label for="qin_${id}" class="muted" style="font-weight:700">${it.label}</label>
+          <input id="qin_${id}" type="text" inputmode="numeric" placeholder="Answer" autocomplete="off">
+          <button type="button" class="primary" data-chk="${i}">Check Answer</button>
+          <button type="button" data-hint="${i}">Show Hint</button></div>
+        <div class="fb" id="qfb_${id}" role="status"></div></div>`;
+    }).join('');
+  }
+  function updateScore(){
+    const s = QUIZ[qSet];
+    let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; });
+    $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`;
+  }
+  $('quizSets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-set]'); if(!b) return;
+    qSet = b.dataset.set;
+    document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderQuiz();
+  });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]');
+    if(h){ const i = Number(h.dataset.hint); const fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]');
+    if(o){
+      const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`;
+      updateScore(); return;
+    }
+    const c = e.target.closest('button[data-chk]');
+    if(c){
+      const i = Number(c.dataset.chk), val = Number($(`qin_${qSet}_${i}`).value.replace(/,/g, '').trim());
+      const fb = $(`qfb_${qSet}_${i}`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === s.items[i].ans;
+      if(ok) scored[`${qSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite — check why:</strong> ${s.items[i].hint}`;
+      updateScore();
+    }
+  });
+
+  // Initial state
+  document.querySelector('#treePresets button[data-n="140"]').classList.add('preset-active');
+  drawTree(140);
+  calcPair(6, 20);
+  renderProof();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
