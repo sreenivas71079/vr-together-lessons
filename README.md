@@ -11,9 +11,10 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (5 of 14 Chapters Live)
+## Live Interactive Lessons (5 of 14 Chapters Live — 6 Labs)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
 - **Ch 03 (Core) — Linear Graphs: 3 Points & Elevator Rule (`EP 03`):** [`linear-graph/index.html`](linear-graph/index.html)
+- **Ch 03 (Pairs) — Two Lines Together: Consistency & Pairs:** [`linear-pairs/index.html`](linear-pairs/index.html)
 - **Ch 14 — Probability (`EP 05`):** [`probability/index.html`](probability/index.html)
 - **Ch 13 — Statistics (`EP 06`):** [`statistics/index.html`](statistics/index.html)
 - **Ch 07 — Coordinate Geometry (`EP 07`):** [`coordinate-geometry/index.html`](coordinate-geometry/index.html)
@@ -21,7 +22,7 @@ Every interactive lesson follows:
 ## AP SSC 2026–27 Sprint Roadmap (14 Chapters)
 | Wave | Ch | Chapter | Ref. Weightage* | Path | Status |
 | --- | --- | --- | --- | --- | --- |
-| Live | 3 | Pair of Linear Equations in Two Variables | 1+2+8 = 11m | `linear-graph/` | Core Live (expand pairs) |
+| Live | 3 | Pair of Linear Equations in Two Variables | 1+2+8 = 11m | `linear-graph/`, `linear-pairs/` | Live (Core + Two Lines) |
 | Live | 4 | Quadratic Equations | 1+2+4 = 7m | `quadratic/` | Live |
 | Live | 14 | Probability | 1+4+8 = 13m | `probability/` | Live |
 | Live | 13 | Statistics | 4+8 = 12m | `statistics/` | Live |
