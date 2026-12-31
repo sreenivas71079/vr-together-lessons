@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Crect x='11' y='38' width='10' height='16' rx='2' fill='%2338d9ff'/%3E%3Crect x='27' y='26' width='10' height='28' rx='2' fill='%23ffc642'/%3E%3Crect x='43' y='14' width='10' height='40' rx='2' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Arithmetic Progressions Lab — Step Ladder &amp; nᵗʰ Term · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);font-size:13.5px;color:var(--muted)}
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+  section.stage{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{background:var(--card2);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px}
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+  button{font-family:inherit;cursor:pointer;min-height:44px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line);transition:transform .12s ease,border-color .12s ease,background .12s ease}
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+  .fb{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.11);color:#dcfce7}
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:285px}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+  .slider-box{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+  .input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .input-row input{width:76px;min-height:44px;padding:8px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700;text-align:center}
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{width:110px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+  @media(max-width:600px){main{padding:14px 12px 52px}section.stage{padding:16px 14px}.btn-row button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 05 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Arithmetic Progressions: Steps &amp; n<sup>th</sup> Term</h1>
+    <p class="lead">Every Arithmetic Progression (<strong>AP</strong>) is just climbing a staircase with <strong>equal step size <code>d</code></strong>! Count the exact hops to see <em>why</em> <strong>a<sub>n</sub> = a + (n&minus;1)d</strong> — never <code>a + nd</code> — and catch every sign &amp; term-finder trap.</p>
+    <div class="companion-strip">
+      <span>Ready for Gauss pairing (1+2+&hellip;+100 = 5050), Sum <strong>S<sub>n</sub></strong> &amp; the 8-mark Proof Game?</span>
+      <a href="../ap-sums/">Open Part B: Gauss &amp; Sum S<sub>n</sub> Lab &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Foundations</p>
+    <h2>Count the jumps before touching any formula!</h2>
+    <div class="story-box">
+      <strong>Aadi asks Veera:</strong> On a staircase numbered <strong>5, 8, 11, 14, &hellip;</strong>, every hop adds <strong>+3</strong>. Starting on step 1 (number <code>5</code>), how many <code>+3</code> hops do you take to reach the <strong>10<sup>th</sup> term</strong>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="9">9 hops! (Because term 1 is already where you stand — 0 hops!)</button>
+      <button type="button" data-p="10">10 hops! (One hop for every term number)</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: what if the numbers go DOWN?</h3>
+    <p class="muted">Look at the shrinking sequence <strong>10, 7, 4, 1, &hellip;</strong>. What is the common difference <strong>d</strong>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="neg">d = &minus;3 (always next &minus; previous: 7 &minus; 10 = &minus;3!)</button>
+      <button type="button" data-p="pos">d = +3 (difference is always positive)</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 2 Interactive AP Labs</p>
+    <h2>1. Live AP Jump-Ladder (a<sub>n</sub> = a + (n&minus;1)d)</h2>
+    <p class="muted">Adjust starting term <strong>a</strong>, step size <strong>d</strong> (positive, zero, or negative!), and term number <strong>n</strong>. Watch the curved jump arcs count <strong>exactly (n&minus;1) hops</strong>!</p>
+
+    <div class="btn-row" id="apPresets">
+      <button type="button" data-a="5" data-d="3" data-n="6" class="preset-active">5, 8, 11&hellip; (d=+3)</button>
+      <button type="button" data-a="10" data-d="-3" data-n="7">10, 7, 4&hellip; (d=&minus;3)</button>
+      <button type="button" data-a="2" data-d="2" data-n="8">2, 4, 6&hellip; (Evens)</button>
+      <button type="button" data-a="21" data-d="21" data-n="10">21, 42, 63&hellip; (Table)</button>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="apSvg" viewBox="0 0 560 270" role="img" aria-label="Bar ladder chart showing Arithmetic Progression terms and equal step jumps d"></svg>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-box">
+        <div class="slider-head"><span>First term (a)</span><span class="val" id="aVal">5</span></div>
+        <input id="aSlider" type="range" min="-10" max="25" value="5" step="1" aria-label="First term a">
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Step / diff (d)</span><span class="val" id="dVal">+3</span></div>
+        <input id="dSlider" type="range" min="-6" max="21" value="3" step="1" aria-label="Common difference d">
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Term number (n)</span><span class="val" id="nVal">6</span></div>
+        <input id="nSlider" type="range" min="1" max="10" value="6" step="1" aria-label="Term number n">
+      </div>
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">Jumps Made (n&minus;1)</div><div class="v" id="jumpsStat">5 jumps</div></div>
+      <div class="stat amber"><div class="k">Total Climb (n&minus;1)d</div><div class="v" id="climbStat">+15</div></div>
+      <div class="stat green"><div class="k">Term Value (a<sub>n</sub>)</div><div class="v" id="anStat">20</div></div>
+    </div>
+    <p class="muted" id="apFormula" style="font-family:var(--mono);color:var(--text);font-size:13.5px;text-align:center"></p>
+
+    <hr class="divider">
+
+    <h2>2. &ldquo;Is It an AP?&rdquo; Checker + Term-Finder</h2>
+    <p class="muted">Enter any 4 terms to test whether the gap <strong>d</strong> stays locked every single step! (A classic 1m/2m AP SSC check.)</p>
+    <div class="btn-row" id="chkPresets">
+      <button type="button" data-seq="4,10,16,22" class="preset-active">4, 10, 16, 22</button>
+      <button type="button" data-seq="2,4,8,16">2, 4, 8, 16 (Trap!)</button>
+      <button type="button" data-seq="1,1,2,3">1, 1, 2, 3</button>
+      <button type="button" data-seq="-1.2,-3.2,-5.2,-7.2">&minus;1.2, &minus;3.2, &minus;5.2, &minus;7.2</button>
+    </div>
+    <div class="input-row">
+      <input id="t1" type="number" step="any" value="4" aria-label="Term 1">
+      <input id="t2" type="number" step="any" value="10" aria-label="Term 2">
+      <input id="t3" type="number" step="any" value="16" aria-label="Term 3">
+      <input id="t4" type="number" step="any" value="22" aria-label="Term 4">
+      <button type="button" id="chkSeqBtn" class="primary">Check AP</button>
+    </div>
+    <div class="fb info show" id="seqOut" style="font-family:var(--mono)"></div>
+
+    <h3>Quick Reverse Finder: &ldquo;Which term of the AP equals X?&rdquo;</h3>
+    <div class="btn-row" id="revPresets">
+      <button type="button" data-ra="21" data-rd="21" data-rx="210" class="preset-active">21, 42, 63&hellip; = 210</button>
+      <button type="button" data-ra="3" data-rd="5" data-rx="78">3, 8, 13&hellip; = 78</button>
+      <button type="button" data-ra="10" data-rd="-3" data-rx="-77">10, 7, 4&hellip; = &minus;77</button>
+      <button type="button" data-ra="5" data-rd="6" data-rx="301">Is 301 in 5,11,17&hellip;?</button>
+    </div>
+    <div class="fb info show" id="revOut" style="font-family:var(--mono)"></div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step WHY? Walkthroughs</p>
+    <h2>Master the n<sup>th</sup> Term &amp; Reverse-End Problems</h2>
+    <div class="btn-row" id="discTabs" role="tablist">
+      <button type="button" role="tab" data-tab="derive" class="active-tab">Why a + (n&minus;1)d?</button>
+      <button type="button" role="tab" data-tab="t30">30<sup>th</sup> Term of 10, 7, 4&hellip;</button>
+      <button type="button" role="tab" data-tab="end4">4<sup>th</sup> Term From End</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 classic Arithmetic Progression traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Off-by-One Jump Error</div>
+      <p class="q-prompt">To find the <strong>20<sup>th</sup> term</strong> of <code>a = 10, d = &minus;3</code>, Rama writes <code>10 + 20(&minus;3)</code>. What should she write instead?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">10 + 19(&minus;3) = &minus;47! Because you only take (n&minus;1) = 19 jumps from term 1!</button>
+        <button type="button" data-ok="false">10 + 20(&minus;3) = &minus;50 is right</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Sign of Common Difference d</div>
+      <p class="q-prompt">For the AP <strong>&minus;10, &minus;6, &minus;2, 2, &hellip;</strong>, what is the exact common difference <strong>d</strong>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">d = &minus;4 (because the numbers have minus signs)</button>
+        <button type="button" data-ok="true">d = +4! Always compute a&#8322; &minus; a&#8321; = (&minus;6) &minus; (&minus;10) = &minus;6 + 10 = +4!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Can n Be a Fraction?</div>
+      <p class="q-prompt">Checking if <strong>301</strong> is a term of <code>5, 11, 17, 23, &hellip;</code> gives <code>n = 151/3 &approx; 50.33</code>. What is the conclusion?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">301 is NOT a term of this AP! Term position n must be a positive whole number (1, 2, 3, &hellip;).</button>
+        <button type="button" data-ok="false">Yes, it is the 50th term (round down)</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Test yourself across 1m, 2m &amp; 4m AP problems</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; n<sup>th</sup> Term &amp; Reverse (2m/4m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick AP recognition &amp; common difference checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../ap-sums/">Next: Part B &bull; Gauss &amp; Sum S<sub>n</sub> Lab &rarr;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+  const sfmt = n => (n >= 0 ? `+${n}` : `\u2212${Math.abs(n)}`);
+  const nfmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, '');
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === '9'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>YES!</strong> Term 1 is <code>5 + 0&times;3</code>, term 2 is <code>5 + 1&times;3</code>, &hellip;, term 10 is <code>5 + 9&times;3 = 32</code>. That&rsquo;s <em>why</em> the formula has <strong>(n&minus;1)</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Count carefully!</strong> To go from step 1 to step 2 is <code>1</code> jump; step 1 to step 3 is <code>2</code> jumps; so step 1 to step 10 is only <strong>9 jumps</strong>!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'neg'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Exact!</strong> Always compute <code>d = next term &minus; previous term</code>. Going down means <strong>d is negative</strong> (<code>&minus;3</code>)!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Watch the direction!</strong> Adding <code>+3</code> to <code>10</code> gives <code>13</code>, not <code>7</code>! Since it shrinks, <code>d = 7 &minus; 10 = &minus;3</code>.';
+    }
+  });
+
+  // ---------- Lab 1: AP Jump-Ladder Visualizer ----------
+  function renderAp(){
+    const a = Number($('aSlider').value);
+    const d = Number($('dSlider').value);
+    const n = Number($('nSlider').value);
+    $('aVal').textContent = a;
+    $('dVal').textContent = d > 0 ? `+${d}` : String(d);
+    $('nVal').textContent = n;
+
+    const terms = Array.from({ length: n }, (_, i) => a + i * d);
+    const last = terms[n - 1];
+    const climb = (n - 1) * d;
+    $('jumpsStat').textContent = `${n - 1} jump${n - 1 === 1 ? '' : 's'}`;
+    $('climbStat').textContent = climb === 0 ? '0' : sfmt(climb);
+    $('anStat').textContent = last;
+    $('apFormula').textContent = `a${n} = ${a} + (${n} \u2212 1)\u00d7(${d}) = ${a} + (${climb}) = ${last}`;
+
+    const svg = $('apSvg'); svg.innerHTML = '';
+    const minV = Math.min(0, ...terms);
+    const maxV = Math.max(0, ...terms);
+    const span = Math.max(10, maxV - minV);
+    const baseY = 58 + (maxV / span) * 155; // y coordinate of value 0
+    const leftX = 48, rightX = 516;
+    const stepW = n === 1 ? 0 : (rightX - leftX) / (n - 1);
+    const barW = Math.min(38, Math.max(18, (rightX - leftX) / Math.max(n, 3) * 0.56));
+
+    // Zero baseline
+    svg.appendChild(svgEl('line', { x1: 24, y1: baseY.toFixed(1), x2: 536, y2: baseY.toFixed(1), stroke: '#64748b', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: 20, y: (baseY + 4).toFixed(1), fill: '#94a3b8', 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700 }, '0'));
+
+    terms.forEach((v, i) => {
+      const cx = n === 1 ? 280 : leftX + i * stepW;
+      const topY = baseY - (v / span) * 155;
+      const y = Math.min(baseY, topY);
+      const h = Math.max(4, Math.abs(baseY - topY));
+      const isFirst = i === 0, isLast = i === n - 1;
+      const col = isLast ? '#34d399' : isFirst ? '#ffc642' : '#38d9ff';
+      svg.appendChild(svgEl('rect', {
+        x: (cx - barW / 2).toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1),
+        rx: 5, fill: col, 'fill-opacity': isLast || isFirst ? 0.85 : 0.45, stroke: col, 'stroke-width': 1.8
+      }));
+      // Value label
+      const vy = v >= 0 ? y - 7 : y + h + 13;
+      svg.appendChild(svgEl('text', {
+        x: cx.toFixed(1), y: vy.toFixed(1), fill: '#f4f8ff',
+        'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800
+      }, String(v)));
+      // Term index label at bottom
+      svg.appendChild(svgEl('text', {
+        x: cx.toFixed(1), y: 254, fill: isLast ? '#34d399' : '#a9bed8',
+        'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700
+      }, `a${i + 1}`));
+      // Hop arc to next term
+      if(i < n - 1){
+        const nx = leftX + (i + 1) * stepW;
+        const mx = (cx + nx) / 2;
+        svg.appendChild(svgEl('path', {
+          d: `M${cx.toFixed(1)},28 Q${mx.toFixed(1)},8 ${nx.toFixed(1)},28`,
+          fill: 'none', stroke: d >= 0 ? '#ffc642' : '#fb7185', 'stroke-width': 1.8, 'stroke-dasharray': '3 2'
+        }));
+        if(n <= 8 || i % 2 === 0 || i === n - 2){
+          svg.appendChild(svgEl('text', {
+            x: mx.toFixed(1), y: 15, fill: d >= 0 ? '#ffc642' : '#fb7185',
+            'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800
+          }, d > 0 ? `+${d}` : String(d)));
+        }
+      }
+    });
+    svg.appendChild(svgEl('text', {
+      x: 280, y: 236, fill: '#94a3b8', 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700
+    }, `${n - 1} equal jump${n - 1 === 1 ? '' : 's'} of d = ${d > 0 ? `+${d}` : d}  (from a\u2081 = ${a} to a${n} = ${last})`));
+  }
+
+  ['aSlider', 'dSlider', 'nSlider'].forEach(id => $(id).addEventListener('input', () => {
+    document.querySelectorAll('#apPresets button').forEach(b => b.classList.remove('preset-active'));
+    renderAp();
+  }));
+  $('apPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if(!b) return;
+    $('aSlider').value = b.dataset.a;
+    $('dSlider').value = b.dataset.d;
+    $('nSlider').value = b.dataset.n;
+    document.querySelectorAll('#apPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    renderAp();
+  });
+
+  // ---------- Lab 2: AP Checker & Reverse Finder ----------
+  function checkSeq(){
+    const vals = ['t1', 't2', 't3', 't4'].map(id => Number($(id).value));
+    const out = $('seqOut');
+    if(vals.some(v => !Number.isFinite(v))){
+      out.className = 'fb warn show'; out.textContent = 'Enter 4 valid numbers to check.'; return;
+    }
+    const d1 = +(vals[1] - vals[0]).toFixed(4);
+    const d2 = +(vals[2] - vals[1]).toFixed(4);
+    const d3 = +(vals[3] - vals[2]).toFixed(4);
+    const ok = Math.abs(d1 - d2) < 1e-3 && Math.abs(d2 - d3) < 1e-3;
+    out.className = ok ? 'fb show' : 'fb warn show';
+    out.innerHTML = ok
+      ? `<strong>YES, IT IS AN AP!</strong> Gaps: ${nfmt(d1)}, ${nfmt(d2)}, ${nfmt(d3)} — ALL EQUAL! Common diff <strong>d = ${nfmt(d1)}</strong>. Next term = ${nfmt(vals[3] + d1)}.`
+      : `<strong>NOT an AP!</strong> Gaps differ: <code>${nfmt(d1)}</code>, <code>${nfmt(d2)}</code>, <code>${nfmt(d3)}</code>. An AP needs the exact same step every time!`;
+  }
+  $('chkSeqBtn').addEventListener('click', checkSeq);
+  $('chkPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-seq]'); if(!b) return;
+    const nums = b.dataset.seq.split(',');
+    ['t1', 't2', 't3', 't4'].forEach((id, i) => { $(id).value = nums[i]; });
+    document.querySelectorAll('#chkPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    checkSeq();
+  });
+
+  function showRev(a, d, x){
+    const rawN = (x - a) / d + 1;
+    const isWhole = Math.abs(rawN - Math.round(rawN)) < 1e-6 && rawN >= 1;
+    const out = $('revOut');
+    out.className = isWhole ? 'fb show' : 'fb warn show';
+    if(isWhole){
+      out.innerHTML = `${a} + (n&minus;1)(${d}) = ${x} &rArr; n&minus;1 = (${x}&minus;${a})&divide;(${d}) = ${Math.round(rawN) - 1} &rArr; <strong>n = ${Math.round(rawN)}!</strong> (${x} IS the ${Math.round(rawN)}<sup>th</sup> term!)`;
+    } else {
+      out.innerHTML = `${a} + (n&minus;1)(${d}) = ${x} &rArr; n = ${rawN.toFixed(2)} — <strong>NOT a whole number!</strong> So <strong>${x} is NOT a term</strong> of this AP.`;
+    }
+  }
+  $('revPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ra]'); if(!b) return;
+    document.querySelectorAll('#revPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    showRev(Number(b.dataset.ra), Number(b.dataset.rd), Number(b.dataset.rx));
+  });
+
+  // ---------- Stage 03 Discover ----------
+  const DISC = {
+    derive: [
+      { m: 'a\u2081 = a = a + (0)\u00b7d', w: 'At term 1, you are standing at the start — ZERO jumps made!' },
+      { m: 'a\u2082 = a + d = a + (1)\u00b7d', w: 'One hop forward from term 1 adds 1d.' },
+      { m: 'a\u2083 = a + 2d = a + (2)\u00b7d', w: 'Two hops forward adds 2d — notice the pattern: hops = term# \u2212 1!' },
+      { m: 'a\u2099 = a + (n \u2212 1)d', w: 'So reaching the n\u1d57\u02b0 term takes EXACTLY (n\u22121) hops of size d!', final: true }
+    ],
+    t30: [
+      { m: 'AP: 10, 7, 4, \u2026  \u21d2  a = 10,  d = 7 \u2212 10 = \u22123,  n = 30', w: 'Spot the negative sign! Going down by 3 means d = \u22123.' },
+      { m: 'a\u2083\u2080 = a + (30 \u2212 1)d = 10 + 29 \u00d7 (\u22123)', w: 'Use 29 jumps (NOT 30!) multiplied by \u22123.' },
+      { m: 'a\u2083\u2080 = 10 \u2212 87 = \u221277', w: 'Exact AP SSC board answer! 29 \u00d7 3 = 87, and 10 \u2212 87 = \u221277.', final: true }
+    ],
+    end4: [
+      { m: 'AP: \u221211, \u22128, \u22125, \u2026, 49.  Find 4\u1d57\u02b0 term from the END.', w: 'Easy trick: flip the sequence backwards so the END becomes the START!' },
+      { m: 'Reversed AP: 49, 46, 43, \u2026  \u21d2  a\u2032 = 49,  d\u2032 = \u22123', w: 'Original step was +3; backwards step is simply its opposite, \u22123!' },
+      { m: 'a\u2032\u2084 = 49 + (4 \u2212 1)(\u22123) = 49 \u2212 9 = 40', w: 'Check backwards: 49 \u2192 46 \u2192 43 \u2192 40! Exact 4\u1d57\u02b0 term from the end.', final: true }
+    ]
+  };
+  let dTab = 'derive', dShown = 1;
+  function renderDisc(){
+    const list = DISC[dTab];
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>`).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'All steps shown!' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    dTab = b.dataset.tab; dShown = 1;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab'); renderDisc();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: { ok: '<strong>Spot on!</strong> Always use <code>(n\u22121)</code> = 19 jumps from term 1: <code>10 + 19(\u22123) = \u221247</code>!', no: '<strong>Off-by-one trap!</strong> Term 1 already took 0 jumps, so term 20 takes only <strong>19 jumps</strong>.' },
+    t2: { ok: '<strong>Yes!</strong> Subtract carefully: <code>(\u22126) \u2212 (\u221210) = \u22126 + 10 = +4</code>. The sequence is CLIMBING upward!', no: '<strong>Check the sign!</strong> From \u221210 to \u22126 goes UP by <strong>+4</strong>!' },
+    t3: { ok: '<strong>Exact!</strong> Term numbers are counting positions (1st, 2nd, 3rd&hellip;). A fraction proves 301 is NOT in the AP!', no: '<strong>Remember:</strong> n must be a natural number (1, 2, 3&hellip;) — you can&rsquo;t have a 50.33rd seat!' }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`); fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Quiz ----------
+  const QUIZ = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark checks',
+      items: [
+        { tag: '1m • Common Difference', type: 'num', q: 'Find the common difference d of the AP: 3, 1, \u22121, \u22123, \u2026', label: 'd =', ans: -2, hint: 'Compute a\u2082 \u2212 a\u2081 = 1 \u2212 3.', explain: 'd = 1 \u2212 3 = \u22122!' },
+        { tag: '1m • AP or Not?', type: 'mcq', q: 'Which list is an Arithmetic Progression?', opts: ['2, 4, 8, 16, \u2026', '5, 10, 15, 20, \u2026', '1, 4, 9, 16, \u2026'], ans: 1, hint: 'Check where the DIFFERENCE stays constant (not multiplied!).', explain: '5, 10, 15, 20 adds +5 every step — true AP!' },
+        { tag: '1m • Find a from n, d, a\u2099', type: 'num', q: 'In an AP, if d = \u22124, n = 7, and a\u2099 = 4, find the first term a.', label: 'a =', ans: 28, hint: '4 = a + (7\u22121)(\u22124) = a \u2212 24.', explain: 'a = 4 + 24 = 28! (Check: 28, 24, 20, 16, 12, 8, 4.)' }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • nᵗʰ Term & Reverse — 2-mark & 4-mark checks',
+      items: [
+        { tag: '2m • 30th Term', type: 'num', q: 'Find the 30th term of the AP: 10, 7, 4, \u2026', label: 'a\u2083\u2080 =', ans: -77, hint: '10 + 29 \u00d7 (\u22123).', explain: '10 \u2212 87 = \u221277!' },
+        { tag: '2m • Which Term is 210?', type: 'num', q: 'Which term of the AP: 21, 42, 63, \u2026 is 210?', label: 'n =', ans: 10, hint: '21 + (n\u22121)(21) = 210 \u21d2 21n = 210.', explain: 'n = 210 \u00f7 21 = 10th term!' },
+        { tag: '4m • From the End', type: 'num', q: 'Find the 4th term from the END of the AP: \u221211, \u22128, \u22125, \u2026, 49.', label: 'Term =', ans: 40, hint: 'Flip backwards: start at 49 and subtract 3 each hop (3 hops).', explain: '49 + 3(\u22123) = 49 \u2212 9 = 40!' }
+      ]
+    }
+  };
+  let qSet = 'p1'; const scored = {};
+  function renderQuiz(){
+    const s = QUIZ[qSet]; $('quizDesc').textContent = s.desc; updateScore();
+    $('quizBody').innerHTML = s.items.map((it, i) => {
+      const id = `${qSet}_${i}`;
+      if(it.type === 'mcq'){
+        return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div><div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}" role="status"></div></div>`;
+      }
+      return `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="ans-row"><label for="qin_${id}" class="muted" style="font-weight:700">${it.label}</label><input id="qin_${id}" type="text" inputmode="text" placeholder="Answer" autocomplete="off"><button type="button" class="primary" data-chk="${i}">Check Answer</button><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}" role="status"></div></div>`;
+    }).join('');
+  }
+  function updateScore(){ const s = QUIZ[qSet]; let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; }); $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`; }
+  $('quizSets').addEventListener('click', e => { const b = e.target.closest('button[data-set]'); if(!b) return; qSet = b.dataset.set; document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderQuiz(); });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]'); if(h){ const i = Number(h.dataset.hint); const fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]'); if(o){ const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans; if(ok) scored[`${qSet}_${i}`] = true; const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`; updateScore(); return; }
+    const c = e.target.closest('button[data-chk]'); if(c){ const i = Number(c.dataset.chk), raw = $(`qin_${qSet}_${i}`).value.trim(), val = Number(raw.replace('\u2212', '-')); const fb = $(`qfb_${qSet}_${i}`); if(!Number.isFinite(val) || raw === ''){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; } const ok = Math.abs(val - s.items[i].ans) < 0.05; if(ok) scored[`${qSet}_${i}`] = true; fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite — check why:</strong> ${s.items[i].hint}`; updateScore(); }
+  });
+
+  renderAp(); checkSeq(); showRev(21, 21, 210); renderDisc(); renderQuiz();
+})();
+</script>
+</body>
+</html>
