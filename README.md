@@ -11,12 +11,14 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (11 of 14 Chapters Live — 18 Labs)
+## Live Interactive Lessons (12 of 14 Chapters Live — 20 Labs)
 - **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
 - **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
 - **Ch 03 (Core) — Linear Graphs: 3 Points & Elevator Rule (`EP 03`):** [`linear-graph/index.html`](linear-graph/index.html)
 - **Ch 03 (Pairs) — Two Lines Together: Consistency & Pairs:** [`linear-pairs/index.html`](linear-pairs/index.html)
+- **Ch 05 (Part A) — Arithmetic Progressions: Jump Ladder & nᵗʰ Term:** [`arithmetic-progressions/index.html`](arithmetic-progressions/index.html)
+- **Ch 05 (Part B) — AP Sums: Gauss Pairing & Proof Game:** [`ap-sums/index.html`](ap-sums/index.html)
 - **Ch 06 (Part A) — Triangles: Similar Shapes & Thales’ BPT:** [`triangles/index.html`](triangles/index.html)
 - **Ch 06 (Part B) — Triangle Proofs: AA/SSS/SAS, Shadows & Proof Game:** [`triangle-proofs/index.html`](triangle-proofs/index.html)
 - **Ch 08 (Part A) — Trigonometry: Ratios & 0°–90° Table:** [`trigonometry/index.html`](trigonometry/index.html)
@@ -43,7 +45,7 @@ Every interactive lesson follows:
 | Wave 2 | 2 | Polynomials | 1+2+4 = 7m | `polynomials/` | Planned (Jan 21–24) |
 | Live | 8 | Introduction to Trigonometry | 1+2+4 = 7m | `trigonometry/`, `trig-identities/` | Live (2 Labs) |
 | Live | 10 | Circles | 1+2+4 = 7m | `circles/`, `circle-theorems/` | Live (2 Labs) |
-| Wave 3 | 5 | Arithmetic Progressions | 1+4+(8) = 5+(8)m | `arithmetic-progressions/` | Coming Soon (Feb 6–8) |
+| Live | 5 | Arithmetic Progressions | 1+4+(8) = 5+(8)m | `arithmetic-progressions/`, `ap-sums/` | Live (2 Labs) |
 | Wave 3 | 12 | Surface Areas and Volumes | 1+4+(8) = 5+(8)m | `surface-areas-volumes/` | Planned (Feb 9–11) |
 | Live | 6 | Triangles | 1+2+(8) = 3+(8)m | `triangles/`, `triangle-proofs/` | Live (2 Labs) |
 | Live | 9 | Applications of Trigonometry | 1+2+(8) = 3+(8)m | `heights-and-distances/`, `double-triangle-heights/` | Live (2 Labs) |
