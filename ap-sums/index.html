@@ -357,23 +357,23 @@
     const svg = $('gaussSvg'); svg.innerHTML = '';
     const leftX = 48, rightX = 512;
     const step = (rightX - leftX) / (n - 1);
-    const rowY = 192;
+    const rowY = 216;
 
     // Draw rainbow arcs for each outer->inner pair
     for(let i = 0; i < fullPairs; i++){
       const x1 = leftX + i * step;
       const x2 = leftX + (n - 1 - i) * step;
       const mx = (x1 + x2) / 2;
-      const archH = 42 + (fullPairs - i) * 28;
+      const archH = 38 + (fullPairs - i) * 52;
       const col = COLORS[i % COLORS.length];
       svg.appendChild(svgEl('path', {
         d: `M${x1.toFixed(1)},${rowY - 22} Q${mx.toFixed(1)},${rowY - 22 - archH} ${x2.toFixed(1)},${rowY - 22}`,
         fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round'
       }));
-      // Pair sum pill on arc peak (quadratic bezier midpoint at t=0.5 is 0.5*(y0+y1)*0.5 + 0.5*cy)
-      const peakY = rowY - 22 - archH * 0.5 - 6;
-      svg.appendChild(svgEl('rect', { x: (mx - 24).toFixed(1), y: (peakY - 11).toFixed(1), width: 48, height: 19, rx: 9, fill: '#060b16', stroke: col, 'stroke-width': 1.5 }));
-      svg.appendChild(svgEl('text', { x: mx.toFixed(1), y: (peakY + 2.5).toFixed(1), fill: col, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800 }, `= ${pairSum}`));
+      // Pair sum pill on arc peak (quadratic bezier midpoint at t=0.5)
+      const peakY = rowY - 22 - archH * 0.5;
+      svg.appendChild(svgEl('rect', { x: (mx - 24).toFixed(1), y: (peakY - 9.5).toFixed(1), width: 48, height: 19, rx: 9, fill: '#060b16', stroke: col, 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: mx.toFixed(1), y: (peakY + 4).toFixed(1), fill: col, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800 }, `= ${pairSum}`));
     }
 
     // Draw term circles
@@ -384,14 +384,14 @@
       const col = isMid ? '#fb7185' : COLORS[pairIdx % COLORS.length];
       svg.appendChild(svgEl('circle', { cx: cx.toFixed(1), cy: rowY, r: 19, fill: '#091324', stroke: col, 'stroke-width': 2.6 }));
       svg.appendChild(svgEl('text', { x: cx.toFixed(1), y: rowY + 5, fill: '#f4f8ff', 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800 }, String(v)));
-      svg.appendChild(svgEl('text', { x: cx.toFixed(1), y: rowY + 34, fill: '#a9bed8', 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700 }, `a${i + 1}`));
+      svg.appendChild(svgEl('text', { x: cx.toFixed(1), y: rowY + 32, fill: '#a9bed8', 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700 }, `a${i + 1}`));
     });
     if(isOdd){
       const midVal = terms[fullPairs];
-      svg.appendChild(svgEl('text', { x: 280, y: 242, fill: '#fb7185', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800 },
+      svg.appendChild(svgEl('text', { x: 280, y: 269, fill: '#fb7185', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800 },
         `Middle term ${midVal} = \u00bd \u00d7 ${pairSum}! Total = ${fullPairs}\u00d7${pairSum} + ${midVal} = ${total}`));
     } else {
-      svg.appendChild(svgEl('text', { x: 280, y: 242, fill: '#34d399', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800 },
+      svg.appendChild(svgEl('text', { x: 280, y: 269, fill: '#34d399', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800 },
         `${fullPairs} rainbow pairs \u00d7 ${pairSum} each = ${total}!`));
     }
   }
