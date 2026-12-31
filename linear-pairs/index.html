@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cline x1='12' y1='46' x2='52' y2='14' stroke='%2338d9ff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='12' y1='18' x2='52' y2='48' stroke='%23ffc642' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='33.5' cy='31.5' r='5.5' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Pair of Linear Equations Lab — Two Lines &amp; Consistency · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  /* Topbar */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:10px;margin-bottom:18px;
+  }
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    min-height:44px;padding:8px 14px;border-radius:12px;
+    color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  /* Header */
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,255,255,.11);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{
+    color:var(--cyan);font-weight:700;text-decoration:none;
+  }
+  .companion-strip a:hover{color:var(--amber);text-decoration:underline}
+
+  /* Stage Nav */
+  nav.stages{
+    display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;
+  }
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  /* Cards & Sections */
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{
+    margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--amber);
+  }
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:14px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;
+    font-size:14.5px;color:var(--text);
+  }
+  .story-box strong{color:var(--amber)}
+
+  /* Buttons */
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.primary:hover{filter:brightness(1.06)}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.amber:hover{filter:brightness(1.05)}
+  button.active-tab{
+    background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);
+    box-shadow:inset 0 0 0 1px var(--cyan);
+  }
+  button.preset-active{
+    background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber);
+  }
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  /* Feedback boxes */
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  /* Equation Builder */
+  .eq-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;
+  }
+  .eq-card{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;
+  }
+  .eq-card.l1{border-color:rgba(56,217,255,.45)}
+  .eq-card.l2{border-color:rgba(255,198,66,.45)}
+  .eq-label{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .eq-card.l1 .eq-label{color:var(--cyan)}
+  .eq-card.l2 .eq-label{color:var(--amber)}
+  .coeff-row{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+  .coeff-row input{
+    width:58px;min-height:44px;padding:6px;text-align:center;
+    border-radius:10px;border:1px solid rgba(255,255,255,.22);
+    background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+  .coeff-row input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(56,217,255,.2)}
+  .eq-display{
+    margin-top:8px;font-family:var(--mono);font-size:13.5px;color:var(--muted);
+  }
+  .eq-display strong{color:var(--text)}
+
+  /* Verdict Strip */
+  .verdict{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+    gap:10px;margin:14px 0;
+  }
+  .stat{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;
+  }
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-size:17px;font-weight:800;color:var(--text);font-family:var(--mono)}
+  .stat.good{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)}
+  .stat.good .v{color:var(--green)}
+  .stat.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.09)}
+  .stat.warn .v{color:var(--coral)}
+  .stat.amber{border-color:rgba(255,198,66,.5);background:rgba(255,198,66,.09)}
+  .stat.amber .v{color:var(--amber)}
+
+  /* SVG Wrap */
+  .graph-wrap{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:16px;padding:10px;margin:12px 0;
+  }
+  .graph-wrap svg{display:block;width:100%;height:auto;max-height:420px}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;padding:4px 6px;
+    font-size:12.5px;color:var(--muted);
+  }
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+  /* Toggles & Info panels */
+  .toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .panel-box{
+    background:var(--card2);border:1px solid rgba(255,255,255,.11);
+    border-radius:14px;padding:14px;margin-top:10px;
+  }
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.09);text-align:center}
+  th{color:var(--amber);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  td.mono{font-family:var(--mono);font-weight:700}
+
+  /* Ratio cards */
+  .ratio-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0;
+  }
+  .ratio-card{
+    background:#0d1a30;border:1px solid rgba(56,217,255,.24);
+    border-radius:12px;padding:10px;text-align:center;
+  }
+  .ratio-card .r-head{font-family:var(--mono);font-size:13px;color:var(--cyan);font-weight:700}
+  .ratio-card .r-val{font-family:var(--mono);font-size:19px;font-weight:800;margin:4px 0;color:var(--amber)}
+  .ratio-card .r-why{font-size:12.5px;color:var(--muted)}
+
+  /* Stepper */
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:15px;font-weight:700;margin:4px 0 6px;color:var(--text);word-break:break-word}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  /* Quiz */
+  .quiz-meta{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    margin:10px 0;font-size:13.5px;color:var(--muted);
+  }
+  .score-pill{
+    padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;
+    color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);
+  }
+  .q-card{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:14px;margin-top:10px;
+  }
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  /* Summary cheat sheet */
+  .summary-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;
+  }
+  .sum-card{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;
+  }
+  .sum-card strong{color:var(--amber);display:block;margin-bottom:4px;font-size:14px}
+  .sum-card .mono{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:680px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .eq-panel{grid-template-columns:1fr}
+    .ratio-grid{grid-template-columns:1fr}
+    .coeff-row input{width:54px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 03</span>
+  </div>
+
+  <header>
+    <h1>Two Lines Together: Consistency &amp; Pairs</h1>
+    <p class="lead">Put <strong>two straight lines</strong> on the same graph, see <em>why</em> they meet once, never meet, or overlap completely — and solve AP SSC <strong>1m, 2m, 4m &amp; 8m</strong> problems step by step.</p>
+    <div class="companion-strip">
+      <span>New to plotting one line first?</span>
+      <a href="../linear-graph/">Open Single-Line Lab: 3 Points &amp; Elevator Rule (EP 03) &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any formula: how can two straight roads meet?</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Imagine Rama and Mythili each draw a <strong>straight line</strong> on the same city map. Without drawing them yet, <em>how many times</em> can two straight lines meet?
+    </div>
+    <div class="choices" id="predict1">
+      <button type="button" data-p1="always1">Always exactly 1 point</button>
+      <button type="button" data-p1="three">Either 1 point, 0 points (parallel), or every point (overlapping)</button>
+      <button type="button" data-p1="two">Sometimes 2 points if they curve back</button>
+    </div>
+    <div class="fb" id="predict1Fb" role="status"></div>
+
+    <h3 style="margin-top:18px">Quick curiosity check: look at these two equations</h3>
+    <p class="muted" style="font-family:var(--mono);color:var(--text);font-size:15px">
+      Line 1: 2x + y = 6 &nbsp;&nbsp;|&nbsp;&nbsp; Line 2: 4x + 2y = 12
+    </p>
+    <p class="muted">Notice every number in Line 2 is just <strong>double</strong> Line 1. What will happen when we plot both?</p>
+    <div class="choices" id="predict2">
+      <button type="button" data-p2="parallel">They stay parallel and never meet</button>
+      <button type="button" data-p2="coincident">They land right on top of each other (same line!)</button>
+      <button type="button" data-p2="intersect">They cross at (2, 2)</button>
+    </div>
+    <div class="fb" id="predict2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE</p>
+    <h2>Two-Line Live Graph &amp; Ratio Lab</h2>
+    <p class="muted">Tap any preset or type your own numbers into <strong>Line 1</strong> and <strong>Line 2</strong>. Watch the graph, intersection point, and consistency diagnosis update instantly.</p>
+
+    <div class="btn-row" id="presetBtns" aria-label="Example pairs of linear equations">
+      <button type="button" data-preset="intersect">Intersecting (1 Sol)</button>
+      <button type="button" data-preset="parallel">Parallel (No Sol)</button>
+      <button type="button" data-preset="coincident">Coincident (&infin; Sol)</button>
+      <button type="button" data-preset="triangle">8m Triangle w/ x-axis</button>
+      <button type="button" data-preset="pens">Rama&rsquo;s Pens &amp; Books</button>
+    </div>
+
+    <div class="eq-panel">
+      <div class="eq-card l1">
+        <div class="eq-label"><span>Line 1 (Cyan)</span><span>a&#8321;x + b&#8321;y = c&#8321;</span></div>
+        <div class="coeff-row">
+          <input id="a1" type="text" inputmode="text" value="1" aria-label="a1"><span>x +</span>
+          <input id="b1" type="text" inputmode="text" value="1" aria-label="b1"><span>y =</span>
+          <input id="c1" type="text" inputmode="text" value="6" aria-label="c1">
+        </div>
+        <div class="eq-display" id="eq1Std"></div>
+      </div>
+      <div class="eq-card l2">
+        <div class="eq-label"><span>Line 2 (Amber)</span><span>a&#8322;x + b&#8322;y = c&#8322;</span></div>
+        <div class="coeff-row">
+          <input id="a2" type="text" inputmode="text" value="1" aria-label="a2"><span>x +</span>
+          <input id="b2" type="text" inputmode="text" value="-1" aria-label="b2"><span>y =</span>
+          <input id="c2" type="text" inputmode="text" value="2" aria-label="c2">
+        </div>
+        <div class="eq-display" id="eq2Std"></div>
+      </div>
+    </div>
+    <div class="fb warn" id="eqErr" role="alert"></div>
+
+    <div class="verdict" id="verdictGrid" aria-live="polite">
+      <div class="stat" id="vType"><div class="k">Line Behaviour</div><div class="v">&mdash;</div></div>
+      <div class="stat" id="vCons"><div class="k">Consistency</div><div class="v">&mdash;</div></div>
+      <div class="stat" id="vSol"><div class="k">Solution (x, y)</div><div class="v">&mdash;</div></div>
+      <div class="stat" id="vArea"><div class="k">Triangle w/ x-axis</div><div class="v">&mdash;</div></div>
+    </div>
+
+    <div class="graph-wrap">
+      <svg id="pairSvg" viewBox="0 0 560 400" role="img" aria-label="Two straight lines plotted on a coordinate plane"></svg>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--cyan)"></i>Line 1 &amp; 3 clean points</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Line 2 &amp; 3 clean points</span>
+        <span><i class="dot" style="background:var(--green)"></i>Meeting point (Solution)</span>
+        <span id="triLegend" style="display:none"><i class="dot" style="background:rgba(52,211,153,.55);border-radius:2px"></i>Shaded triangle with x-axis</span>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <button type="button" id="toggleRatios" class="active-tab">Ratio Diagnosis (Why?)</button>
+      <button type="button" id="togglePoints">3 Clean Points Table</button>
+      <button type="button" id="toggleTri">Shade Triangle w/ x-axis</button>
+    </div>
+
+    <div class="panel-box" id="ratioPanel">
+      <div class="ratio-grid" id="ratioCards"></div>
+      <p class="muted" id="ratioWhy" style="margin:6px 0 0"></p>
+    </div>
+
+    <div class="panel-box" id="pointsPanel" style="display:none">
+      <p class="muted" style="margin-bottom:8px">Just like in <strong>EP 03</strong>, we pick 3 clean points per line so the 3rd point catches any arithmetic slip immediately.</p>
+      <div class="table-scroll" id="pointsTables"></div>
+    </div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Solver with WHY?</p>
+    <h2>Watch how your current pair is solved — every tiny step</h2>
+    <p class="muted">Every step below updates automatically to match the two equations you entered in <strong>02 Explore</strong>. Never just memorize — read the blue <strong>WHY?</strong> note under each line!</p>
+
+    <div class="btn-row" id="methodTabs" role="tablist" aria-label="Solving methods">
+      <button type="button" role="tab" data-method="ratios" class="active-tab">Part 1 &bull; Ratios (1m/2m)</button>
+      <button type="button" role="tab" data-method="elimination">Part 2 &bull; Elimination (4m)</button>
+      <button type="button" role="tab" data-method="substitution">Part 2 &bull; Substitution (4m)</button>
+      <button type="button" role="tab" data-method="graphical">Part 3 &bull; Graphical (8m)</button>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart Steps</button>
+    </div>
+
+    <ol class="step-list" id="stepList" aria-live="polite"></ol>
+    <p class="muted" id="stepStatus"></p>
+
+    <div class="summary-grid" aria-label="Quick AP SSC consistency reference">
+      <div class="sum-card">
+        <strong>Intersecting (Unique Solution)</strong>
+        <div class="mono">a&#8321;/a&#8322; &ne; b&#8321;/b&#8322;</div>
+        <span class="muted">Different slopes &rarr; must meet once. <strong>Consistent.</strong></span>
+      </div>
+      <div class="sum-card">
+        <strong>Parallel (No Solution)</strong>
+        <div class="mono">a&#8321;/a&#8322; = b&#8321;/b&#8322; &ne; c&#8321;/c&#8322;</div>
+        <span class="muted">Same slope, different position &rarr; never meet. <strong>Inconsistent.</strong></span>
+      </div>
+      <div class="sum-card">
+        <strong>Coincident (Infinitely Many)</strong>
+        <div class="mono">a&#8321;/a&#8322; = b&#8321;/b&#8322; = c&#8321;/c&#8322;</div>
+        <span class="muted">Exact same line scaled up/down. <strong>Consistent (Dependent).</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Spot the trap before the exam catches you</h2>
+    <p class="muted">Almost everyone hits these 3 traps at least once — a quick pause saves full marks!</p>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Standard Form Sign Trap</div>
+      <p class="q-prompt">Aadi compares <code>2x + 3y = 6</code> and <code>4x + 6y &minus; 12 = 0</code>. He takes <code>c&#8321; = 6</code> and <code>c&#8322; = &minus;12</code>, gets <code>c&#8321;/c&#8322; = &minus;1/2</code>, and writes &ldquo;Parallel&rdquo;. What went wrong?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="false">He should have divided b&#8321; by a&#8322; instead</button>
+        <button type="button" data-ok="true">The constants are on opposite sides! Moving 6 to the left gives c&#8321; = &minus;6, so (&minus;6)/(&minus;12) = +1/2 &rarr; Coincident!</button>
+        <button type="button" data-ok="false">Nothing — those lines really are parallel</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Consistent vs Inconsistent</div>
+      <p class="q-prompt">For a pair with <strong>infinitely many solutions</strong> (coincident lines), is the system called <em>Consistent</em> or <em>Inconsistent</em>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="true">Consistent (Dependent) — because &ldquo;consistent&rdquo; means AT LEAST ONE solution exists!</button>
+        <button type="button" data-ok="false">Inconsistent — because there isn&rsquo;t a single unique answer</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; 8-Mark Triangle Axis Check</div>
+      <p class="q-prompt">In <code>x &minus; y + 1 = 0</code> and <code>3x + 2y &minus; 12 = 0</code>, the lines cross at <code>(2, 3)</code>. If the exam asks for the triangle formed with the <strong>x-axis</strong>, which number is the height?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="false">2 (the x-coordinate of the meeting point)</button>
+        <button type="button" data-ok="true">3 (the perpendicular height from the x-axis up to (2, 3)!)</button>
+        <button type="button" data-ok="false">5 (the distance between x-intercepts)</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Your turn — test yourself across all 3 levels</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Foundations (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; Short Answers (2m/4m)</button>
+      <button type="button" data-set="p3">Part 3 &bull; Full Problems (8m)</button>
+    </div>
+    <div class="quiz-meta">
+      <span id="quizDesc">Quick ratio &amp; line-type checks</span>
+      <span class="score-pill" id="quizScore">Score: 0 / 0</span>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../linear-graph/">&larr; Single-Line Lab</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+
+  // ---------- Exact Rational Arithmetic ----------
+  function gcd(a, b){
+    a = Math.abs(a); b = Math.abs(b);
+    while(b){ const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+  function mkFrac(n, d = 1){
+    if(d === 0) return null;
+    if(d < 0){ n = -n; d = -d; }
+    if(n === 0) return { n: 0, d: 1 };
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function parseFrac(raw){
+    const s = String(raw ?? '').trim().replace(/\u2212/g, '-');
+    if(!s) return null;
+    if(s.includes('/')){
+      const parts = s.split('/');
+      if(parts.length !== 2) return null;
+      const num = Number(parts[0].trim());
+      const den = Number(parts[1].trim());
+      if(!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return null;
+      return decToFrac(num) && decToFrac(den) ? fDiv(decToFrac(num), decToFrac(den)) : null;
+    }
+    const v = Number(s);
+    if(!Number.isFinite(v)) return null;
+    return decToFrac(v);
+  }
+  function decToFrac(num){
+    if(Number.isInteger(num)) return mkFrac(num, 1);
+    const str = num.toString();
+    if(str.includes('e') || str.includes('E')){
+      return mkFrac(Math.round(num * 1000), 1000);
+    }
+    const dec = (str.split('.')[1] || '').length;
+    const scale = Math.pow(10, Math.min(dec, 4));
+    return mkFrac(Math.round(num * scale), scale);
+  }
+  const fAdd = (a, b) => mkFrac(a.n * b.d + b.n * a.d, a.d * b.d);
+  const fSub = (a, b) => mkFrac(a.n * b.d - b.n * a.d, a.d * b.d);
+  const fMul = (a, b) => mkFrac(a.n * b.n, a.d * b.d);
+  const fDiv = (a, b) => b.n === 0 ? null : mkFrac(a.n * b.d, a.d * b.n);
+  const fNeg = a => ({ n: -a.n, d: a.d });
+  const fAbs = a => ({ n: Math.abs(a.n), d: a.d });
+  const fEq  = (a, b) => a && b && a.n === b.n && a.d === b.d;
+  const fZero = a => a && a.n === 0;
+  const fVal = a => a.n / a.d;
+  function fFmt(f){
+    if(!f) return 'undefined';
+    if(f.n === 0) return '0';
+    const sign = f.n < 0 ? '−' : '';
+    const an = Math.abs(f.n);
+    return f.d === 1 ? sign + an : `${sign}${an}/${f.d}`;
+  }
+  function fFmtPlain(f){
+    if(!f) return '';
+    return f.d === 1 ? String(f.n) : `${f.n}/${f.d}`;
+  }
+  function fmtEq(a, b, c, standardZero = false){
+    const parts = [];
+    const pushTerm = (coef, sym) => {
+      if(fZero(coef)) return;
+      const neg = coef.n < 0;
+      const mag = fAbs(coef);
+      const magStr = (mag.n === 1 && mag.d === 1) ? sym : `${fFmt(mag)}${sym}`;
+      if(!parts.length) parts.push(neg ? `−${magStr}` : magStr);
+      else parts.push(neg ? `− ${magStr}` : `+ ${magStr}`);
+    };
+    pushTerm(a, 'x');
+    pushTerm(b, 'y');
+    if(!parts.length) parts.push('0');
+    if(standardZero){
+      const d = fNeg(c);
+      if(!fZero(d)){
+        parts.push(d.n < 0 ? `− ${fFmt(fAbs(d))}` : `+ ${fFmt(d)}`);
+      }
+      return `${parts.join(' ')} = 0`;
+    }
+    return `${parts.join(' ')} = ${fFmt(c)}`;
+  }
+
+  // ---------- SVG Helper ----------
+  function svgEl(tag, attrs = {}, text = null){
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  }
+
+  // ---------- Presets ----------
+  const PRESETS = {
+    intersect: { a1: '1', b1: '1', c1: '6', a2: '1', b2: '-1', c2: '2', note: 'Sum of two numbers is 6 and their difference is 2 — classic unique solution!' },
+    parallel:  { a1: '1', b1: '2', c1: '4', a2: '2', b2: '4', c2: '12', note: 'Notice the x & y terms doubled, but 4 did NOT double to 8 — so the lines never meet!' },
+    coincident:{ a1: '2', b1: '3', c1: '6', a2: '4', b2: '6', c2: '12', note: 'Every single number doubled — both equations describe the exact same line.' },
+    triangle:  { a1: '1', b1: '-1', c1: '-1', a2: '3', b2: '2', c2: '12', note: 'Famous AP SSC 8-mark graphical problem! Shade the triangle with the x-axis.' },
+    pens:      { a1: '5', b1: '7', c1: '50', a2: '7', b2: '5', c2: '46', note: 'Rama: 5 pencils + 7 pens = ₹50; Mythili: 7 pencils + 5 pens = ₹46.' }
+  };
+
+  // ---------- State ----------
+  let current = {
+    a1: mkFrac(1), b1: mkFrac(1), c1: mkFrac(6),
+    a2: mkFrac(1), b2: mkFrac(-1), c2: mkFrac(2)
+  };
+  let activeMethod = 'ratios';
+  let stepsShown = 1;
+  let showTri = false;
+  let cachedSteps = [];
+
+  // ---------- Stage 01: Predict ----------
+  $('predict1').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-p1]');
+    if(!btn) return;
+    const fb = $('predict1Fb');
+    const v = btn.dataset.p1;
+    if(v === 'three'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Spot on!</strong> Two straight lines in a flat plane can only: <strong>(1) cross at 1 point</strong>, <strong>(2) stay parallel (0 points)</strong>, or <strong>(3) overlap completely (infinitely many points)</strong>. Straight lines can never bend back to cross twice!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Nice guess!</strong> Almost everyone expects 1 crossing point at first. Imagine railway tracks (never meet — 0 points) or drawing the same line twice (every point matches — &infin; points). So there are <strong>3 possibilities</strong>!';
+    }
+  });
+  $('predict2').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-p2]');
+    if(!btn) return;
+    const fb = $('predict2Fb');
+    if(btn.dataset.p2 === 'coincident'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Aha! You caught it!</strong> Dividing <code>4x + 2y = 12</code> by 2 gives back <code>2x + y = 6</code>. Every single point on Line 1 also satisfies Line 2 — they are <strong>coincident lines</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Good test!</strong> Plug <code>(1, 4)</code> into both: Line 1 gives <code>2(1)+4 = 6</code>, and Line 2 gives <code>4(1)+2(4) = 12</code>! Try <code>(3, 0)</code> too — both work! Because Line 2 is just 2 &times; Line 1, they land <strong>right on top of each other</strong>.';
+    }
+  });
+
+  // ---------- Clean Integer Points for a Line ----------
+  function getCleanPoints(a, b, c, center = 0){
+    const pts = [];
+    const seen = new Set();
+    const addPt = (x, y) => {
+      const k = `${fFmtPlain(x)},${fFmtPlain(y)}`;
+      if(!seen.has(k)){ seen.add(k); pts.push({ x, y }); }
+    };
+    if(fZero(a) && fZero(b)) return [];
+    if(fZero(b)){
+      const x = fDiv(c, a);
+      for(const dy of [-2, 0, 2]) addPt(x, mkFrac(Math.round(dy)));
+      return pts.slice(0, 3);
+    }
+    if(fZero(a)){
+      const y = fDiv(c, b);
+      for(const dx of [-2, 0, 2]) addPt(mkFrac(Math.round(dx)), y);
+      return pts.slice(0, 3);
+    }
+    // Search nearby integer x values yielding integer y first
+    const cInt = Math.round(center);
+    for(let r = 0; r <= 12 && pts.length < 3; r++){
+      const candidates = r === 0 ? [cInt] : [cInt + r, cInt - r];
+      for(const xi of candidates){
+        if(pts.length >= 3) break;
+        const fx = mkFrac(xi);
+        const fy = fDiv(fSub(c, fMul(a, fx)), b);
+        if(fy && fy.d === 1) addPt(fx, fy);
+      }
+    }
+    // Fallback: include intercepts or neat x values
+    if(pts.length < 3){
+      const xInt = fDiv(c, a);
+      const yInt = fDiv(c, b);
+      if(yInt) addPt(mkFrac(0), yInt);
+      if(xInt) addPt(xInt, mkFrac(0));
+      let xi = cInt;
+      while(pts.length < 3){
+        const fx = mkFrac(xi++);
+        const fy = fDiv(fSub(c, fMul(a, fx)), b);
+        if(fy) addPt(fx, fy);
+      }
+    }
+    return pts.slice(0, 3).sort((p, q) => fVal(p.x) - fVal(q.x));
+  }
+
+  // ---------- Analyze System ----------
+  function analyzeSystem(sys){
+    const { a1, b1, c1, a2, b2, c2 } = sys;
+    const deg1 = fZero(a1) && fZero(b1);
+    const deg2 = fZero(a2) && fZero(b2);
+    if(deg1 || deg2){
+      return {
+        kind: 'degenerate',
+        label: 'Not a line',
+        consistency: 'Need x or y',
+        sol: null,
+        pts1: deg1 ? [] : getCleanPoints(a1, b1, c1, 0),
+        pts2: deg2 ? [] : getCleanPoints(a2, b2, c2, 0),
+        tri: null,
+        reason: 'One of your equations has both x and y coefficients equal to 0, so it cannot draw a straight line.'
+      };
+    }
+    const D  = fSub(fMul(a1, b2), fMul(a2, b1));
+    const Dx = fSub(fMul(c1, b2), fMul(c2, b1));
+    const Dy = fSub(fMul(a1, c2), fMul(a2, c1));
+
+    const rA = fZero(a2) ? null : fDiv(a1, a2);
+    const rB = fZero(b2) ? null : fDiv(b1, b2);
+    const rC = fZero(c2) ? null : fDiv(c1, c2);
+
+    if(!fZero(D)){
+      const x = fDiv(Dx, D);
+      const y = fDiv(Dy, D);
+      const pts1 = getCleanPoints(a1, b1, c1, fVal(x));
+      const pts2 = getCleanPoints(a2, b2, c2, fVal(x));
+      let tri = null;
+      if(!fZero(a1) && !fZero(a2) && !fZero(y)){
+        const xi1 = fDiv(c1, a1);
+        const xi2 = fDiv(c2, a2);
+        if(!fEq(xi1, xi2)){
+          const base = fAbs(fSub(xi1, xi2));
+          const height = fAbs(y);
+          const area = fMul(mkFrac(1, 2), fMul(base, height));
+          tri = { p1: { x: xi1, y: mkFrac(0) }, p2: { x: xi2, y: mkFrac(0) }, p3: { x, y }, base, height, area };
+        }
+      }
+      return {
+        kind: 'intersect', label: 'Intersecting Lines', consistency: 'Consistent (Unique)',
+        D, Dx, Dy, rA, rB, rC, sol: { x, y }, pts1, pts2, tri
+      };
+    }
+
+    if(fZero(Dx) && fZero(Dy)){
+      const pts = getCleanPoints(a1, b1, c1, 0);
+      return {
+        kind: 'coincident', label: 'Coincident Lines', consistency: 'Consistent (Dependent)',
+        D, Dx, Dy, rA, rB, rC, sol: null, pts1: pts, pts2: pts, tri: null
+      };
+    }
+
+    return {
+      kind: 'parallel', label: 'Parallel Lines', consistency: 'Inconsistent',
+      D, Dx, Dy, rA, rB, rC, sol: null,
+      pts1: getCleanPoints(a1, b1, c1, 0),
+      pts2: getCleanPoints(a2, b2, c2, 0),
+      tri: null
+    };
+  }
+
+  // ---------- Render SVG Graph ----------
+  function renderGraph(sys, info){
+    const svg = $('pairSvg');
+    svg.innerHTML = '';
+    const W = 560, H = 400;
+    const padL = 44, padR = 24, padT = 24, padB = 34;
+
+    // Pick a clean viewing window containing solution, intercepts & points
+    const xs = [-4, 4], ys = [-4, 4];
+    const pushPt = p => { if(p){ xs.push(fVal(p.x)); ys.push(fVal(p.y)); } };
+    if(info.sol) pushPt(info.sol);
+    info.pts1.forEach(pushPt);
+    info.pts2.forEach(pushPt);
+    if(info.tri){ pushPt(info.tri.p1); pushPt(info.tri.p2); pushPt(info.tri.p3); }
+
+    let xmin = Math.min(...xs), xmax = Math.max(...xs);
+    let ymin = Math.min(...ys), ymax = Math.max(...ys);
+    const padX = Math.max(1.5, (xmax - xmin) * 0.14);
+    const padY = Math.max(1.5, (ymax - ymin) * 0.16);
+    xmin = Math.floor(xmin - padX); xmax = Math.ceil(xmax + padX);
+    ymin = Math.floor(ymin - padY); ymax = Math.ceil(ymax + padY);
+    if(xmax - xmin > 40 || ymax - ymin > 40){
+      const cx = info.sol ? fVal(info.sol.x) : 0;
+      const cy = info.sol ? fVal(info.sol.y) : 0;
+      xmin = Math.floor(cx - 10); xmax = Math.ceil(cx + 10);
+      ymin = Math.floor(cy - 10); ymax = Math.ceil(cy + 10);
+    }
+
+    const X = x => padL + (x - xmin) / (xmax - xmin) * (W - padL - padR);
+    const Y = y => H - padB - (y - ymin) / (ymax - ymin) * (H - padT - padB);
+    const tickStep = span => span <= 14 ? 1 : span <= 28 ? 2 : 5;
+    const tx = tickStep(xmax - xmin), ty = tickStep(ymax - ymin);
+
+    // Background plot area
+    svg.appendChild(svgEl('rect', { x: padL, y: padT, width: W - padL - padR, height: H - padT - padB, fill: '#071122', rx: 6 }));
+
+    // Grid lines
+    for(let x = Math.ceil(xmin / tx) * tx; x <= xmax; x += tx){
+      const px = X(x);
+      svg.appendChild(svgEl('line', { x1: px, y1: padT, x2: px, y2: H - padB, stroke: '#162847', 'stroke-width': 1 }));
+      svg.appendChild(svgEl('text', { x: px, y: H - padB + 18, fill: '#8fa9c9', 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace,Consolas,monospace' }, String(x)));
+    }
+    for(let y = Math.ceil(ymin / ty) * ty; y <= ymax; y += ty){
+      const py = Y(y);
+      svg.appendChild(svgEl('line', { x1: padL, y1: py, x2: W - padR, y2: py, stroke: '#162847', 'stroke-width': 1 }));
+      svg.appendChild(svgEl('text', { x: padL - 8, y: py + 4, fill: '#8fa9c9', 'font-size': 11, 'text-anchor': 'end', 'font-family': 'ui-monospace,Consolas,monospace' }, String(y)));
+    }
+
+    // Axes
+    if(xmin <= 0 && xmax >= 0){
+      svg.appendChild(svgEl('line', { x1: X(0), y1: padT, x2: X(0), y2: H - padB, stroke: '#6c8bb0', 'stroke-width': 1.8 }));
+      svg.appendChild(svgEl('text', { x: X(0) + 6, y: padT + 14, fill: '#dce8f8', 'font-size': 12, 'font-weight': 700 }, 'y'));
+    }
+    if(ymin <= 0 && ymax >= 0){
+      svg.appendChild(svgEl('line', { x1: padL, y1: Y(0), x2: W - padR, y2: Y(0), stroke: '#6c8bb0', 'stroke-width': 1.8 }));
+      svg.appendChild(svgEl('text', { x: W - padR - 10, y: Y(0) - 6, fill: '#dce8f8', 'font-size': 12, 'font-weight': 700 }, 'x'));
+    }
+
+    // Optional shaded triangle with x-axis
+    if(showTri && info.tri){
+      const { p1, p2, p3 } = info.tri;
+      const ptsAttr = `${X(fVal(p1.x)).toFixed(1)},${Y(0).toFixed(1)} ${X(fVal(p2.x)).toFixed(1)},${Y(0).toFixed(1)} ${X(fVal(p3.x)).toFixed(1)},${Y(fVal(p3.y)).toFixed(1)}`;
+      svg.appendChild(svgEl('polygon', { points: ptsAttr, fill: 'rgba(52,211,153,0.22)', stroke: '#34d399', 'stroke-width': 2 }));
+      // Height dashed line
+      svg.appendChild(svgEl('line', {
+        x1: X(fVal(p3.x)), y1: Y(0), x2: X(fVal(p3.x)), y2: Y(fVal(p3.y)),
+        stroke: '#34d399', 'stroke-dasharray': '5 4', 'stroke-width': 1.8
+      }));
+      // Vertices labels
+      [p1, p2].forEach(p => {
+        svg.appendChild(svgEl('circle', { cx: X(fVal(p.x)), cy: Y(0), r: 5, fill: '#34d399' }));
+        svg.appendChild(svgEl('text', {
+          x: X(fVal(p.x)), y: Y(0) + (fVal(p3.y) >= 0 ? 18 : -10),
+          fill: '#6ee7b7', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle',
+          'font-family': 'ui-monospace,Consolas,monospace'
+        }, `(${fFmt(p.x)}, 0)`));
+      });
+      $('triLegend').style.display = 'inline';
+    } else {
+      $('triLegend').style.display = 'none';
+    }
+
+    // Clip path for lines
+    const defs = svgEl('defs');
+    const clip = svgEl('clipPath', { id: 'plotClip' });
+    clip.appendChild(svgEl('rect', { x: padL, y: padT, width: W - padL - padR, height: H - padT - padB }));
+    defs.appendChild(clip);
+    svg.appendChild(defs);
+
+    const gLines = svgEl('g', { 'clip-path': 'url(#plotClip)' });
+    const drawInfiniteLine = (a, b, c, color, dashed = false, width = 3) => {
+      if(fZero(a) && fZero(b)) return;
+      let pA, pB;
+      if(fZero(b)){
+        const xv = fVal(fDiv(c, a));
+        pA = [xv, ymin - 2]; pB = [xv, ymax + 2];
+      } else {
+        const av = fVal(a), bv = fVal(b), cv = fVal(c);
+        pA = [xmin - 2, (cv - av * (xmin - 2)) / bv];
+        pB = [xmax + 2, (cv - av * (xmax + 2)) / bv];
+      }
+      const attrs = { x1: X(pA[0]), y1: Y(pA[1]), x2: X(pB[0]), y2: Y(pB[1]), stroke: color, 'stroke-width': width, 'stroke-linecap': 'round' };
+      if(dashed) attrs['stroke-dasharray'] = '9 7';
+      gLines.appendChild(svgEl('line', attrs));
+    };
+
+    drawInfiniteLine(sys.a1, sys.b1, sys.c1, '#38d9ff', false, info.kind === 'coincident' ? 5.5 : 3);
+    drawInfiniteLine(sys.a2, sys.b2, sys.c2, '#ffc642', info.kind === 'coincident', info.kind === 'coincident' ? 3 : 3);
+    svg.appendChild(gLines);
+
+    // 3 clean points per line
+    const drawDots = (pts, color, offset = 0) => {
+      pts.forEach(p => {
+        const px = X(fVal(p.x)) + offset, py = Y(fVal(p.y));
+        if(px >= padL - 2 && px <= W - padR + 2 && py >= padT - 2 && py <= H - padB + 2){
+          svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 4.5, fill: color, stroke: '#060b16', 'stroke-width': 1.5 }));
+        }
+      });
+    };
+    drawDots(info.pts1, '#38d9ff', 0);
+    if(info.kind !== 'coincident') drawDots(info.pts2, '#ffc642', 0);
+
+    // Glowing intersection point
+    if(info.sol){
+      const sx = X(fVal(info.sol.x)), sy = Y(fVal(info.sol.y));
+      svg.appendChild(svgEl('circle', { cx: sx, cy: sy, r: 12, fill: 'rgba(52,211,153,.24)' }));
+      svg.appendChild(svgEl('circle', { cx: sx, cy: sy, r: 6.5, fill: '#34d399', stroke: '#060b16', 'stroke-width': 2 }));
+      const lx = sx + 10 > W - 115 ? sx - 10 : sx + 10;
+      const anchor = sx + 10 > W - 115 ? 'end' : 'start';
+      const ly = sy - 12 < padT + 14 ? sy + 20 : sy - 12;
+      const tag = `(${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`;
+      const boxW = Math.max(58, tag.length * 8 + 14);
+      svg.appendChild(svgEl('rect', {
+        x: anchor === 'start' ? lx - 4 : lx - boxW + 4,
+        y: ly - 13, width: boxW, height: 19, rx: 6,
+        fill: 'rgba(6,11,22,.92)', stroke: '#34d399', 'stroke-width': 1.2
+      }));
+      svg.appendChild(svgEl('text', {
+        x: anchor === 'start' ? lx + 3 : lx - 3, y: ly,
+        fill: '#6ee7b7', 'font-size': 12, 'font-weight': 800, 'text-anchor': anchor,
+        'font-family': 'ui-monospace,Consolas,monospace'
+      }, tag));
+    }
+  }
+
+  // ---------- Render Ratio Diagnosis & Point Tables ----------
+  function renderRatiosAndTables(sys, info){
+    const { a1, b1, c1, a2, b2, c2 } = sys;
+    const ratioHTML = (label, num, den, why) => {
+      let val = '—';
+      if(fZero(num) && fZero(den)) val = '0/0';
+      else if(fZero(den)) val = `${fFmt(num)}/0`;
+      else val = fFmt(fDiv(num, den));
+      return `<div class="ratio-card"><div class="r-head">${label}</div><div class="r-val">${val}</div><div class="r-why">${why}</div></div>`;
+    };
+    $('ratioCards').innerHTML =
+      ratioHTML('a&#8321; / a&#8322;', a1, a2, 'Compares x-tilt') +
+      ratioHTML('b&#8321; / b&#8322;', b1, b2, 'Compares y-tilt') +
+      ratioHTML('c&#8321; / c&#8322;', fNeg(c1), fNeg(c2), 'Compares shift (same side!)');
+
+    if(info.kind === 'degenerate'){
+      $('ratioWhy').textContent = info.reason;
+    } else if(info.kind === 'intersect'){
+      $('ratioWhy').innerHTML = '<strong>WHY they meet once:</strong> <code>a&#8321;/a&#8322; &ne; b&#8321;/b&#8322;</code> (their cross-product <code>a&#8321;b&#8322; &minus; a&#8322;b&#8321; = ' + fFmt(info.D) + ' &ne; 0</code>). That means the two lines have <strong>different slopes</strong> — and two straight lines tilted differently must cross at exactly one point!';
+    } else if(info.kind === 'parallel'){
+      $('ratioWhy').innerHTML = '<strong>WHY they never meet:</strong> Their slopes match (<code>a&#8321;b&#8322; &minus; a&#8322;b&#8321; = 0</code>), so they lean at the exact same angle — <strong>but</strong> the constant shift ratio does not match. Like two railway tracks, they stay apart forever!';
+    } else {
+      $('ratioWhy').innerHTML = '<strong>WHY they overlap everywhere:</strong> Every ratio matches — Line 2 is just a scaled copy of Line 1! Both equations describe the <strong>exact same straight line</strong>.';
+    }
+
+    const mkTable = (title, pts, color) => {
+      const rows = pts.map((p, i) => `<tr><td>P${i + 1}</td><td class="mono">${fFmt(p.x)}</td><td class="mono">${fFmt(p.y)}</td><td class="mono">(${fFmt(p.x)}, ${fFmt(p.y)})</td></tr>`).join('');
+      return `<div style="margin-bottom:10px"><div style="color:${color};font-weight:800;font-size:13px;margin-bottom:4px">${title}</div><table><thead><tr><th>Pt</th><th>x</th><th>y</th><th>(x, y)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    };
+    $('pointsTables').innerHTML =
+      mkTable(`Line 1: ${fmtEq(a1, b1, c1)}`, info.pts1, 'var(--cyan)') +
+      mkTable(`Line 2: ${fmtEq(a2, b2, c2)}`, info.pts2, 'var(--amber)');
+  }
+
+  // ---------- Step-by-Step Solver Generator ----------
+  function buildSteps(sys, info, method){
+    const { a1, b1, c1, a2, b2, c2 } = sys;
+    const eq1 = fmtEq(a1, b1, c1), eq2 = fmtEq(a2, b2, c2);
+    const std1 = fmtEq(a1, b1, c1, true), std2 = fmtEq(a2, b2, c2, true);
+    const steps = [];
+
+    if(info.kind === 'degenerate'){
+      return [{ math: 'Invalid linear equation', why: info.reason, final: true }];
+    }
+
+    if(method === 'ratios'){
+      steps.push({
+        math: `(1) ${std1}    |    (2) ${std2}`,
+        why: 'First move every term to the left side so both equations sit in standard form a x + b y + c = 0. That prevents sign mistakes!'
+      });
+      steps.push({
+        math: `a₁ = ${fFmt(a1)}, b₁ = ${fFmt(b1)}, c₁ = ${fFmt(fNeg(c1))}   |   a₂ = ${fFmt(a2)}, b₂ = ${fFmt(b2)}, c₂ = ${fFmt(fNeg(c2))}`,
+        why: 'Read off each coefficient along with its sign (remember: no number written means 1 or −1).'
+      });
+      steps.push({
+        math: `Check slope cross-product: a₁b₂ − a₂b₁ = (${fFmt(a1)})(${fFmt(b2)}) − (${fFmt(a2)})(${fFmt(b1)}) = ${fFmt(info.D)}`,
+        why: 'Testing a₁b₂ − a₂b₁ checks if a₁/a₂ equals b₁/b₂ cleanly without ever dividing by zero!'
+      });
+      if(info.kind === 'intersect'){
+        steps.push({
+          math: `Since ${fFmt(info.D)} ≠ 0 → a₁/a₂ ≠ b₁/b₂ → Intersecting Lines`,
+          why: 'Different slopes guarantee the two lines meet at one unique point: the pair is Consistent!',
+          final: true
+        });
+      } else if(info.kind === 'parallel'){
+        steps.push({
+          math: `Slopes match (0), but c₁b₂ − c₂b₁ = ${fFmt(info.Dx)} or a₁c₂ − a₂c₁ = ${fFmt(info.Dy)} ≠ 0`,
+          why: 'Same tilt, different height/shift → Parallel Lines (No solution, Inconsistent)!',
+          final: true
+        });
+      } else {
+        steps.push({
+          math: `Slopes match (0) AND constant ratio matches → a₁/a₂ = b₁/b₂ = c₁/c₂`,
+          why: 'One equation is an exact multiple of the other → Coincident Lines (Infinitely many solutions, Consistent Dependent)!',
+          final: true
+        });
+      }
+      return steps;
+    }
+
+    if(method === 'graphical'){
+      steps.push({
+        math: `Line 1: ${eq1} → Plot ${info.pts1.map(p => `(${fFmt(p.x)}, ${fFmt(p.y)})`).join(', ')}`,
+        why: 'Pick 3 clean integer points (the 3rd point immediately catches any slip before you draw the ruler line!).'
+      });
+      steps.push({
+        math: `Line 2: ${eq2} → Plot ${info.pts2.map(p => `(${fFmt(p.x)}, ${fFmt(p.y)})`).join(', ')}`,
+        why: 'Always label BOTH lines directly on the graph sheet with their equations and write the scale (1 cm = 1 unit).'
+      });
+      if(info.kind === 'intersect'){
+        steps.push({
+          math: `The two straight lines cross at P(${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`,
+          why: 'That crossing point sits on BOTH lines at once, so it solves both equations simultaneously!'
+        });
+        if(info.tri){
+          steps.push({
+            math: `Triangle with x-axis: (${fFmt(info.tri.p1.x)}, 0), (${fFmt(info.tri.p2.x)}, 0), (${fFmt(info.tri.p3.x)}, ${fFmt(info.tri.p3.y)})`,
+            why: `Base on x-axis = |${fFmt(info.tri.p1.x)} − (${fFmt(info.tri.p2.x)})| = ${fFmt(info.tri.base)}, Height = |y| = ${fFmt(info.tri.height)}.`
+          });
+          steps.push({
+            math: `Area = ½ × ${fFmt(info.tri.base)} × ${fFmt(info.tri.height)} = ${fFmt(info.tri.area)} sq. units`,
+            why: 'Toggle "Shade Triangle w/ x-axis" above to see this exact shaded triangle on the graph!',
+            final: true
+          });
+        } else {
+          steps.push({
+            math: `Check: (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)}) makes BOTH equations true!`,
+            why: 'Always plug your graphical answer back into Eq (1) and Eq (2) in the exam to guarantee full 8 marks.',
+            final: true
+          });
+        }
+      } else if(info.kind === 'parallel'){
+        steps.push({
+          math: `Lines stay parallel → No intersection → No solution (Inconsistent)`,
+          why: 'Because the lines never cross, there is no (x, y) pair that satisfies both equations together.',
+          final: true
+        });
+      } else {
+        steps.push({
+          math: `Both lines overlap completely → Infinitely many solutions`,
+          why: 'Every point on Line 1 is also a solution to Line 2 (Consistent Dependent).',
+          final: true
+        });
+      }
+      return steps;
+    }
+
+    if(method === 'elimination'){
+      steps.push({
+        math: `(1) ${eq1}    |    (2) ${eq2}`,
+        why: 'Goal: make the coefficients of y equal (or exact opposites) so adding/subtracting removes y and leaves one simple equation in x!'
+      });
+      if(fZero(b1) || fZero(b2)){
+        const target = fZero(b1) ? { eq: '1', x: fDiv(c1, a1), other: '2' } : { eq: '2', x: fDiv(c2, a2), other: '1' };
+        steps.push({
+          math: `Eq (${target.eq}) already has no y term! So x = ${fFmt(target.x)}`,
+          why: 'No elimination needed — one variable is already isolated!'
+        });
+        if(info.sol){
+          steps.push({
+            math: `Substitute x = ${fFmt(info.sol.x)} into Eq (${target.other}) → y = ${fFmt(info.sol.y)}`,
+            why: `Final solution: (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)}).`,
+            final: true
+          });
+        } else {
+          steps.push({
+            math: info.kind === 'parallel' ? 'Contradiction → Parallel (No solution)' : 'Identity 0 = 0 → Coincident (∞ solutions)',
+            why: info.kind === 'parallel' ? 'Both lines are vertical at different x positions.' : 'Both equations describe the same vertical line.',
+            final: true
+          });
+        }
+        return steps;
+      }
+      const m1 = b2, m2 = b1;
+      steps.push({
+        math: `Multiply (1) by ${fFmt(m1)}:  ${fmtEq(fMul(a1, m1), fMul(b1, m1), fMul(c1, m1))}`,
+        why: 'We scale Equation (1) by b₂ so its y-coefficient becomes b₁b₂ — matching Equation (2)!'
+      });
+      steps.push({
+        math: `Multiply (2) by ${fFmt(m2)}:  ${fmtEq(fMul(a2, m2), fMul(b2, m2), fMul(c2, m2))}`,
+        why: 'Now both equations have the exact same y-coefficient, so subtracting them cancels y cleanly to 0.'
+      });
+      steps.push({
+        math: `Subtract (Eq 1′ − Eq 2′):  ${fFmt(info.D)}x = ${fFmt(info.Dx)}`,
+        why: `(${fFmt(fMul(a1, m1))})x − (${fFmt(fMul(a2, m2))})x = ${fFmt(info.D)}x, y cancels to 0, and ${fFmt(fMul(c1, m1))} − (${fFmt(fMul(c2, m2))}) = ${fFmt(info.Dx)}.`
+      });
+      if(info.kind === 'intersect'){
+        steps.push({
+          math: `x = ${fFmt(info.Dx)} ÷ ${fFmt(info.D)} = ${fFmt(info.sol.x)}`,
+          why: 'Dividing both sides by the coefficient of x isolates x cleanly!'
+        });
+        const rem = fSub(c1, fMul(a1, info.sol.x));
+        steps.push({
+          math: `Plug x = ${fFmt(info.sol.x)} into (1): ${fFmt(b1)}y = ${fFmt(c1)} − (${fFmt(fMul(a1, info.sol.x))}) = ${fFmt(rem)} → y = ${fFmt(info.sol.y)}`,
+          why: 'Plug the known x back into the simpler original equation to find y.'
+        });
+        steps.push({
+          math: `Solution: x = ${fFmt(info.sol.x)}, y = ${fFmt(info.sol.y)}  →  (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`,
+          why: `Check in (2): (${fFmt(a2)})(${fFmt(info.sol.x)}) + (${fFmt(b2)})(${fFmt(info.sol.y)}) = ${fFmt(c2)} ✓`,
+          final: true
+        });
+      } else if(info.kind === 'parallel'){
+        steps.push({
+          math: `0 = ${fFmt(info.Dx)}  (FALSE statement!)`,
+          why: 'An impossible statement like 0 = nonzero proves NO (x, y) can ever work — Parallel lines, No solution!',
+          final: true
+        });
+      } else {
+        steps.push({
+          math: `0 = 0  (ALWAYS TRUE!)`,
+          why: 'Every term cancelled leaving 0 = 0 — both equations are identical! Coincident lines, Infinitely many solutions.',
+          final: true
+        });
+      }
+      return steps;
+    }
+
+    // Substitution
+    steps.push({
+      math: `(1) ${eq1}    |    (2) ${eq2}`,
+      why: 'Goal: express one variable (say y) from Eq (1) and plug that expression directly into Eq (2).'
+    });
+    if(fZero(b1)){
+      const xv = fDiv(c1, a1);
+      steps.push({ math: `From (1): x = ${fFmt(xv)}`, why: 'Since the y term is 0, x is isolated straight away!' });
+      if(info.sol){
+        steps.push({
+          math: `Plug x = ${fFmt(xv)} into (2) → y = ${fFmt(info.sol.y)} → (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`,
+          why: 'One clean substitution gives y immediately!',
+          final: true
+        });
+      } else {
+        steps.push({
+          math: info.kind === 'parallel' ? 'Parallel lines → No solution' : 'Coincident lines → Infinitely many solutions',
+          why: info.kind === 'parallel' ? 'Contradiction found.' : 'Both equations are the same vertical line.',
+          final: true
+        });
+      }
+      return steps;
+    }
+    const ySlope = fDiv(fNeg(a1), b1);
+    const yConst = fDiv(c1, b1);
+    steps.push({
+      math: `From (1): y = (${fFmt(c1)} − (${fFmt(a1)})x) ÷ (${fFmt(b1)}) = ${fFmt(yConst)} ${ySlope.n < 0 ? '−' : '+'} ${fFmt(fAbs(ySlope))}x`,
+      why: 'We isolate y so we can swap "y" in Equation (2) for an expression containing only x.'
+    });
+    steps.push({
+      math: `Substitute into (2): ${fFmt(a2)}x + (${fFmt(b2)})·y = ${fFmt(c2)}`,
+      why: 'Replacing y removes the second variable completely, turning a 2-variable problem into a simple Class 8 equation!'
+    });
+    const coefX = fAdd(a2, fMul(b2, ySlope));
+    const rhs   = fSub(c2, fMul(b2, yConst));
+    steps.push({
+      math: `Combine like terms: ${fFmt(coefX)}x = ${fFmt(rhs)}`,
+      why: 'Collect all x terms on the left and move all plain numbers to the right.'
+    });
+    if(info.kind === 'intersect'){
+      steps.push({
+        math: `x = ${fFmt(rhs)} ÷ ${fFmt(coefX)} = ${fFmt(info.sol.x)}`,
+        why: 'Divide both sides by the coefficient of x.'
+      });
+      steps.push({
+        math: `Back-substitute x = ${fFmt(info.sol.x)} → y = ${fFmt(info.sol.y)}  →  (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`,
+        why: `Both original equations balance at (${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})!`,
+        final: true
+      });
+    } else if(info.kind === 'parallel'){
+      steps.push({
+        math: `0 = ${fFmt(rhs)}  (Impossible!)`,
+        why: 'Variable x vanished leaving a false statement → Parallel lines, No solution.',
+        final: true
+      });
+    } else {
+      steps.push({
+        math: `0 = 0  (Always true!)`,
+        why: 'Both lines are identical → Infinitely many solutions.',
+        final: true
+      });
+    }
+    return steps;
+  }
+
+  function renderSteps(){
+    const list = $('stepList');
+    const shown = cachedSteps.slice(0, stepsShown);
+    list.innerHTML = shown.map((st, idx) => `
+      <li class="step-item ${st.final ? 'final' : ''}">
+        <div class="step-num">Step ${idx + 1} of ${cachedSteps.length}</div>
+        <div class="step-math">${st.math}</div>
+        <div class="step-why"><strong>WHY?</strong> ${st.why}</div>
+      </li>
+    `).join('');
+    $('stepStatus').textContent = stepsShown >= cachedSteps.length
+      ? 'All steps shown! Try changing an equation in 02 Explore to watch every step adapt live.'
+      : `Showing ${stepsShown} of ${cachedSteps.length} steps. Tap "Next Step" to uncover one step at a time.`;
+  }
+
+  // ---------- Full Update ----------
+  function updateAll(resetSteps = false){
+    const raw = {
+      a1: parseFrac($('a1').value), b1: parseFrac($('b1').value), c1: parseFrac($('c1').value),
+      a2: parseFrac($('a2').value), b2: parseFrac($('b2').value), c2: parseFrac($('c2').value)
+    };
+    if(Object.values(raw).some(v => v === null)){
+      $('eqErr').className = 'fb warn show';
+      $('eqErr').textContent = 'Please enter valid numbers (integers, decimals, or fractions like 1/2) in all 6 boxes.';
+      return;
+    }
+    $('eqErr').className = 'fb warn';
+    current = raw;
+    $('eq1Std').innerHTML = `Standard form: <strong>${fmtEq(raw.a1, raw.b1, raw.c1, true)}</strong>`;
+    $('eq2Std').innerHTML = `Standard form: <strong>${fmtEq(raw.a2, raw.b2, raw.c2, true)}</strong>`;
+
+    const info = analyzeSystem(raw);
+
+    const setCard = (id, text, cls) => {
+      const el = $(id);
+      el.className = `stat ${cls || ''}`;
+      el.querySelector('.v').textContent = text;
+    };
+    if(info.kind === 'intersect'){
+      setCard('vType', 'Intersecting', 'good');
+      setCard('vCons', 'Consistent', 'good');
+      setCard('vSol', `(${fFmt(info.sol.x)}, ${fFmt(info.sol.y)})`, 'good');
+    } else if(info.kind === 'parallel'){
+      setCard('vType', 'Parallel', 'warn');
+      setCard('vCons', 'Inconsistent', 'warn');
+      setCard('vSol', 'No solution', 'warn');
+    } else if(info.kind === 'coincident'){
+      setCard('vType', 'Coincident', 'amber');
+      setCard('vCons', 'Dependent', 'amber');
+      setCard('vSol', '∞ solutions', 'amber');
+    } else {
+      setCard('vType', 'Invalid line', 'warn');
+      setCard('vCons', '—', '');
+      setCard('vSol', '—', '');
+    }
+    if(info.tri){
+      setCard('vArea', `${fFmt(info.tri.area)} sq.u`, showTri ? 'good' : '');
+    } else {
+      setCard('vArea', 'No x-axis tri', '');
+    }
+
+    renderGraph(raw, info);
+    renderRatiosAndTables(raw, info);
+    cachedSteps = buildSteps(raw, info, activeMethod);
+    if(resetSteps) stepsShown = 1;
+    else stepsShown = Math.min(stepsShown, cachedSteps.length);
+    renderSteps();
+  }
+
+  // Event bindings
+  ['a1','b1','c1','a2','b2','c2'].forEach(id => {
+    $(id).addEventListener('input', () => updateAll(false));
+  });
+  $('presetBtns').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-preset]');
+    if(!btn) return;
+    const p = PRESETS[btn.dataset.preset];
+    if(!p) return;
+    document.querySelectorAll('#presetBtns button').forEach(b => b.classList.remove('preset-active'));
+    btn.classList.add('preset-active');
+    ['a1','b1','c1','a2','b2','c2'].forEach(k => $(k).value = p[k]);
+    if(btn.dataset.preset === 'triangle'){
+      showTri = true;
+      $('toggleTri').classList.add('active-tab');
+    }
+    updateAll(true);
+  });
+  $('toggleRatios').addEventListener('click', () => {
+    const open = $('ratioPanel').style.display !== 'none';
+    $('ratioPanel').style.display = open ? 'none' : 'block';
+    $('toggleRatios').classList.toggle('active-tab', !open);
+  });
+  $('togglePoints').addEventListener('click', () => {
+    const open = $('pointsPanel').style.display !== 'none';
+    $('pointsPanel').style.display = open ? 'none' : 'block';
+    $('togglePoints').classList.toggle('active-tab', !open);
+  });
+  $('toggleTri').addEventListener('click', () => {
+    showTri = !showTri;
+    $('toggleTri').classList.toggle('active-tab', showTri);
+    updateAll(false);
+  });
+
+  $('methodTabs').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-method]');
+    if(!btn) return;
+    activeMethod = btn.dataset.method;
+    document.querySelectorAll('#methodTabs button').forEach(b => b.classList.remove('active-tab'));
+    btn.classList.add('active-tab');
+    updateAll(true);
+  });
+  $('nextStepBtn').addEventListener('click', () => {
+    if(stepsShown < cachedSteps.length){ stepsShown++; renderSteps(); }
+  });
+  $('allStepsBtn').addEventListener('click', () => {
+    stepsShown = cachedSteps.length; renderSteps();
+  });
+  $('resetStepsBtn').addEventListener('click', () => {
+    stepsShown = 1; renderSteps();
+  });
+
+  // ---------- Stage 04: Traps ----------
+  const TRAP_NOTES = {
+    t1: {
+      ok: '<strong>Exactly right!</strong> Moving <code>6</code> to the left gives <code>2x + 3y &minus; 6 = 0</code> (so <code>c&#8321; = &minus;6</code>). Now <code>2/4 = 3/6 = (&minus;6)/(&minus;12) = 1/2</code> — they are <strong>coincident</strong>!',
+      no: '<strong>Careful — that sign trap catches almost everyone!</strong> Always write <em>both</em> equations with the constant on the same side before dividing <code>c&#8321;/c&#8322;</code>. Here <code>c&#8321; = &minus;6</code> and <code>c&#8322; = &minus;12</code>, giving <code>+1/2</code>.'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> Consistent simply means <em>at least one solution exists</em>. Unique solution = Consistent (Independent); Infinitely many = Consistent (Dependent); Parallel (zero solutions) = Inconsistent.',
+      no: '<strong>Common mix-up!</strong> &ldquo;Inconsistent&rdquo; means <strong>zero solutions</strong> (contradiction, parallel lines). Coincident lines share infinitely many solutions, so they are <strong>Consistent (Dependent)</strong>!'
+    },
+    t3: {
+      ok: '<strong>Perfect!</strong> The base lies flat along the <strong>x-axis</strong>, so the height is the vertical distance <strong>y = 3</strong> straight up to <code>(2, 3)</code>! Area = <code>&frac12; &times; 5 &times; 3 = 7.5 sq. units</code>.',
+      no: '<strong>Watch which axis is named!</strong> Because the base sits on the <strong>x-axis</strong> (horizontal), the perpendicular height goes straight <strong>up</strong> — that is the y-coordinate, <strong>3</strong>!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(group => {
+    group.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-ok]');
+      if(!btn) return;
+      const key = group.dataset.trap;
+      const fb = $(`${key}Fb`);
+      const ok = btn.dataset.ok === 'true';
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAP_NOTES[key].ok : TRAP_NOTES[key].no;
+    });
+  });
+
+  // ---------- Stage 05: Quiz Bank ----------
+  const QUIZ_SETS = {
+    p1: {
+      desc: 'Part 1 • Foundations — Quick 1-mark ratio & graph recognition checks',
+      items: [
+        {
+          tag: '1m • Ratio Check',
+          type: 'mcq',
+          q: 'Compare ratios for 5x − 4y + 8 = 0 and 7x + 6y − 9 = 0. How do the lines behave?',
+          opts: ['Intersecting (1 solution)', 'Parallel (no solution)', 'Coincident (∞ solutions)'],
+          ans: 0,
+          hint: 'Check a₁/a₂ vs b₁/b₂: 5/7 vs −4/6.',
+          explain: 'a₁/a₂ = 5/7 and b₁/b₂ = −4/6 = −2/3. Since 5/7 ≠ −2/3, the slopes differ → Intersecting lines (unique solution)!'
+        },
+        {
+          tag: '1m • Parallel Check',
+          type: 'mcq',
+          q: 'For 6x − 3y + 10 = 0 and 2x − y + 9 = 0, what kind of pair is this?',
+          opts: ['Consistent (Unique)', 'Inconsistent (Parallel)', 'Consistent (Dependent)'],
+          ans: 1,
+          hint: 'Compute a₁/a₂ = 6/2, b₁/b₂ = (−3)/(−1), c₁/c₂ = 10/9.',
+          explain: 'a₁/a₂ = 3, b₁/b₂ = 3, c₁/c₂ = 10/9. Because 3 = 3 ≠ 10/9, the lines are parallel → Inconsistent (no solution)!'
+        },
+        {
+          tag: '1m • Same-Line Check',
+          type: 'mcq',
+          q: 'Which equation makes a coincident pair with 2x + 3y = 8?',
+          opts: ['4x + 6y = 12', '6x + 9y = 24', '2x − 3y = 8'],
+          ans: 1,
+          hint: 'Multiply ALL THREE numbers (2, 3, 8) by the exact same factor.',
+          explain: 'Multiplying (2, 3, 8) by 3 gives 6x + 9y = 24 — every ratio is 1/3, so it is the exact same line!'
+        },
+        {
+          tag: '1m • Axes Check',
+          type: 'mcq',
+          q: 'Where do the two lines x = 3 and y = −2 intersect?',
+          opts: ['(−2, 3)', '(3, −2)', '(3, 2)'],
+          ans: 1,
+          hint: 'Always write (x-coordinate, y-coordinate).',
+          explain: 'x is fixed at 3 (vertical line) and y is fixed at −2 (horizontal line), so they cross directly at (3, −2)!'
+        }
+      ]
+    },
+    p2: {
+      desc: 'Part 2 • Short Answers — 2-mark & 4-mark "Find k" and solve checks',
+      items: [
+        {
+          tag: '2m • Find k (Parallel)',
+          type: 'num',
+          q: 'For what value of k do kx + 2y = 5 and 3x + y = 1 have NO solution (parallel lines)?',
+          label: 'k =',
+          ans: 6,
+          hint: 'Set a₁/a₂ = b₁/b₂ → k/3 = 2/1.',
+          explain: 'For parallel lines, k/3 = 2/1 → k = 6. Also check c₁/c₂ = 5/1 ≠ 2 ✓ — so the lines are parallel when k = 6!'
+        },
+        {
+          tag: '2m • Find k (Coincident)',
+          type: 'num',
+          q: 'For what value of k are 2x + 3y = 7 and 4x + 6y = k coincident (infinitely many solutions)?',
+          label: 'k =',
+          ans: 14,
+          hint: 'Since 4/2 = 6/3 = 2, the constant must also double!',
+          explain: 'a₁/a₂ = 2/4 = 1/2, b₁/b₂ = 3/6 = 1/2. Set 7/k = 1/2 → k = 14!'
+        },
+        {
+          tag: '4m • Solve by Elimination',
+          type: 'num',
+          q: 'Solve x + y = 14 and x − y = 4. What is the value of x?',
+          label: 'x =',
+          ans: 9,
+          hint: 'Add both equations straight down so +y and −y cancel!',
+          explain: 'Adding gives 2x = 18 → x = 9! (And y = 14 − 9 = 5. Check: 9 − 5 = 4 ✓)'
+        }
+      ]
+    },
+    p3: {
+      desc: 'Part 3 • Full Problems — 8-mark word problems & triangle area checks',
+      items: [
+        {
+          tag: '8m • Triangle Area',
+          type: 'num',
+          q: 'The lines x − y + 1 = 0 and 3x + 2y − 12 = 0 form a triangle with the x-axis. What is its area (in sq. units)?',
+          label: 'Area =',
+          ans: 7.5,
+          hint: 'Tap the "8m Triangle w/ x-axis" preset in 02 Explore! Base = 5, Height = 3.',
+          explain: 'Vertices are (−1, 0), (4, 0), and (2, 3). Base = 4 − (−1) = 5, Height = 3, Area = ½ × 5 × 3 = 7.5 sq. units!'
+        },
+        {
+          tag: '8m • Rama’s Pencils & Pens',
+          type: 'num',
+          q: '5 pencils + 7 pens = ₹50, and 7 pencils + 5 pens = ₹46. What is the cost of ONE pencil (₹)?',
+          label: '1 pencil = ₹',
+          ans: 3,
+          hint: 'Add both eqs → 12(x+y)=96 → x+y=8. Subtract → 2(x−y)=−4 → x−y=−2.',
+          explain: 'From x + y = 8 and x − y = −2, adding gives 2x = 6 → x = ₹3 per pencil (and y = ₹5 per pen)! Check: 5(3) + 7(5) = 15 + 35 = 50 ✓'
+        },
+        {
+          tag: '8m • Rectangular Garden',
+          type: 'num',
+          q: 'Half the perimeter of a rectangular garden (length L > width W) is 36 m. If L = W + 4, what is the length L (in m)?',
+          label: 'L =',
+          ans: 20,
+          hint: 'L + W = 36 and L − W = 4. Add both equations!',
+          explain: 'Adding L + W = 36 and L − W = 4 gives 2L = 40 → L = 20 m (and width W = 16 m). Check: 20 + 16 = 36 ✓!'
+        }
+      ]
+    }
+  };
+
+  let activeSet = 'p1';
+  const scored = {};
+
+  function renderQuiz(){
+    const set = QUIZ_SETS[activeSet];
+    $('quizDesc').textContent = set.desc;
+    const total = set.items.length;
+    let right = 0;
+    set.items.forEach((_, i) => { if(scored[`${activeSet}_${i}`]) right++; });
+    $('quizScore').textContent = `Score: ${right} / ${total}`;
+
+    $('quizBody').innerHTML = set.items.map((item, i) => {
+      const id = `${activeSet}_${i}`;
+      if(item.type === 'mcq'){
+        const btns = item.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('');
+        return `<div class="q-card">
+          <div class="q-tag">${item.tag}</div>
+          <p class="q-prompt">${item.q}</p>
+          <div class="choices">${btns}</div>
+          <div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div>
+          <div class="fb" id="qfb_${id}" role="status"></div>
+        </div>`;
+      }
+      return `<div class="q-card">
+        <div class="q-tag">${item.tag}</div>
+        <p class="q-prompt">${item.q}</p>
+        <div class="ans-row">
+          <label for="qin_${id}" class="muted" style="font-weight:700">${item.label}</label>
+          <input id="qin_${id}" type="text" inputmode="text" placeholder="Answer" autocomplete="off">
+          <button type="button" class="primary" data-check="${i}">Check Answer</button>
+          <button type="button" data-hint="${i}">Show Hint</button>
+        </div>
+        <div class="fb" id="qfb_${id}" role="status"></div>
+      </div>`;
+    }).join('');
+  }
+
+  $('quizSets').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-set]');
+    if(!btn) return;
+    activeSet = btn.dataset.set;
+    document.querySelectorAll('#quizSets button').forEach(b => b.classList.remove('active-tab'));
+    btn.classList.add('active-tab');
+    renderQuiz();
+  });
+
+  $('quizBody').addEventListener('click', e => {
+    const set = QUIZ_SETS[activeSet];
+    const hintBtn = e.target.closest('button[data-hint]');
+    if(hintBtn){
+      const i = Number(hintBtn.dataset.hint);
+      const fb = $(`qfb_${activeSet}_${i}`);
+      fb.className = 'fb info show';
+      fb.innerHTML = `<strong>Hint:</strong> ${set.items[i].hint}`;
+      return;
+    }
+    const optBtn = e.target.closest('button[data-oi]');
+    if(optBtn){
+      const i = Number(optBtn.dataset.q);
+      const oi = Number(optBtn.dataset.oi);
+      const item = set.items[i];
+      const fb = $(`qfb_${activeSet}_${i}`);
+      const ok = oi === item.ans;
+      if(ok) scored[`${activeSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Great job!</strong> ${item.explain}` : `<strong>Almost there — check why:</strong> ${item.hint}`;
+      updateScorePill();
+      return;
+    }
+    const chkBtn = e.target.closest('button[data-check]');
+    if(chkBtn){
+      const i = Number(chkBtn.dataset.check);
+      const item = set.items[i];
+      const raw = $(`qin_${activeSet}_${i}`).value.trim().replace(/[^\d.\-\/]/g, '');
+      const valFrac = parseFrac(raw);
+      const fb = $(`qfb_${activeSet}_${i}`);
+      if(!valFrac){
+        fb.className = 'fb warn show';
+        fb.textContent = 'Please type a number (like 6 or 7.5).';
+        return;
+      }
+      const ok = Math.abs(fVal(valFrac) - item.ans) < 0.01;
+      if(ok) scored[`${activeSet}_${i}`] = true;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? `<strong>Correct!</strong> ${item.explain}` : `<strong>Not quite yet — try again!</strong> ${item.hint}`;
+      updateScorePill();
+    }
+  });
+
+  function updateScorePill(){
+    const set = QUIZ_SETS[activeSet];
+    let right = 0;
+    set.items.forEach((_, i) => { if(scored[`${activeSet}_${i}`]) right++; });
+    $('quizScore').textContent = `Score: ${right} / ${set.items.length}`;
+  }
+
+  // Initial load
+  document.querySelector('#presetBtns button[data-preset="intersect"]').classList.add('preset-active');
+  updateAll(true);
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
