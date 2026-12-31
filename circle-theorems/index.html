@@ -558,20 +558,26 @@
   function renderQuad(){
     const svg = $('quadSvg');
     svg.innerHTML = '';
-    // Clean exact tangent quadrilateral around circle (280,135,r=72)
-    // Top y=63, Bottom y=207; Left vertical-ish & Right slanted
-    const cx = 280, cy = 135, R = 72;
-    const A = [170, 207], B = [378, 207], C = [398, 63], D = [208, 63];
-    // Approximate touch points projected cleanly onto circle for visual accuracy
-    const projOnSide = (p1, p2) => {
-      const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
-      const t = ((cx - p1[0]) * dx + (cy - p1[1]) * dy) / (dx * dx + dy * dy);
-      return [p1[0] + t * dx, p1[1] + t * dy];
+    // Construct exact tangent lines from 4 contact angles so every side
+    // physically kisses the circle (0 gap) and all 4 corner pairs are equal!
+    const cx = 280, cy = 138, R = 70;
+    const deg = d => d * Math.PI / 180;
+    const tP = deg(90), tQ = deg(-8), tR = deg(-96), tS = deg(160);
+    const onCircle = t => [cx + R * Math.cos(t), cy + R * Math.sin(t)];
+    const hitTangents = (a, b) => {
+      const a1 = Math.cos(a), b1 = Math.sin(a), a2 = Math.cos(b), b2 = Math.sin(b);
+      const det = a1 * b2 - a2 * b1;
+      return [cx + R * (b2 - b1) / det, cy + R * (a1 - a2) / det];
     };
-    const P = projOnSide(A, B), Q = projOnSide(B, C), Rpt = projOnSide(C, D), S = projOnSide(D, A);
+    const P = onCircle(tP), Q = onCircle(tQ), Rpt = onCircle(tR), S = onCircle(tS);
+    const A = hitTangents(tS, tP), B = hitTangents(tP, tQ), C = hitTangents(tQ, tR), D = hitTangents(tR, tS);
 
-    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'rgba(56,217,255,.07)', stroke: 'rgba(169,190,216,.45)', 'stroke-width': 2 }));
-    const seg = (p, q, col) => svg.appendChild(svgEl('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'rgba(56,217,255,.07)', stroke: 'rgba(169,190,216,.55)', 'stroke-width': 2.2 }));
+    // Subtle center dot O
+    svg.appendChild(svgEl('circle', { cx, cy, r: 3.5, fill: 'rgba(169,190,216,.7)' }));
+    svg.appendChild(svgEl('text', { x: cx, y: cy + 16, fill: 'rgba(169,190,216,.7)', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' }, 'O'));
+
+    const seg = (p, q, col) => svg.appendChild(svgEl('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': 4.8, 'stroke-linecap': 'round' }));
     // Blue pair: AP = AS
     seg(A, P, '#38d9ff'); seg(A, S, '#38d9ff');
     // Amber pair: BP = BQ
@@ -585,14 +591,14 @@
       svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 4.5, fill: col, stroke: '#060b16', 'stroke-width': 1.5 }));
       svg.appendChild(svgEl('text', { x: p[0] + ox, y: p[1] + oy, fill: col, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, txt));
     };
-    dotLbl(A, 'A', -14, 16, '#38d9ff');
-    dotLbl(B, 'B', 14, 16, '#ffc642');
-    dotLbl(C, 'C', 14, -8, '#34d399');
-    dotLbl(D, 'D', -14, -8, '#fb7185');
+    dotLbl(A, 'A', -15, 16, '#38d9ff');
+    dotLbl(B, 'B', 15, 16, '#ffc642');
+    dotLbl(C, 'C', 15, -10, '#34d399');
+    dotLbl(D, 'D', -16, -10, '#fb7185');
     dotLbl(P, 'P', 0, 22);
     dotLbl(Q, 'Q', 18, 4);
-    dotLbl(Rpt, 'R', 0, -12);
-    dotLbl(S, 'S', -18, 4);
+    dotLbl(Rpt, 'R', 0, -13);
+    dotLbl(S, 'S', -19, 2);
   }
 
   // ---------- Stage 03 Discover Steppers ----------
