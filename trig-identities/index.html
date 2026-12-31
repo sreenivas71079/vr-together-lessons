@@ -358,13 +358,14 @@
     <div class="btn-row" id="orderPicker">
       <button type="button" data-order="csc" class="active-tab">(csc &minus; cot)&sup2;</button>
       <button type="button" data-order="sqrt">&radic;[(1+sin)/(1&minus;sin)]</button>
-      <button type="button" data-order="frac">2 sec A Proof</button>
+      <button type="button" data-order="frac">cos/(1+sin) + (1+sin)/cos</button>
     </div>
     <div class="btn-row">
       <button type="button" id="randomOrderBtn" class="primary">Random Challenge</button>
       <button type="button" id="hintOrderBtn">Show Hint</button>
       <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
     </div>
+    <div class="story-box" id="orderGoal" aria-live="polite" style="font-family:var(--mono);font-size:13.5px"></div>
     <h3>Your Proof so far:</h3>
     <div class="order-slots" id="orderSlots"></div>
     <h3>Tap the NEXT logical step:</h3>
@@ -575,6 +576,8 @@
   const ORDER_SETS = {
     csc: {
       label: '(csc − cot)²',
+      lhs: '(csc θ − cot θ)²',
+      rhs: '(1 − cos θ) / (1 + cos θ)',
       steps: [
         'Rewrite in sin & cos: (1/sin θ − cos θ/sin θ)².',
         'Combine over common denominator: (1 − cos θ)² / sin²θ.',
@@ -592,6 +595,8 @@
     },
     sqrt: {
       label: '√[(1+sin)/(1−sin)]',
+      lhs: '√[(1 + sin A) / (1 − sin A)]',
+      rhs: 'sec A + tan A',
       steps: [
         'Multiply top & bottom inside √ by (1 + sin A).',
         'Simplify: √[(1 + sin A)² / (1 − sin²A)].',
@@ -608,7 +613,9 @@
       ]
     },
     frac: {
-      label: '2 sec A Proof',
+      label: 'cos/(1+sin) + (1+sin)/cos',
+      lhs: 'cos A / (1 + sin A) + (1 + sin A) / cos A',
+      rhs: '2 sec A',
       steps: [
         'Take common denominator: [cos²A + (1 + sin A)²] / [cos A(1 + sin A)].',
         'Expand top: cos²A + 1 + 2 sin A + sin²A.',
@@ -651,8 +658,10 @@
   }
   function startOrder(key){
     orderKey = key; orderPicked = []; hintedIdx = -1;
-    orderShuffled = shuffle(ORDER_SETS[key].steps);
-    $('orderHeading').textContent = `Build Proof: ${ORDER_SETS[key].label} in order!`;
+    const set = ORDER_SETS[key];
+    orderShuffled = shuffle(set.steps);
+    $('orderHeading').textContent = `Build Proof: ${set.label} in order!`;
+    $('orderGoal').innerHTML = `<strong>Start (LHS):</strong> ${set.lhs}<br><strong>Prove (RHS):</strong> ${set.rhs}`;
     $('orderFb').className = 'fb';
     renderOrder();
   }
