@@ -1,6 +1,46 @@
 # V R TOGETHER — Interactive Math Lessons
 
-Public static lesson site powered by **V R TOGETHER** (companion to [youtube.com/@VRTOGETHER-VRSS](https://www.youtube.com/@VRTOGETHER-VRSS)).
+Public static lesson hub powered by **V R TOGETHER** (companion to [youtube.com/@VRTOGETHER-VRSS](https://www.youtube.com/@VRTOGETHER-VRSS)), built to help **Andhra Pradesh SSC (Class 10)** students discover mathematics visually on any phone — fast, free, and zero external dependencies.
 
-## Live Lessons
-- **Quadratic Equations & Discriminant:** `quadratic/index.html`
+**Target:** All 14 AP SSC 10th Maths chapters + quick revision tools ready **on or before February 28, 2027** (ahead of the **March 23, 2027** Mathematics Public Exam; exams run March 15–31, 2027).
+
+## Pedagogy & Design Standards
+Every interactive lesson follows:
+**`01 Predict` → `02 Explore` → `03 Discover` → `04 Understand` → `05 Own`**
+- Unified dark-navy, high-contrast theme (`#060b16` / `#0e1b31` / `#38d9ff` / `#ffc642` / `#34d399` / `#fb7185`)
+- Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
+- Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
+
+## Live Interactive Lessons (5 of 14 Chapters Live)
+- **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
+- **Ch 03 (Core) — Linear Graphs: 3 Points & Elevator Rule (`EP 03`):** [`linear-graph/index.html`](linear-graph/index.html)
+- **Ch 14 — Probability (`EP 05`):** [`probability/index.html`](probability/index.html)
+- **Ch 13 — Statistics (`EP 06`):** [`statistics/index.html`](statistics/index.html)
+- **Ch 07 — Coordinate Geometry (`EP 07`):** [`coordinate-geometry/index.html`](coordinate-geometry/index.html)
+
+## AP SSC 2026–27 Sprint Roadmap (14 Chapters)
+| Wave | Ch | Chapter | Ref. Weightage* | Path | Status |
+| --- | --- | --- | --- | --- | --- |
+| Live | 3 | Pair of Linear Equations in Two Variables | 1+2+8 = 11m | `linear-graph/` | Core Live (expand pairs) |
+| Live | 4 | Quadratic Equations | 1+2+4 = 7m | `quadratic/` | Live |
+| Live | 14 | Probability | 1+4+8 = 13m | `probability/` | Live |
+| Live | 13 | Statistics | 4+8 = 12m | `statistics/` | Live |
+| Live | 7 | Coordinate Geometry | 2+8 = 10m | `coordinate-geometry/` | Live |
+| Wave 1 | 1 | Real Numbers | 1+8 = 9m | `real-numbers/` | Planned (Jan 18–20) |
+| Wave 2 | 2 | Polynomials | 1+2+4 = 7m | `polynomials/` | Planned (Jan 21–24) |
+| Wave 2 | 8 | Introduction to Trigonometry | 1+2+4 = 7m | `trigonometry/` | Planned (Jan 28–31) |
+| Wave 2 | 10 | Circles | 1+2+4 = 7m | `circles/` | Planned (Feb 1–5) |
+| Wave 3 | 5 | Arithmetic Progressions | 1+4+(8) = 5+(8)m | `arithmetic-progressions/` | Coming Soon (Feb 6–8) |
+| Wave 3 | 12 | Surface Areas and Volumes | 1+4+(8) = 5+(8)m | `surface-areas-volumes/` | Planned (Feb 9–11) |
+| Wave 3 | 6 | Triangles | 1+2+(8) = 3+(8)m | `triangles/` | Planned (Feb 12–14) |
+| Wave 3 | 9 | Applications of Trigonometry | 1+2+(8) = 3+(8)m | `heights-and-distances/` | Coming Soon (Feb 15–17) |
+| Wave 3 | 11 | Areas Related to Circles | 1+(8) = 1+(8)m | `areas-related-to-circles/` | Planned (Feb 18–20) |
+| Wave 4 | — | Formula Sheet, 1m/2m Drill & Model Papers | Revision | `formulas/` | Planned (Feb 21–28) |
+
+*\*Reference blueprint weightage; `(8)` indicates an internal-choice 8-mark alternative in Section IV. Always confirm final figures against the official BSEAP 2027 blueprint PDF.*
+
+## Local Preview
+```bash
+python3 -m http.server 8000
+```
+Open `http://localhost:8000` in your browser.

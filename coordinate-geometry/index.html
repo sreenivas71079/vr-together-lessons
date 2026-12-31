@@ -1,0 +1,2534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<title>Coordinate Geometry Lab — V R TOGETHER (AP SSC 10th Maths Ch 07)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpath d='M12 52V12M12 52H52' stroke='%2338d9ff' stroke-width='3.5' stroke-linecap='round' opacity='.55'/%3E%3Cline x1='18' y1='46' x2='48' y2='18' stroke='%2338d9ff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='46' r='5' fill='%23ffc642'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23ffc642'/%3E%3Ccircle cx='33' cy='32' r='4.5' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #060b16;
+    --card: #0e1b31;
+    --card2: #091324;
+    --line: rgba(56, 217, 255, .28);
+    --cyan: #38d9ff;
+    --amber: #ffc642;
+    --green: #34d399;
+    --coral: #fb7185;
+    --text: #f4f8ff;
+    --muted: #a9bed8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 22% 8%, #152b4f 0%, #060b16 58%);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  button, input, select {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px 56px;
+  }
+  /* Topbar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(14, 27, 49, .85);
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .back-link:hover, .back-link:focus-visible {
+    border-color: var(--cyan);
+    background: rgba(56, 217, 255, .12);
+    outline: none;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 198, 66, .58);
+    background: rgba(255, 198, 66, .1);
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  /* Hero */
+  .hero {
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 5vw, 40px);
+    line-height: 1.14;
+    letter-spacing: -.02em;
+  }
+  .subtitle {
+    margin: 0 0 8px;
+    color: var(--cyan);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .disclaimer {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .color-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .ck-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(9, 19, 36, .9);
+    border: 1px solid rgba(255, 255, 255, .12);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .stage-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(14, 27, 49, .8);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .stage-nav a:hover, .stage-nav a:focus-visible {
+    border-color: var(--amber);
+    color: var(--amber);
+    outline: none;
+  }
+  /* Stage Cards */
+  .stage {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  }
+  @media (min-width: 640px) {
+    .wrap { padding: 22px 22px 64px; }
+    .stage { padding: 24px; }
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stage-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .stage-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 217, 255, .1);
+    border: 1px solid var(--line);
+    color: var(--cyan);
+  }
+  .stage h2 {
+    margin: 0 0 8px;
+    font-size: clamp(19px, 3.6vw, 24px);
+    line-height: 1.25;
+  }
+  .stage-lead {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .btn:hover, .btn:focus-visible {
+    border-color: var(--cyan);
+    background: rgba(56, 217, 255, .12);
+    outline: 2px solid transparent;
+  }
+  .btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--cyan);
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary {
+    background: var(--cyan);
+    color: #05101f;
+    border-color: var(--cyan);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible {
+    background: #61e3ff;
+    border-color: #61e3ff;
+    color: #05101f;
+  }
+  .btn-amber {
+    background: var(--amber);
+    color: #161002;
+    border-color: var(--amber);
+  }
+  .btn-amber:hover, .btn-amber:focus-visible {
+    background: #ffd46a;
+    border-color: #ffd46a;
+    color: #161002;
+  }
+  .btn-green {
+    background: rgba(52, 211, 153, .14);
+    border-color: rgba(52, 211, 153, .6);
+    color: var(--green);
+  }
+  .btn-green.active, .btn-green[aria-pressed="true"] {
+    background: var(--green);
+    color: #041811;
+    border-color: var(--green);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: rgba(169, 190, 216, .28);
+  }
+  .btn-ghost:hover {
+    color: var(--text);
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, .05);
+  }
+  /* Choice Cards (Predict & Traps) */
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 640px) {
+    .choices.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choices.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .choice-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 217, 255, .3);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+    line-height: 1.35;
+  }
+  .choice-btn:hover, .choice-btn:focus-visible {
+    border-color: var(--amber);
+    background: rgba(255, 198, 66, .08);
+    outline: none;
+  }
+  .choice-btn.correct {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, .16);
+    color: #eafff6;
+  }
+  .choice-btn.wrong {
+    border-color: var(--coral);
+    background: rgba(251, 113, 133, .16);
+    color: #fff1f3;
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok {
+    background: rgba(52, 211, 153, .12);
+    border-color: rgba(52, 211, 153, .45);
+    color: #eafff6;
+  }
+  .feedback.warn {
+    background: rgba(251, 113, 133, .12);
+    border-color: rgba(251, 113, 133, .48);
+    color: #fff1f3;
+  }
+  .feedback.info {
+    background: rgba(56, 217, 255, .1);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  /* Predict mini grid */
+  .predict-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .predict-grid { grid-template-columns: 1.2fr 0.8fr; }
+  }
+  .svg-frame {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, .24);
+    border-radius: 16px;
+    padding: 8px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .svg-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Presets */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 198, 66, .35);
+    background: rgba(255, 198, 66, .06);
+    color: var(--amber);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .preset-btn:hover, .preset-btn:focus-visible {
+    background: rgba(255, 198, 66, .16);
+    border-color: var(--amber);
+    outline: none;
+  }
+  .preset-btn.active {
+    background: var(--amber);
+    color: #161002;
+    border-color: var(--amber);
+  }
+  /* Editable Inputs */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 680px) {
+    .controls-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .ctrl-group {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, .2);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .ctrl-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  .ctrl-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .field label {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, .32);
+    background: #060e1c;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(56, 217, 255, .25);
+  }
+  .input-note {
+    font-size: 12.5px;
+    color: var(--coral);
+    margin: -6px 0 10px;
+    min-height: 18px;
+  }
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    flex: 1 1 120px;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+  .tab-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+  .tab-btn[aria-selected="true"] {
+    background: rgba(56, 217, 255, .16);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .tab-btn[data-tab="section"][aria-selected="true"] {
+    background: rgba(255, 198, 66, .16);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .tab-btn[data-tab="midpoint"][aria-selected="true"] {
+    background: rgba(52, 211, 153, .16);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mode-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  /* Summary Strip */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (min-width: 600px) {
+    .summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sum-tile {
+    background: var(--card2);
+    border-radius: 14px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-left: 4px solid var(--cyan);
+  }
+  .sum-tile.green { border-left-color: var(--green); }
+  .sum-tile.amber { border-left-color: var(--amber); }
+  .sum-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .sum-val {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 3px;
+    word-break: break-word;
+  }
+  .sum-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  /* Formula Card */
+  .formula-card {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .formula-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .formula-line {
+    font-size: 14.5px;
+    margin: 5px 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .formula-result {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(56, 217, 255, .1);
+    border: 1px solid rgba(56, 217, 255, .35);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .formula-result.amber {
+    background: rgba(255, 198, 66, .1);
+    border-color: rgba(255, 198, 66, .45);
+  }
+  .formula-result.green {
+    background: rgba(52, 211, 153, .1);
+    border-color: rgba(52, 211, 153, .45);
+  }
+  /* Criss-cross + Trap Compare */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 640px) {
+    .compare-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .cmp-box {
+    border-radius: 12px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 198, 66, .45);
+    background: rgba(255, 198, 66, .08);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .cmp-box.trap {
+    border-color: rgba(251, 113, 133, .55);
+    background: rgba(251, 113, 133, .09);
+  }
+  .cmp-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .cmp-box .cmp-badge { background: rgba(255, 198, 66, .22); color: var(--amber); }
+  .cmp-box.trap .cmp-badge { background: rgba(251, 113, 133, .22); color: var(--coral); }
+  /* Table wrapper for zero overflow at 390px */
+  .table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 217, 255, .2);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 440px;
+    background: var(--card2);
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 11px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    vertical-align: top;
+  }
+  th {
+    background: rgba(56, 217, 255, .08);
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  tr:last-child td { border-bottom: none; }
+  /* Collapsible Bonus Lab */
+  details.bonus-box {
+    margin-top: 12px;
+    background: var(--card2);
+    border: 1px dashed rgba(56, 217, 255, .36);
+    border-radius: 14px;
+    padding: 4px 14px;
+  }
+  details.bonus-box summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    list-style: none;
+    gap: 10px;
+  }
+  details.bonus-box summary::-webkit-details-marker { display: none; }
+  details.bonus-box summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+  details.bonus-box[open] summary::after { content: "−"; }
+  .bonus-body {
+    padding: 4px 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  @media (min-width: 640px) {
+    .bonus-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .mini-card {
+    background: #060e1c;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 11px;
+    padding: 10px 12px;
+    color: var(--text);
+  }
+  .c-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+    margin: 8px 0;
+  }
+  .c-inputs .field { width: 84px; }
+  /* Discover 8-Mark Template */
+  .problem-box {
+    background: var(--card2);
+    border-left: 4px solid var(--amber);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .discover-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-card {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, .22);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: none;
+    animation: fadeIn .22s ease;
+  }
+  .step-card.revealed { display: block; }
+  .step-card.final {
+    border-color: rgba(52, 211, 153, .6);
+    background: rgba(52, 211, 153, .08);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-card { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+  .step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .mark-chip {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 217, 255, .14);
+    border: 1px solid var(--line);
+    color: var(--cyan);
+  }
+  .step-body {
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .step-empty {
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--card2);
+    border: 1px dashed rgba(56, 217, 255, .28);
+    border-radius: 14px;
+    font-size: 14px;
+  }
+  .final-box {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--green);
+    background: rgba(52, 211, 153, .14);
+    color: #eafff6;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  /* Traps */
+  .trap-card {
+    background: var(--card2);
+    border: 1px solid rgba(251, 113, 133, .28);
+    border-radius: 15px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .trap-card:last-child { margin-bottom: 0; }
+  .trap-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--coral);
+    margin-bottom: 4px;
+  }
+  .trap-q {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  /* Own It Quiz */
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .quiz-item {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, .22);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 11px;
+  }
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .quiz-head label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .quiz-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .quiz-input-row input {
+    width: 140px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, .36);
+    background: #060e1c;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .quiz-input-row input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(56, 217, 255, .25);
+  }
+  .quiz-unit {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .quiz-score {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    display: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: rgba(56, 217, 255, .1);
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score.perfect {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, .14);
+    color: #eafff6;
+  }
+  .q-fb {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    display: none;
+  }
+  .q-fb.show { display: block; }
+  .q-fb.ok { color: var(--green); }
+  .q-fb.bad { color: var(--coral); }
+  /* Utility color helpers */
+  .c-cyan { color: var(--cyan); }
+  .c-amber { color: var(--amber); }
+  .c-green { color: var(--green); }
+  .c-coral { color: var(--coral); }
+  .c-muted { color: var(--muted); }
+  /* Footer */
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  footer a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  footer a:hover, footer a:focus-visible {
+    color: var(--amber);
+    text-decoration: underline;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <a class="back-link" href="../" aria-label="Back to All Interactive Lessons">&larr; All Interactive Lessons</a>
+      <span class="brand-badge">V R TOGETHER &bull; CH 07</span>
+    </div>
+    <div class="hero">
+      <h1>Coordinate Geometry Lab &mdash; Distance, Midpoint &amp; Section</h1>
+      <p class="subtitle">AP SSC 10th Maths (Ref: 10 marks &mdash; 2 + 8) &bull; Predict &rarr; Explore &rarr; Discover &rarr; Understand &rarr; Own</p>
+      <p class="disclaimer">Note: 10 marks (2 + 8) is a reference blueprint figure &mdash; verify final weights against the official BSEAP 2027 blueprint PDF. Covers the rationalized 2026&ndash;27 syllabus (Distance, Midpoint, Section, Trisection, Equidistant Axis Points &amp; Collinearity/Shape checks).</p>
+      <div class="color-key" aria-label="Color key matched to Episode 07 video">
+        <span class="ck-pill"><span class="dot" style="background:var(--cyan)"></span>Distance AB</span>
+        <span class="ck-pill"><span class="dot" style="background:var(--green)"></span>Midpoint M &amp; &Delta;x, &Delta;y legs</span>
+        <span class="ck-pill"><span class="dot" style="background:var(--amber)"></span>Section P (m&#8321; amber : m&#8322; cyan) &amp; A, B</span>
+        <span class="ck-pill"><span class="dot" style="background:var(--coral)"></span>Exam Traps</span>
+      </div>
+      <nav class="stage-nav" aria-label="Lesson stages">
+        <a href="#predict">01 Predict</a>
+        <a href="#explore">02 Explore</a>
+        <a href="#discover">03 Discover</a>
+        <a href="#understand">04 Understand</a>
+        <a href="#own">05 Own</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / PREDICT -->
+    <section class="stage" id="predict" aria-labelledby="predict-title">
+      <div class="stage-head">
+        <span class="stage-kicker">01 / Predict</span>
+        <span class="stage-tag">No Formula Yet!</span>
+      </div>
+      <h2 id="predict-title">Before touching any formula, trust your eyes!</h2>
+      <div class="predict-grid">
+        <div>
+          <p class="stage-lead" style="color:var(--text);font-size:15.5px;margin-bottom:8px;">
+            <strong>A = (1, 1)</strong> and <strong>B = (4, 5)</strong>. Without using any formula yet, how long is the straight segment <strong class="c-cyan">AB</strong>?
+          </p>
+          <p class="c-muted" style="font-size:13px;margin:0 0 8px;"><em>Vasishta Sir asks:</em> &ldquo;Count how many squares right, then how many squares up. Is the straight shortcut shorter than walking the corner?&rdquo;</p>
+          <div class="choices" role="group" aria-label="Prediction options">
+            <button type="button" class="choice-btn" data-predict="7">7 units (3 + 4)</button>
+            <button type="button" class="choice-btn" data-predict="5">5 units (right-triangle hypotenuse!)</button>
+            <button type="button" class="choice-btn" data-predict="12">12 units</button>
+          </div>
+          <div class="feedback" id="predict-fb" role="status" aria-live="polite"></div>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 260 220" role="img" aria-label="Preview grid showing points A(1,1) and B(4,5) with a right triangle path">
+            <defs>
+              <pattern id="miniGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(169,190,216,.14)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="28" y="16" width="192" height="160" fill="url(#miniGrid)"/>
+            <!-- axes -->
+            <line x1="28" y1="176" x2="232" y2="176" stroke="rgba(169,190,216,.55)" stroke-width="1.5"/>
+            <line x1="28" y1="176" x2="28" y2="12" stroke="rgba(169,190,216,.55)" stroke-width="1.5"/>
+            <!-- dx, dy dashed preview -->
+            <line x1="60" y1="144" x2="156" y2="144" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <line x1="156" y1="144" x2="156" y2="16" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <path d="M 144 144 L 144 132 L 156 132" fill="none" stroke="#34d399" stroke-width="2"/>
+            <!-- AB line -->
+            <line x1="60" y1="144" x2="156" y2="16" stroke="#38d9ff" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- question pill -->
+            <rect x="78" y="64" width="44" height="24" rx="8" fill="#060b16" stroke="#38d9ff" stroke-width="1.5"/>
+            <text x="100" y="81" text-anchor="middle" fill="#38d9ff" font-size="13" font-weight="800">AB=?</text>
+            <!-- leg labels -->
+            <text x="108" y="161" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">&Delta;x = 3</text>
+            <text x="192" y="84" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">&Delta;y = 4</text>
+            <!-- points -->
+            <circle cx="60" cy="144" r="6" fill="#ffc642" stroke="#060b16" stroke-width="2"/>
+            <circle cx="156" cy="16" r="6" fill="#ffc642" stroke="#060b16" stroke-width="2"/>
+            <rect x="36" y="152" width="48" height="19" rx="5" fill="#060b16" fill-opacity=".9"/>
+            <text x="60" y="166" text-anchor="middle" fill="#ffc642" font-size="11.5" font-weight="700">A(1,1)</text>
+            <rect x="166" y="9" width="50" height="19" rx="5" fill="#060b16" fill-opacity=".9"/>
+            <text x="191" y="23" text-anchor="middle" fill="#ffc642" font-size="11.5" font-weight="700">B(4,5)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / EXPLORE -->
+    <section class="stage" id="explore" aria-labelledby="explore-title">
+      <div class="stage-head">
+        <span class="stage-kicker">02 / Explore</span>
+        <span class="stage-tag">Live Editable Grid</span>
+      </div>
+      <h2 id="explore-title">Interactive Coordinate Grid &mdash; Solve Any Textbook Problem</h2>
+      <p class="stage-lead">Edit <strong>A</strong>, <strong>B</strong>, or ratio <strong>m&#8321; : m&#8322;</strong> &mdash; or tap an AP SSC preset below. Switch tabs with clicks or <span class="mono">&larr;</span> / <span class="mono">&rarr;</span> arrow keys.</p>
+
+      <div class="preset-row" role="group" aria-label="AP SSC presets">
+        <button type="button" class="preset-btn active" data-preset="tri345">3-4-5 Triangle</button>
+        <button type="button" class="preset-btn" data-preset="trisect">Trisection (1:2)</button>
+        <button type="button" class="preset-btn" data-preset="ratio23">Ratio Split (2:3)</button>
+        <button type="button" class="preset-btn" data-preset="origin">Origin Distance</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span class="dot" style="background:var(--amber)"></span>Point A (x&#8321;, y&#8321;)</div>
+          <div class="ctrl-pair">
+            <div class="field">
+              <label for="in-x1">x&#8321; (&minus;10 to 10)</label>
+              <input id="in-x1" type="number" step="0.5" min="-10" max="10" value="1" inputmode="text">
+            </div>
+            <div class="field">
+              <label for="in-y1">y&#8321; (&minus;10 to 10)</label>
+              <input id="in-y1" type="number" step="0.5" min="-10" max="10" value="1" inputmode="text">
+            </div>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span class="dot" style="background:var(--amber)"></span>Point B (x&#8322;, y&#8322;)</div>
+          <div class="ctrl-pair">
+            <div class="field">
+              <label for="in-x2">x&#8322; (&minus;10 to 10)</label>
+              <input id="in-x2" type="number" step="0.5" min="-10" max="10" value="4" inputmode="text">
+            </div>
+            <div class="field">
+              <label for="in-y2">y&#8322; (&minus;10 to 10)</label>
+              <input id="in-y2" type="number" step="0.5" min="-10" max="10" value="5" inputmode="text">
+            </div>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span class="dot" style="background:var(--amber)"></span>Ratio m&#8321; : m&#8322;</div>
+          <div class="ctrl-pair">
+            <div class="field">
+              <label for="in-m1">m&#8321; (1 to 10)</label>
+              <input id="in-m1" type="number" step="1" min="1" max="10" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="in-m2">m&#8322; (1 to 10)</label>
+              <input id="in-m2" type="number" step="1" min="1" max="10" value="1" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="input-note" id="input-note" role="status" aria-live="polite"></div>
+
+      <div class="tabs" role="tablist" aria-label="Coordinate geometry modes">
+        <button type="button" class="tab-btn" role="tab" id="tab-distance" data-tab="distance" aria-selected="true" aria-controls="panel-live">Distance</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-section" data-tab="section" aria-selected="false" aria-controls="panel-live" tabindex="-1">Section (m&#8321;:m&#8322;)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-midpoint" data-tab="midpoint" aria-selected="false" aria-controls="panel-live" tabindex="-1">Midpoint &amp; Trisection</button>
+      </div>
+
+      <div id="panel-live" role="tabpanel" aria-labelledby="tab-distance">
+        <div class="mode-bar">
+          <p class="mode-note" id="mode-note"></p>
+          <button type="button" class="btn btn-green" id="btn-trisect-toggle" aria-pressed="false" style="display:none;">Show Trisection (1:2 &amp; 2:1)</button>
+        </div>
+
+        <div class="svg-frame">
+          <svg id="coord-svg" viewBox="0 0 560 400" role="img" aria-label="Interactive coordinate plane"></svg>
+        </div>
+
+        <!-- Always-visible compact summary strip -->
+        <div class="summary-strip" aria-label="Live summary values">
+          <div class="sum-tile">
+            <div class="sum-label">Distance AB</div>
+            <div class="sum-val c-cyan mono" id="sum-dist">5 units</div>
+            <div class="sum-sub" id="sum-dist-sub">&Delta;x = 3, &Delta;y = 4</div>
+          </div>
+          <div class="sum-tile green">
+            <div class="sum-label">Midpoint M (1:1)</div>
+            <div class="sum-val c-green mono" id="sum-mid">(2.5, 3)</div>
+            <div class="sum-sub" id="sum-mid-sub">Exact: (5/2, 3)</div>
+          </div>
+          <div class="sum-tile amber">
+            <div class="sum-label" id="sum-sec-label">Section P (1:1)</div>
+            <div class="sum-val c-amber mono" id="sum-sec">(2.5, 3)</div>
+            <div class="sum-sub" id="sum-sec-sub">Criss-cross m&#8321;x&#8322; + m&#8322;x&#8321;</div>
+          </div>
+        </div>
+
+        <!-- Live Formula Card -->
+        <div class="formula-card" id="formula-card"></div>
+
+        <!-- Bonus Quick Checks (Equidistant Axis + Collinearity) -->
+        <details class="bonus-box">
+          <summary>Bonus AP SSC Checks: Equidistant Axis Points &amp; 3-Point Collinearity</summary>
+          <div class="bonus-body">
+            <div class="bonus-grid">
+              <div class="mini-card">
+                <strong class="c-cyan">Point on x-axis equidistant from A &amp; B</strong>
+                <div id="eq-x" class="mono" style="margin-top:4px;font-size:13.5px;"></div>
+              </div>
+              <div class="mini-card">
+                <strong class="c-cyan">Point on y-axis equidistant from A &amp; B</strong>
+                <div id="eq-y" class="mono" style="margin-top:4px;font-size:13.5px;"></div>
+              </div>
+            </div>
+            <div class="mini-card" style="margin-top:10px;">
+              <strong class="c-amber">Collinearity &amp; Triangle Shape Check (add Point C)</strong>
+              <p class="c-muted" style="margin:4px 0 6px;font-size:12.5px;">Checked by formula (not plotted) &mdash; uses only distances (AB, BC, AC) and alignment, no removed area formula.</p>
+              <div class="c-inputs">
+                <div class="field">
+                  <label for="in-x3">x&#8323;</label>
+                  <input id="in-x3" type="number" step="0.5" min="-10" max="10" value="7" inputmode="text">
+                </div>
+                <div class="field">
+                  <label for="in-y3">y&#8323;</label>
+                  <input id="in-y3" type="number" step="0.5" min="-10" max="10" value="9" inputmode="text">
+                </div>
+                <div id="shape-out" style="flex:1 1 200px;font-size:13px;line-height:1.45;"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 03 / DISCOVER -->
+    <section class="stage" id="discover" aria-labelledby="discover-title">
+      <div class="stage-head">
+        <span class="stage-kicker">03 / Discover</span>
+        <span class="stage-tag">8-Mark Board Template</span>
+      </div>
+      <h2 id="discover-title">Master the Classic AP SSC 8-Mark Trisection Proof</h2>
+      <div class="problem-box">
+        <strong>Board Problem:</strong> Find the coordinates of the points of trisection of the line segment joining <strong>A(4, &minus;1)</strong> and <strong>B(&minus;2, &minus;3)</strong>.
+      </div>
+
+      <!-- Inline SVG segment bar A - P - Q - B -->
+      <div class="svg-frame" style="margin-bottom:10px;">
+        <svg id="trisect-bar-svg" viewBox="0 0 560 120" role="img" aria-label="Line segment AB split into three equal parts by points P and Q">
+          <!-- Ratio arcs -->
+          <path d="M 62 42 Q 134 10 206 42" fill="none" stroke="#ffc642" stroke-width="2" opacity=".9"/>
+          <text x="134" y="21" text-anchor="middle" fill="#ffc642" font-size="11.5" font-weight="800">P &rarr; 1 part</text>
+          <path d="M 206 42 Q 350 4 494 42" fill="none" stroke="#38d9ff" stroke-width="2" opacity=".85"/>
+          <text x="350" y="18" text-anchor="middle" fill="#38d9ff" font-size="11.5" font-weight="800">2 parts (so P uses 1 : 2)</text>
+          <!-- Main bar -->
+          <line x1="62" y1="62" x2="206" y2="62" stroke="#38d9ff" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="206" y1="62" x2="350" y2="62" stroke="#34d399" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="350" y1="62" x2="494" y2="62" stroke="#38d9ff" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Equal ticks -->
+          <line x1="134" y1="54" x2="134" y2="70" stroke="#f4f8ff" stroke-width="2.2"/>
+          <line x1="278" y1="54" x2="278" y2="70" stroke="#f4f8ff" stroke-width="2.2"/>
+          <line x1="422" y1="54" x2="422" y2="70" stroke="#f4f8ff" stroke-width="2.2"/>
+          <!-- Bottom Q arcs -->
+          <path d="M 62 78 Q 206 108 350 78" fill="none" stroke="#ffc642" stroke-width="2" stroke-dasharray="5 3" opacity=".85"/>
+          <text x="206" y="108" text-anchor="middle" fill="#ffc642" font-size="11.5" font-weight="700">Q &rarr; 2 parts before, 1 after (2 : 1)</text>
+          <path d="M 350 78 Q 422 100 494 78" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" opacity=".85"/>
+          <text x="422" y="108" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">1 part</text>
+          <!-- Dots -->
+          <circle cx="62" cy="62" r="7" fill="#ffc642" stroke="#060b16" stroke-width="2.5"/>
+          <circle cx="206" cy="62" r="7" fill="#ffc642" stroke="#060b16" stroke-width="2.5"/>
+          <circle cx="350" cy="62" r="7" fill="#34d399" stroke="#060b16" stroke-width="2.5"/>
+          <circle cx="494" cy="62" r="7" fill="#ffc642" stroke="#060b16" stroke-width="2.5"/>
+          <!-- Labels -->
+          <text x="62" y="88" text-anchor="middle" fill="#ffc642" font-size="12" font-weight="800">A(4, &minus;1)</text>
+          <text x="206" y="51" text-anchor="middle" fill="#ffc642" font-size="12" font-weight="800" id="bar-p-label">P</text>
+          <text x="350" y="51" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800" id="bar-q-label">Q</text>
+          <text x="494" y="88" text-anchor="middle" fill="#ffc642" font-size="12" font-weight="800">B(&minus;2, &minus;3)</text>
+        </svg>
+      </div>
+
+      <div class="discover-controls">
+        <button type="button" class="btn btn-primary" id="btn-teach">Teach Me (Step 1 / 6)</button>
+        <button type="button" class="btn btn-amber" id="btn-solve-all">Solve Fully</button>
+        <button type="button" class="btn btn-ghost" id="btn-discover-reset">Reset</button>
+      </div>
+
+      <div class="step-empty" id="step-empty">Tap <strong>Teach Me</strong> to walk through all 6 board-exam steps one by one, or <strong>Solve Fully</strong> to inspect the complete 8-mark solution.</div>
+
+      <div class="steps-list" id="steps-list">
+        <div class="step-card" data-step="1">
+          <div class="step-top">
+            <span class="step-num">Step 1 &bull; Define Trisection Points</span>
+            <span class="mark-chip">1 Mark</span>
+          </div>
+          <div class="step-body">
+            Let <strong>P</strong> and <strong>Q</strong> be the two points dividing <strong>AB</strong> internally in <strong>3 equal parts</strong>:
+            <div class="mono c-cyan" style="margin-top:4px;">AP = PQ = QB = k &nbsp;(with k &gt; 0)</div>
+            Here <span class="mono">A(x&#8321;, y&#8321;) = (4, &minus;1)</span> and <span class="mono">B(x&#8322;, y&#8322;) = (&minus;2, &minus;3)</span>.
+          </div>
+        </div>
+
+        <div class="step-card" data-step="2">
+          <div class="step-top">
+            <span class="step-num">Step 2 &bull; Find the Exact Ratios</span>
+            <span class="mark-chip">1 Mark</span>
+          </div>
+          <div class="step-body">
+            &bull; For <strong>P</strong> (closer to A): <span class="mono">AP : PB = k : 2k = </span><strong class="c-amber">1 : 2</strong>.<br>
+            &bull; For <strong>Q</strong> (closer to B): <span class="mono">AQ : QB = 2k : k = </span><strong class="c-green">2 : 1</strong>.
+            <div class="c-muted" style="font-size:12.5px;margin-top:4px;"><em>Watch out!</em> Never write 1 : 3 &mdash; compare the parts <strong>before</strong> the point to the parts <strong>after</strong> it.</div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="3">
+          <div class="step-top">
+            <span class="step-num">Step 3 &bull; State Section Formula (Criss-Cross!)</span>
+            <span class="mark-chip">1 Mark</span>
+          </div>
+          <div class="step-body">
+            The point dividing <span class="mono">A(x&#8321;, y&#8321;)</span> and <span class="mono">B(x&#8322;, y&#8322;)</span> internally in ratio <span class="mono">m&#8321; : m&#8322;</span> is:
+            <div class="mono c-amber" style="margin-top:4px;font-weight:700;">P(x, y) = ( (m&#8321;x&#8322; + m&#8322;x&#8321;) / (m&#8321; + m&#8322;), &nbsp;(m&#8321;y&#8322; + m&#8322;y&#8321;) / (m&#8321; + m&#8322;) )</div>
+            <div class="c-muted" style="font-size:12.5px;margin-top:4px;">Memory hook: <strong>m&#8321;</strong> multiplies the <em>far</em> point <strong>B</strong>, and <strong>m&#8322;</strong> multiplies the <em>far</em> point <strong>A</strong>!</div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="4">
+          <div class="step-top">
+            <span class="step-num">Step 4 &bull; Substitute for P (1 : 2)</span>
+            <span class="mark-chip">2 Marks</span>
+          </div>
+          <div class="step-body">
+            Put <span class="mono">m&#8321; = 1, m&#8322; = 2</span> with <span class="mono">A(4, &minus;1)</span> and <span class="mono">B(&minus;2, &minus;3)</span>:
+            <div class="mono" style="margin-top:5px;">
+              x<sub>P</sub> = (1(&minus;2) + 2(4)) / (1 + 2) = (&minus;2 + 8) / 3 = 6 / 3 = <strong class="c-amber">2</strong><br>
+              y<sub>P</sub> = (1(&minus;3) + 2(&minus;1)) / (1 + 2) = (&minus;3 &minus; 2) / 3 = <strong class="c-amber">&minus;5/3</strong>
+            </div>
+            Therefore, <strong class="c-amber mono">P = (2, &minus;5/3)</strong>.
+          </div>
+        </div>
+
+        <div class="step-card" data-step="5">
+          <div class="step-top">
+            <span class="step-num">Step 5 &bull; Substitute for Q (2 : 1) + Midpoint Bonus Check</span>
+            <span class="mark-chip">2 Marks</span>
+          </div>
+          <div class="step-body">
+            Put <span class="mono">m&#8321; = 2, m&#8322; = 1</span> with <span class="mono">A(4, &minus;1)</span> and <span class="mono">B(&minus;2, &minus;3)</span>:
+            <div class="mono" style="margin-top:5px;">
+              x<sub>Q</sub> = (2(&minus;2) + 1(4)) / (2 + 1) = (&minus;4 + 4) / 3 = 0 / 3 = <strong class="c-green">0</strong><br>
+              y<sub>Q</sub> = (2(&minus;3) + 1(&minus;1)) / (2 + 1) = (&minus;6 &minus; 1) / 3 = <strong class="c-green">&minus;7/3</strong>
+            </div>
+            <div class="mini-card" style="margin-top:8px;border-color:rgba(52,211,153,.4);font-size:13px;">
+              <strong class="c-green">Midpoint Bonus Shortcut:</strong> Since <span class="mono">PQ = QB</span>, <strong>Q</strong> is the midpoint of <strong>PB</strong>!<br>
+              <span class="mono">((2 + (&minus;2))/2, (&minus;5/3 + (&minus;3))/2) = (0/2, (&minus;14/3)/2) = <strong>(0, &minus;7/3)</strong> &#10003;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card final" data-step="6">
+          <div class="step-top">
+            <span class="step-num">Step 6 &bull; Final Boxed Answer &amp; Sanity Check</span>
+            <span class="mark-chip" style="color:var(--green);border-color:var(--green);background:rgba(52,211,153,.14);">1 Mark</span>
+          </div>
+          <div class="step-body">
+            The required points of trisection of segment AB are:<br>
+            <div class="final-box mono">P(2, &minus;5/3) &nbsp;and&nbsp; Q(0, &minus;7/3)</div>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr><th>Segment</th><th>&Delta;x</th><th>&Delta;y</th><th>Exact Length</th><th>Decimal</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono c-cyan">AP</td><td class="mono">&minus;2</td><td class="mono">&minus;2/3</td><td class="mono">&radic;40 / 3 = (2&radic;10)/3</td><td class="mono">2.11 units</td></tr>
+                  <tr><td class="mono c-green">PQ</td><td class="mono">&minus;2</td><td class="mono">&minus;2/3</td><td class="mono">&radic;40 / 3 = (2&radic;10)/3</td><td class="mono">2.11 units</td></tr>
+                  <tr><td class="mono c-cyan">QB</td><td class="mono">&minus;2</td><td class="mono">&minus;2/3</td><td class="mono">&radic;40 / 3 = (2&radic;10)/3</td><td class="mono">2.11 units</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="c-green" style="font-size:13px;margin-top:6px;"><strong>Verified!</strong> All three segments equal <span class="mono">&radic;40 / 3 &approx; 2.11 units</span>, and <span class="mono">3 &times; &radic;40/3 = &radic;40 = AB</span>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / UNDERSTAND -->
+    <section class="stage" id="understand" aria-labelledby="understand-title">
+      <div class="stage-head">
+        <span class="stage-kicker">04 / Understand</span>
+        <span class="stage-tag" style="color:var(--coral);border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1);">3 Exam Traps</span>
+      </div>
+      <h2 id="understand-title">Catch the 3 Mistakes That Cost AP SSC Marks</h2>
+      <p class="stage-lead">Rama, Mythili, Aadi &amp; Veera hit these exact traps during revision. Can you spot every one before the exam?</p>
+
+      <div class="trap-card" data-trap="1">
+        <div class="trap-kicker">Trap 1 &bull; The Criss-Cross Swap</div>
+        <p class="trap-q">When <span class="mono">m&#8321; = 2, m&#8322; = 3</span>, which formula gives the x-coordinate of <span class="mono">P</span>?</p>
+        <div class="choices cols-3">
+          <button type="button" class="choice-btn mono" data-opt="a">(2x&#8321; + 3x&#8322;) / 5</button>
+          <button type="button" class="choice-btn mono" data-opt="b">(2x&#8322; + 3x&#8321;) / 5</button>
+          <button type="button" class="choice-btn mono" data-opt="c">(x&#8321; + x&#8322;) / 5</button>
+        </div>
+        <div class="feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="trap-card" data-trap="2">
+        <div class="trap-kicker">Trap 2 &bull; Trisection Ratio Slip</div>
+        <p class="trap-q">Points <strong>P</strong> and <strong>Q</strong> trisect segment <strong>AB</strong>. What ratio does <strong>P</strong> (closer to <strong>A</strong>) use?</p>
+        <div class="choices cols-3">
+          <button type="button" class="choice-btn mono" data-opt="a">1 : 3</button>
+          <button type="button" class="choice-btn mono" data-opt="b">1 : 2</button>
+          <button type="button" class="choice-btn mono" data-opt="c">2 : 1</button>
+        </div>
+        <div class="feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="trap-card" data-trap="3">
+        <div class="trap-kicker">Trap 3 &bull; Negative Distance Sign</div>
+        <p class="trap-q">What is the distance of point <span class="mono">(&minus;3, 4)</span> from the origin <span class="mono">(0, 0)</span>?</p>
+        <div class="choices cols-3">
+          <button type="button" class="choice-btn mono" data-opt="a">&minus;5 units</button>
+          <button type="button" class="choice-btn mono" data-opt="b">5 units</button>
+          <button type="button" class="choice-btn mono" data-opt="c">7 units</button>
+        </div>
+        <div class="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 05 / OWN -->
+    <section class="stage" id="own" aria-labelledby="own-title">
+      <div class="stage-head">
+        <span class="stage-kicker">05 / Own It</span>
+        <span class="stage-tag" style="color:var(--green);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.1);">Self-Check Quiz</span>
+      </div>
+      <h2 id="own-title">Test Yourself &mdash; 8 Marks Mini Practice</h2>
+      <div class="quiz-meta">
+        <span id="quiz-set-label">Default Set (Classic AP SSC Practice)</span>
+        <span class="c-muted">Q1: 2m &bull; Q2: 2m &bull; Q3: 4m</span>
+      </div>
+
+      <form id="quiz-form" novalidate>
+        <div id="quiz-items"></div>
+        <div class="quiz-actions">
+          <button type="submit" class="btn btn-primary" id="btn-check-quiz">Check My Answers</button>
+          <button type="button" class="btn btn-amber" id="btn-fresh-quiz">Try Fresh Questions</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-quiz">Reset to Default</button>
+        </div>
+        <div class="quiz-score" id="quiz-score" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>V R TOGETHER</strong> &bull; Think &bull; Discover &bull; Grow</span>
+    <div class="footer-links">
+      <a href="../">&larr; All Interactive Lessons</a>
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">Watch on YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ── Exact Rational & Radical Helpers ── */
+  const MINUS = "\u2212";
+  const fmtSign = (s) => s.replace(/-/g, MINUS);
+
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+
+  function fReduce(n, d = 1) {
+    if (d === 0) return { n: 0, d: 1 };
+    if (n === 0) return { n: 0, d: 1 };
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+
+  function toFrac(val) {
+    if (!Number.isFinite(val)) return { n: 0, d: 1 };
+    const clean = Number(val.toFixed(6));
+    const s = String(clean);
+    if (!s.includes(".")) return { n: Math.round(clean), d: 1 };
+    const neg = clean < 0 ? -1 : 1;
+    const parts = s.replace("-", "").split(".");
+    const dec = parts[1].length;
+    const denom = Math.pow(10, dec);
+    const num = neg * (Number(parts[0]) * denom + Number(parts[1]));
+    return fReduce(num, denom);
+  }
+
+  const fAdd = (a, b) => fReduce(a.n * b.d + b.n * a.d, a.d * b.d);
+  const fSub = (a, b) => fReduce(a.n * b.d - b.n * a.d, a.d * b.d);
+  const fMul = (a, b) => fReduce(a.n * b.n, a.d * b.d);
+  const fDiv = (a, b) => (b.n === 0 ? { n: 0, d: 1 } : fReduce(a.n * b.d, a.d * b.n));
+  const fNum = (f) => f.n / f.d;
+
+  function fStr(f) {
+    const r = fReduce(f.n, f.d);
+    if (r.n === 0) return "0";
+    const s = r.d === 1 ? String(r.n) : `${r.n}/${r.d}`;
+    return fmtSign(s);
+  }
+
+  function fDec(f, dp = 2) {
+    const v = fNum(f);
+    if (Math.abs(v) < 1e-10) return "0";
+    if (Math.abs(v - Math.round(v)) < 1e-9) return fmtSign(String(Math.round(v)));
+    const fixed = Number(v.toFixed(dp));
+    return fmtSign(String(fixed));
+  }
+
+  function ptStr(px, py) {
+    return `(${fStr(px)}, ${fStr(py)})`;
+  }
+
+  function ptDecStr(px, py) {
+    return `(${fDec(px)}, ${fDec(py)})`;
+  }
+
+  function numDisplay(v) {
+    if (Math.abs(v) < 1e-10) return "0";
+    return fmtSign(String(Number(v.toFixed(2))));
+  }
+
+  function splitSquare(n) {
+    // Returns { k, r } such that n = k^2 * r, r square-free (n >= 0 integer)
+    n = Math.round(Math.abs(n));
+    if (n === 0) return { k: 0, r: 0 };
+    let k = 1;
+    let r = n;
+    for (let i = 2; i * i <= r; i++) {
+      while (r % (i * i) === 0) {
+        r /= i * i;
+        k *= i;
+      }
+    }
+    return { k, r };
+  }
+
+  function radicalInfo(dxF, dyF) {
+    const dx2 = fMul(dxF, dxF);
+    const dy2 = fMul(dyF, dyF);
+    const d2 = fAdd(dx2, dy2);
+    const val = Math.sqrt(fNum(d2));
+    if (d2.n === 0) {
+      return { d2, exact: "0", simplified: "0", rawRad: "0", dec: "0", isExactInt: true, val: 0 };
+    }
+    // Rationalize sqrt(n/d) = sqrt(n*d) / d = (k * sqrt(r)) / d
+    const prod = d2.n * d2.d;
+    const { k, r } = splitSquare(prod);
+    const g = gcd(k, d2.d);
+    const topK = k / g;
+    const botD = d2.d / g;
+    let rawRad = d2.d === 1 ? `\u221a${d2.n}` : `\u221a(${d2.n}/${d2.d})`;
+    let simplified = "";
+    let isExactInt = false;
+    if (r === 1) {
+      simplified = botD === 1 ? String(topK) : `${topK}/${botD}`;
+      isExactInt = botD === 1;
+    } else {
+      const topPart = topK === 1 ? `\u221a${r}` : `${topK}\u221a${r}`;
+      simplified = botD === 1 ? topPart : (topK === 1 ? `${topPart}/${botD}` : `(${topPart})/${botD}`);
+    }
+    const exact = (rawRad === simplified || d2.d === 1 && r === 1) ? simplified : (r === 1 ? `${rawRad} = ${simplified}` : `${rawRad} = ${simplified}`);
+    // Special cleaner phrasing when botD > 1 and sqrt(d2.d) is exact integer (like sqrt(40/9) -> sqrt(40)/3 = (2sqrt(10))/3)
+    const dSqrt = splitSquare(d2.d);
+    if (d2.d > 1 && dSqrt.r === 1) {
+      const nSqrt = splitSquare(d2.n);
+      if (nSqrt.r === 1) {
+        const gg = gcd(nSqrt.k, dSqrt.k);
+        simplified = dSqrt.k / gg === 1 ? `${nSqrt.k / gg}` : `${nSqrt.k / gg}/${dSqrt.k / gg}`;
+        rawRad = `\u221a(${d2.n}/${d2.d})`;
+      } else {
+        rawRad = `\u221a${d2.n}/${dSqrt.k}`;
+      }
+    }
+    const dec = numDisplay(val);
+    return {
+      d2,
+      exact: r === 1 ? simplified : (rawRad === simplified ? simplified : `${rawRad} = ${simplified}`),
+      simplified,
+      rawRad,
+      dec,
+      isExactInt,
+      val
+    };
+  }
+
+  function parenNeg(f) {
+    const s = fStr(f);
+    return f.n < 0 ? `(${s})` : s;
+  }
+
+  function svgEl(tag, attrs = {}, parent = null) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  /* ── Stage 01 / Predict ── */
+  const predictFb = document.getElementById("predict-fb");
+  const predictBtns = document.querySelectorAll("[data-predict]");
+  predictBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pick = btn.dataset.predict;
+      predictBtns.forEach((b) => b.classList.remove("correct", "wrong"));
+      predictFb.className = "feedback show";
+      if (pick === "5") {
+        btn.classList.add("correct");
+        predictFb.classList.add("ok");
+        predictFb.innerHTML =
+          `<strong>Spot on!</strong> Walking right then up takes <span class="mono">3 + 4 = 7</span> units, but the straight diagonal is the hypotenuse of a right triangle with legs <span class="mono">(x&#8322;&minus;x&#8321;, y&#8322;&minus;y&#8321;) = (3, 4)</span>.<br>` +
+          `<span class="mono c-green">AB = &radic;(3&sup2; + 4&sup2;) = &radic;(9 + 16) = &radic;25 = 5 units!</span> That right triangle <em>is</em> the Distance Formula.`;
+      } else if (pick === "7") {
+        btn.classList.add("wrong");
+        predictFb.classList.add("warn");
+        predictFb.innerHTML =
+          `<strong>Nice try &mdash; very common thought!</strong> <span class="mono">3 + 4 = 7</span> is the L-shaped street walk (east then north). A straight line across the corner is always shorter! Try Pythagoras on the right triangle: <span class="mono c-green">&radic;(3&sup2; + 4&sup2;) = &radic;25 = 5 units</span>.`;
+      } else {
+        btn.classList.add("wrong");
+        predictFb.classList.add("warn");
+        predictFb.innerHTML =
+          `<strong>Close instinct to check!</strong> <span class="mono">3 &times; 4 = 12</span> gives the area of the rectangle, not the length of the diagonal. Use Pythagoras on the legs <span class="mono">(3, 4)</span>: <span class="mono c-green">&radic;(3&sup2; + 4&sup2;) = &radic;25 = 5 units</span>.`;
+      }
+    });
+  });
+
+  /* ── Stage 02 / Explore State & Presets ── */
+  const PRESETS = {
+    tri345: { x1: 1, y1: 1, x2: 4, y2: 5, m1: 1, m2: 1, tab: "distance", trisect: false, x3: 7, y3: 9 },
+    trisect: { x1: 4, y1: -1, x2: -2, y2: -3, m1: 1, m2: 2, tab: "midpoint", trisect: true, x3: 2, y3: 1 },
+    ratio23: { x1: -1, y1: 7, x2: 4, y2: -3, m1: 2, m2: 3, tab: "section", trisect: false, x3: 6, y3: 2 },
+    origin: { x1: 0, y1: 0, x2: 6, y2: 8, m1: 1, m2: 1, tab: "distance", trisect: false, x3: 6, y3: 0 }
+  };
+
+  const state = {
+    x1: 1, y1: 1, x2: 4, y2: 5,
+    m1: 1, m2: 1,
+    x3: 7, y3: 9,
+    tab: "distance",
+    trisect: false,
+    activePreset: "tri345"
+  };
+
+  const inX1 = document.getElementById("in-x1");
+  const inY1 = document.getElementById("in-y1");
+  const inX2 = document.getElementById("in-x2");
+  const inY2 = document.getElementById("in-y2");
+  const inM1 = document.getElementById("in-m1");
+  const inM2 = document.getElementById("in-m2");
+  const inX3 = document.getElementById("in-x3");
+  const inY3 = document.getElementById("in-y3");
+  const inputNote = document.getElementById("input-note");
+  const coordSvg = document.getElementById("coord-svg");
+  const modeNote = document.getElementById("mode-note");
+  const btnTrisect = document.getElementById("btn-trisect-toggle");
+  const formulaCard = document.getElementById("formula-card");
+  const panelLive = document.getElementById("panel-live");
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+
+  function clampNum(raw, min, max, fallback, isInt = false) {
+    if (raw === "" || raw === null) return { val: fallback, msg: "" };
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return { val: fallback, msg: "Enter a valid number." };
+    let v = isInt ? Math.round(n) : n;
+    let msg = "";
+    if (v < min) { v = min; msg = `Clamped to minimum ${fmtSign(String(min))}.`; }
+    if (v > max) { v = max; msg = `Clamped to maximum ${max}.`; }
+    return { val: v, msg };
+  }
+
+  function syncInputsFromState() {
+    inX1.value = state.x1;
+    inY1.value = state.y1;
+    inX2.value = state.x2;
+    inY2.value = state.y2;
+    inM1.value = state.m1;
+    inM2.value = state.m2;
+    inX3.value = state.x3;
+    inY3.value = state.y3;
+  }
+
+  function setTab(tabName) {
+    state.tab = tabName;
+    tabBtns.forEach((b) => {
+      const isAct = b.dataset.tab === tabName;
+      b.setAttribute("aria-selected", String(isAct));
+      b.tabIndex = isAct ? 0 : -1;
+      if (isAct) panelLive.setAttribute("aria-labelledby", b.id);
+    });
+    renderExplore();
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    btn.addEventListener("keydown", (e) => {
+      let nextIdx = idx;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabBtns.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabBtns.length - 1;
+      else return;
+      e.preventDefault();
+      tabBtns[nextIdx].focus();
+      setTab(tabBtns[nextIdx].dataset.tab);
+    });
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.preset;
+      const p = PRESETS[key];
+      if (!p) return;
+      state.x1 = p.x1; state.y1 = p.y1;
+      state.x2 = p.x2; state.y2 = p.y2;
+      state.m1 = p.m1; state.m2 = p.m2;
+      state.x3 = p.x3; state.y3 = p.y3;
+      state.trisect = p.trisect;
+      state.activePreset = key;
+      inputNote.textContent = "";
+      syncInputsFromState();
+      presetBtns.forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
+      setTab(p.tab);
+    });
+  });
+
+  function onCoordInput() {
+    const msgs = [];
+    const rx1 = clampNum(inX1.value, -10, 10, state.x1);
+    const ry1 = clampNum(inY1.value, -10, 10, state.y1);
+    const rx2 = clampNum(inX2.value, -10, 10, state.x2);
+    const ry2 = clampNum(inY2.value, -10, 10, state.y2);
+    const rm1 = clampNum(inM1.value, 1, 10, state.m1, true);
+    const rm2 = clampNum(inM2.value, 1, 10, state.m2, true);
+    const rx3 = clampNum(inX3.value, -10, 10, state.x3);
+    const ry3 = clampNum(inY3.value, -10, 10, state.y3);
+
+    state.x1 = rx1.val; state.y1 = ry1.val;
+    state.x2 = rx2.val; state.y2 = ry2.val;
+    state.m1 = rm1.val; state.m2 = rm2.val;
+    state.x3 = rx3.val; state.y3 = ry3.val;
+
+    [rx1, ry1, rx2, ry2, rm1, rm2, rx3, ry3].forEach((r) => {
+      if (r.msg && !msgs.includes(r.msg)) msgs.push(r.msg);
+    });
+    inputNote.textContent = msgs.join(" ");
+    state.activePreset = "";
+    presetBtns.forEach((b) => b.classList.remove("active"));
+    renderExplore();
+  }
+
+  [inX1, inY1, inX2, inY2, inM1, inM2, inX3, inY3].forEach((inp) => {
+    inp.addEventListener("input", onCoordInput);
+  });
+
+  btnTrisect.addEventListener("click", () => {
+    state.trisect = !state.trisect;
+    renderExplore();
+  });
+
+  function computeSection(x1F, y1F, x2F, y2F, m1, m2) {
+    const sum = m1 + m2;
+    if (sum <= 0) return { valid: false, x: toFrac(0), y: toFrac(0) };
+    const m1F = { n: m1, d: 1 };
+    const m2F = { n: m2, d: 1 };
+    const sF = { n: sum, d: 1 };
+    const px = fDiv(fAdd(fMul(m1F, x2F), fMul(m2F, x1F)), sF);
+    const py = fDiv(fAdd(fMul(m1F, y2F), fMul(m2F, y1F)), sF);
+    return { valid: true, x: px, y: py };
+  }
+
+  function renderLabelPill(parent, x, y, text, color, opts = {}) {
+    const padX = opts.padX || 6;
+    const h = opts.h || 20;
+    const fontSize = opts.fontSize || 11.5;
+    const w = Math.max(opts.minW || 26, text.length * (fontSize * 0.61) + padX * 2);
+    // Keep strictly inside viewBox 560x400
+    const cx = Math.min(556 - w / 2, Math.max(4 + w / 2, x));
+    const cy = Math.min(394 - h / 2, Math.max(6 + h / 2, y));
+    svgEl("rect", {
+      x: (cx - w / 2).toFixed(1),
+      y: (cy - h / 2).toFixed(1),
+      width: w.toFixed(1),
+      height: h,
+      rx: 6,
+      fill: "#060b16",
+      "fill-opacity": "0.92",
+      stroke: opts.stroke || color,
+      "stroke-width": opts.strokeW || "1.2",
+      "stroke-opacity": opts.strokeOpacity || "0.7"
+    }, parent);
+    const t = svgEl("text", {
+      x: cx.toFixed(1),
+      y: (cy + fontSize * 0.35).toFixed(1),
+      "text-anchor": "middle",
+      fill: color,
+      "font-size": fontSize,
+      "font-weight": "700",
+      "font-family": "ui-monospace, SFMono-Regular, Consolas, monospace"
+    }, parent);
+    t.textContent = text;
+    return { cx, cy, w, h };
+  }
+
+  function drawCoordinatePlane(calc) {
+    while (coordSvg.firstChild) coordSvg.removeChild(coordSvg.firstChild);
+
+    const W = 560, H = 400;
+    const PAD_L = 44, PAD_R = 28, PAD_T = 26, PAD_B = 34;
+    const plotW = W - PAD_L - PAD_R;
+    const plotH = H - PAD_T - PAD_B;
+
+    // Collect points that must fit
+    const pts = [
+      { x: 0, y: 0 },
+      { x: state.x1, y: state.y1 },
+      { x: state.x2, y: state.y2 }
+    ];
+    if (state.tab === "section") {
+      pts.push({ x: fNum(calc.P.x), y: fNum(calc.P.y) });
+      if (state.m1 !== state.m2) {
+        pts.push({ x: fNum(calc.Pwrong.x), y: fNum(calc.Pwrong.y) });
+      }
+    }
+    if (state.tab === "midpoint") {
+      pts.push({ x: fNum(calc.M.x), y: fNum(calc.M.y) });
+      if (state.trisect) {
+        pts.push({ x: fNum(calc.P1.x), y: fNum(calc.P1.y) });
+        pts.push({ x: fNum(calc.P2.x), y: fNum(calc.P2.y) });
+      }
+    }
+
+    let minX = Math.min(...pts.map((p) => p.x));
+    let maxX = Math.max(...pts.map((p) => p.x));
+    let minY = Math.min(...pts.map((p) => p.y));
+    let maxY = Math.max(...pts.map((p) => p.y));
+
+    // Comfortable bounds with nice integer margins
+    minX = Math.floor(minX) - 1;
+    maxX = Math.ceil(maxX) + 1;
+    minY = Math.floor(minY) - 1;
+    maxY = Math.ceil(maxY) + 1;
+
+    // Ensure minimum span so triangles look crisp
+    if (maxX - minX < 6) { const mid = Math.round((minX + maxX) / 2); minX = mid - 3; maxX = mid + 3; }
+    if (maxY - minY < 6) { const mid = Math.round((minY + maxY) / 2); minY = mid - 3; maxY = mid + 3; }
+
+    // Equal aspect ratio (true geometric shape so right triangles look 90 deg!)
+    let spanX = maxX - minX;
+    let spanY = maxY - minY;
+    const scale = Math.min(plotW / spanX, plotH / spanY);
+    const actualSpanX = plotW / scale;
+    const actualSpanY = plotH / scale;
+    const midX = (minX + maxX) / 2;
+    const midY = (minY + maxY) / 2;
+    minX = midX - actualSpanX / 2;
+    maxX = midX + actualSpanX / 2;
+    minY = midY - actualSpanY / 2;
+    maxY = midY + actualSpanY / 2;
+
+    const toSX = (x) => PAD_L + (x - minX) * scale;
+    const toSY = (y) => PAD_T + (maxY - y) * scale;
+
+    // Subtle background panel
+    svgEl("rect", { x: PAD_L, y: PAD_T, width: plotW, height: plotH, rx: 8, fill: "#071020" }, coordSvg);
+
+    // Grid step
+    const roughStepX = actualSpanX / 10;
+    const step = roughStepX <= 1.2 ? 1 : (roughStepX <= 2.4 ? 2 : 4);
+
+    // Grid lines & ticks
+    const gridG = svgEl("g", {}, coordSvg);
+    const startX = Math.ceil(minX / step) * step;
+    for (let x = startX; x <= maxX + 1e-6; x += step) {
+      const sx = toSX(x);
+      if (sx < PAD_L - 1 || sx > W - PAD_R + 1) continue;
+      svgEl("line", {
+        x1: sx, y1: PAD_T, x2: sx, y2: H - PAD_B,
+        stroke: x === 0 ? "rgba(169,190,216,.62)" : "rgba(169,190,216,.13)",
+        "stroke-width": x === 0 ? 1.8 : 1
+      }, gridG);
+      if (x !== 0 || (0 < minY || 0 > maxY)) {
+        const lbl = svgEl("text", {
+          x: sx, y: H - PAD_B + 17,
+          "text-anchor": "middle",
+          fill: "#8da7c7",
+          "font-size": 11,
+          "font-family": "ui-monospace, Consolas, monospace"
+        }, gridG);
+        lbl.textContent = fmtSign(String(Math.round(x)));
+      }
+    }
+    const startY = Math.ceil(minY / step) * step;
+    for (let y = startY; y <= maxY + 1e-6; y += step) {
+      const sy = toSY(y);
+      if (sy < PAD_T - 1 || sy > H - PAD_B + 1) continue;
+      svgEl("line", {
+        x1: PAD_L, y1: sy, x2: W - PAD_R, y2: sy,
+        stroke: y === 0 ? "rgba(169,190,216,.62)" : "rgba(169,190,216,.13)",
+        "stroke-width": y === 0 ? 1.8 : 1
+      }, gridG);
+      if (y !== 0) {
+        const lbl = svgEl("text", {
+          x: PAD_L - 9, y: sy + 4,
+          "text-anchor": "end",
+          fill: "#8da7c7",
+          "font-size": 11,
+          "font-family": "ui-monospace, Consolas, monospace"
+        }, gridG);
+        lbl.textContent = fmtSign(String(Math.round(y)));
+      }
+    }
+
+    // Axis letters x, y & origin O
+    const ox = toSX(0), oy = toSY(0);
+    if (ox >= PAD_L && ox <= W - PAD_R && oy >= PAD_T && oy <= H - PAD_B) {
+      const oTxt = svgEl("text", { x: ox - 7, y: oy + 14, "text-anchor": "end", fill: "#8da7c7", "font-size": 11, "font-weight": 700 }, gridG);
+      oTxt.textContent = "O";
+    }
+    const xLbl = svgEl("text", { x: W - PAD_R + 10, y: Math.min(H - PAD_B, Math.max(PAD_T + 10, oy + 4)), fill: "#a9bed8", "font-size": 12, "font-weight": 700, "font-style": "italic" }, gridG);
+    xLbl.textContent = "x";
+    const yLbl = svgEl("text", { x: Math.min(W - PAD_R, Math.max(PAD_L, ox)), y: PAD_T - 9, "text-anchor": "middle", fill: "#a9bed8", "font-size": 12, "font-weight": 700, "font-style": "italic" }, gridG);
+    yLbl.textContent = "y";
+
+    const ax = toSX(state.x1), ay = toSY(state.y1);
+    const bx = toSX(state.x2), by = toSY(state.y2);
+    const coincides = (state.x1 === state.x2 && state.y1 === state.y2);
+
+    // Layer for geometry overlays
+    const drawG = svgEl("g", {}, coordSvg);
+    const labelG = svgEl("g", {}, coordSvg);
+
+    // Mode-specific drawings
+    if (state.tab === "distance" && !coincides) {
+      const dx = state.x2 - state.x1;
+      const dy = state.y2 - state.y1;
+      const cx = bx, cy = ay; // right-angle corner at (x2, y1)
+
+      if (dx !== 0 && dy !== 0) {
+        // Right triangle subtle fill
+        svgEl("polygon", {
+          points: `${ax},${ay} ${cx},${cy} ${bx},${by}`,
+          fill: "#34d399",
+          "fill-opacity": "0.08"
+        }, drawG);
+        // Green dashed legs
+        svgEl("line", { x1: ax, y1: ay, x2: cx, y2: cy, stroke: "#34d399", "stroke-width": 2.6, "stroke-dasharray": "7 5" }, drawG);
+        svgEl("line", { x1: cx, y1: cy, x2: bx, y2: by, stroke: "#34d399", "stroke-width": 2.6, "stroke-dasharray": "7 5" }, drawG);
+        // Right-angle box
+        const box = 12;
+        const sxDir = dx > 0 ? -box : box;
+        const syDir = dy > 0 ? -box : box;
+        svgEl("path", {
+          d: `M ${cx + sxDir} ${cy} L ${cx + sxDir} ${cy + syDir} L ${cx} ${cy + syDir}`,
+          fill: "none", stroke: "#34d399", "stroke-width": 2
+        }, drawG);
+
+        // Leg labels
+        const dxLabelY = dy > 0 ? cy + 20 : cy - 20;
+        renderLabelPill(labelG, (ax + cx) / 2, dxLabelY, `\u0394x=${fStr(calc.dxF)}`, "#34d399", { fontSize: 11 });
+        const dyLabelX = dx > 0 ? cx + 38 : cx - 38;
+        renderLabelPill(labelG, dyLabelX, (cy + by) / 2, `\u0394y=${fStr(calc.dyF)}`, "#34d399", { fontSize: 11 });
+      }
+    }
+
+    // Main AB segment (always cyan — strict color lock!)
+    if (!coincides) {
+      if (state.tab === "midpoint" && state.trisect) {
+        const p1x = toSX(fNum(calc.P1.x)), p1y = toSY(fNum(calc.P1.y));
+        const p2x = toSX(fNum(calc.P2.x)), p2y = toSY(fNum(calc.P2.y));
+        // Glow segments for trisection
+        svgEl("line", { x1: ax, y1: ay, x2: bx, y2: by, stroke: "#38d9ff", "stroke-width": 9, "stroke-linecap": "round", opacity: 0.16 }, drawG);
+        svgEl("line", { x1: ax, y1: ay, x2: p1x, y2: p1y, stroke: "#38d9ff", "stroke-width": 4, "stroke-linecap": "round" }, drawG);
+        svgEl("line", { x1: p1x, y1: p1y, x2: p2x, y2: p2y, stroke: "#ffc642", "stroke-width": 4, "stroke-linecap": "round" }, drawG);
+        svgEl("line", { x1: p2x, y1: p2y, x2: bx, y2: by, stroke: "#34d399", "stroke-width": 4, "stroke-linecap": "round" }, drawG);
+        // Tick marks on each third
+        const len = Math.hypot(bx - ax, by - ay) || 1;
+        const nx = -(by - ay) / len * 6.5;
+        const ny = (bx - ax) / len * 6.5;
+        [[ax, ay, p1x, p1y], [p1x, p1y, p2x, p2y], [p2x, p2y, bx, by]].forEach(([sx1, sy1, sx2, sy2]) => {
+          const mx = (sx1 + sx2) / 2, my = (sy1 + sy2) / 2;
+          svgEl("line", { x1: mx - nx, y1: my - ny, x2: mx + nx, y2: my + ny, stroke: "#f4f8ff", "stroke-width": 2.2 }, drawG);
+        });
+      } else {
+        svgEl("line", { x1: ax, y1: ay, x2: bx, y2: by, stroke: "#38d9ff", "stroke-width": 9, "stroke-linecap": "round", opacity: 0.18 }, drawG);
+        svgEl("line", { x1: ax, y1: ay, x2: bx, y2: by, stroke: "#38d9ff", "stroke-width": 3.6, "stroke-linecap": "round" }, drawG);
+      }
+    }
+
+    // Distance label near midpoint of AB on Distance tab
+    if (state.tab === "distance" && !coincides) {
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      // Offset away from right-angle corner (bx, ay)
+      const dx = state.x2 - state.x1, dy = state.y2 - state.y1;
+      let offX = -(by - ay) / len * 26;
+      let offY = (bx - ax) / len * 26;
+      // Ensure label points away from corner (bx, ay)
+      const toCornerDot = (bx - mx) * offX + (ay - my) * offY;
+      if (toCornerDot > 0) { offX = -offX; offY = -offY; }
+      if (dx === 0) { offX = 46; offY = 0; }
+      if (dy === 0) { offX = 0; offY = -24; }
+      renderLabelPill(labelG, mx + offX, my + offY, `d=${calc.rad.simplified}`, "#38d9ff", { fontSize: 12, strokeW: 1.5 });
+    }
+
+    // Section overlays
+    if (state.tab === "section" && !coincides) {
+      const px = toSX(fNum(calc.P.x)), py = toSY(fNum(calc.P.y));
+      // Highlight AP & PB ratio badges
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / len * 18;
+      const ny = (bx - ax) / len * 18;
+      renderLabelPill(labelG, (ax + px) / 2 + nx, (ay + py) / 2 + ny, `m\u2081=${state.m1}`, "#ffc642", { fontSize: 10.5, h: 17 });
+      renderLabelPill(labelG, (px + bx) / 2 + nx, (py + by) / 2 + ny, `m\u2082=${state.m2}`, "#38d9ff", { fontSize: 10.5, h: 17 });
+
+      // Coral Trap point when m1 !== m2
+      if (state.m1 !== state.m2) {
+        const wx = toSX(fNum(calc.Pwrong.x)), wy = toSY(fNum(calc.Pwrong.y));
+        svgEl("circle", { cx: wx, cy: wy, r: 10, fill: "none", stroke: "#fb7185", "stroke-width": 2, "stroke-dasharray": "4 3" }, drawG);
+        svgEl("circle", { cx: wx, cy: wy, r: 5.5, fill: "#fb7185", stroke: "#060b16", "stroke-width": 2 }, drawG);
+        // Push label opposite to normal direction
+        renderLabelPill(labelG, wx - nx * 1.15, wy - ny * 1.35, `TRAP ${ptStr(calc.Pwrong.x, calc.Pwrong.y)}`, "#fb7185", { fontSize: 10.5 });
+      }
+
+      // True Amber section point P
+      svgEl("circle", { cx: px, cy: py, r: 11, fill: "#ffc642", opacity: 0.22 }, drawG);
+      svgEl("circle", { cx: px, cy: py, r: 7, fill: "#ffc642", stroke: "#060b16", "stroke-width": 2.4 }, drawG);
+      renderLabelPill(labelG, px + nx * 1.45, py + ny * 1.55, `P${ptStr(calc.P.x, calc.P.y)}`, "#ffc642", { fontSize: 11.5, strokeW: 1.5 });
+    }
+
+    // Midpoint & Trisection overlays
+    if (state.tab === "midpoint" && !coincides) {
+      const mx = toSX(fNum(calc.M.x)), my = toSY(fNum(calc.M.y));
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / len * 20;
+      const ny = (bx - ax) / len * 20;
+
+      if (!state.trisect) {
+        // Equal-half tick marks on AM and MB
+        const tx = -(by - ay) / len * 6.5;
+        const ty = (bx - ax) / len * 6.5;
+        [[ax, ay, mx, my], [mx, my, bx, by]].forEach(([sx1, sy1, sx2, sy2]) => {
+          const hx = (sx1 + sx2) / 2, hy = (sy1 + sy2) / 2;
+          svgEl("line", { x1: hx - tx, y1: hy - ty, x2: hx + tx, y2: hy + ty, stroke: "#34d399", "stroke-width": 2.4 }, drawG);
+        });
+      }
+
+      // Midpoint M (always shown in green!)
+      svgEl("circle", { cx: mx, cy: my, r: state.trisect ? 6 : 10, fill: "#34d399", opacity: state.trisect ? 0.2 : 0.24 }, drawG);
+      svgEl("circle", { cx: mx, cy: my, r: state.trisect ? 4.5 : 6.5, fill: "#34d399", stroke: "#060b16", "stroke-width": 2 }, drawG);
+      renderLabelPill(labelG, mx + (state.trisect ? -nx * 1.45 : nx * 1.3), my + (state.trisect ? -ny * 1.45 : ny * 1.3), `M${ptStr(calc.M.x, calc.M.y)}`, "#34d399", { fontSize: 11 });
+
+      if (state.trisect) {
+        const p1x = toSX(fNum(calc.P1.x)), p1y = toSY(fNum(calc.P1.y));
+        const p2x = toSX(fNum(calc.P2.x)), p2y = toSY(fNum(calc.P2.y));
+        svgEl("circle", { cx: p1x, cy: p1y, r: 9.5, fill: "#ffc642", opacity: 0.22 }, drawG);
+        svgEl("circle", { cx: p1x, cy: p1y, r: 6.5, fill: "#ffc642", stroke: "#060b16", "stroke-width": 2.2 }, drawG);
+        svgEl("circle", { cx: p2x, cy: p2y, r: 9.5, fill: "#34d399", opacity: 0.22 }, drawG);
+        svgEl("circle", { cx: p2x, cy: p2y, r: 6.5, fill: "#34d399", stroke: "#060b16", "stroke-width": 2.2 }, drawG);
+        renderLabelPill(labelG, p1x + nx * 1.4, p1y + ny * 1.55, `P${ptStr(calc.P1.x, calc.P1.y)}`, "#ffc642", { fontSize: 10.8 });
+        renderLabelPill(labelG, p2x + nx * 1.4, p2y + ny * 1.55, `Q${ptStr(calc.P2.x, calc.P2.y)}`, "#34d399", { fontSize: 10.8 });
+      }
+    }
+
+    // Endpoints A and B (always amber — strict color lock!)
+    svgEl("circle", { cx: ax, cy: ay, r: 10, fill: "#ffc642", opacity: 0.18 }, drawG);
+    svgEl("circle", { cx: ax, cy: ay, r: 6.5, fill: "#ffc642", stroke: "#060b16", "stroke-width": 2.2 }, drawG);
+    if (coincides) {
+      renderLabelPill(labelG, ax, ay - 24, `A = B ${ptStr(calc.x1F, calc.y1F)}`, "#ffc642", { fontSize: 12 });
+    } else {
+      svgEl("circle", { cx: bx, cy: by, r: 10, fill: "#ffc642", opacity: 0.18 }, drawG);
+      svgEl("circle", { cx: bx, cy: by, r: 6.5, fill: "#ffc642", stroke: "#060b16", "stroke-width": 2.2 }, drawG);
+      const aOffY = ay >= by ? 22 : -22;
+      const bOffY = by < ay ? -22 : 22;
+      renderLabelPill(labelG, ax, ay + aOffY, `A${ptStr(calc.x1F, calc.y1F)}`, "#ffc642", { fontSize: 11.5 });
+      renderLabelPill(labelG, bx, by + bOffY, `B${ptStr(calc.x2F, calc.y2F)}`, "#ffc642", { fontSize: 11.5 });
+    }
+
+    // Update accessible aria-label
+    coordSvg.setAttribute(
+      "aria-label",
+      `Coordinate plane with A${ptStr(calc.x1F, calc.y1F)} and B${ptStr(calc.x2F, calc.y2F)}, distance ${calc.rad.dec} units, midpoint ${ptStr(calc.M.x, calc.M.y)}, section point ${ptStr(calc.P.x, calc.P.y)} in ratio ${state.m1}:${state.m2}.`
+    );
+  }
+
+  function buildCrissCrossSvg(x1F, y1F, x2F, y2F, m1, m2) {
+    return `
+      <svg viewBox="0 0 460 112" style="width:100%;max-width:460px;height:auto;display:block;margin:8px 0 4px;" role="img" aria-label="Criss-cross section formula arrows showing m1 multiplying B and m2 multiplying A">
+        <!-- Left & right endpoint pills -->
+        <rect x="6" y="10" width="128" height="32" rx="9" fill="#0e1b31" stroke="#ffc642" stroke-width="1.5"/>
+        <text x="70" y="31" text-anchor="middle" fill="#ffc642" font-size="12.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">A(${fStr(x1F)}, ${fStr(y1F)})</text>
+        <rect x="326" y="10" width="128" height="32" rx="9" fill="#0e1b31" stroke="#ffc642" stroke-width="1.5"/>
+        <text x="390" y="31" text-anchor="middle" fill="#ffc642" font-size="12.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">B(${fStr(x2F)}, ${fStr(y2F)})</text>
+        <!-- Ratio pills -->
+        <rect x="148" y="72" width="66" height="28" rx="9" fill="rgba(255,198,66,.16)" stroke="#ffc642" stroke-width="1.5"/>
+        <text x="181" y="90" text-anchor="middle" fill="#ffc642" font-size="12.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">m&#8321; = ${m1}</text>
+        <rect x="246" y="72" width="66" height="28" rx="9" fill="rgba(56,217,255,.16)" stroke="#38d9ff" stroke-width="1.5"/>
+        <text x="279" y="90" text-anchor="middle" fill="#38d9ff" font-size="12.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">m&#8322; = ${m2}</text>
+        <!-- Criss-cross lines -->
+        <defs>
+          <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9 z" fill="#ffc642"/>
+          </marker>
+          <marker id="arrCyn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9 z" fill="#38d9ff"/>
+          </marker>
+        </defs>
+        <path d="M 188 72 L 352 44" fill="none" stroke="#ffc642" stroke-width="2.4" marker-end="url(#arrAmb)"/>
+        <path d="M 272 72 L 108 44" fill="none" stroke="#38d9ff" stroke-width="2.4" marker-end="url(#arrCyn)"/>
+        <rect x="176" y="48" width="108" height="19" rx="6" fill="#091324" stroke="rgba(169,190,216,.35)" stroke-width="1"/>
+        <text x="230" y="61" text-anchor="middle" fill="#a9bed8" font-size="10.5" font-weight="700">CRISS-CROSS &times;</text>
+      </svg>`;
+  }
+
+  function renderBonusChecks(calc) {
+    const eqXEl = document.getElementById("eq-x");
+    const eqYEl = document.getElementById("eq-y");
+    const shapeEl = document.getElementById("shape-out");
+
+    const { x1F, y1F, x2F, y2F } = calc;
+    const rhs = fSub(fAdd(fMul(x2F, x2F), fMul(y2F, y2F)), fAdd(fMul(x1F, x1F), fMul(y1F, y1F)));
+    const coefX = fMul({ n: 2, d: 1 }, fSub(x2F, x1F));
+    const coefY = fMul({ n: 2, d: 1 }, fSub(y2F, y1F));
+
+    const coincides = (x1F.n === x2F.n && x1F.d === x2F.d && y1F.n === y2F.n && y1F.d === y2F.d);
+
+    if (coefX.n === 0) {
+      eqXEl.textContent = coincides
+        ? "A and B coincide \u2014 every point on the axis is equidistant."
+        : (rhs.n === 0 ? "Every point on x-axis (A & B mirror across x-axis)." : "None (AB is vertical with unequal |y|).");
+    } else {
+      const ex = fDiv(rhs, coefX);
+      eqXEl.innerHTML = `<span class="c-green">(${fStr(ex)}, 0)</span> <span class="c-muted" style="font-size:12px;">(${fDec(ex)}, 0)</span>`;
+    }
+
+    if (coefY.n === 0) {
+      eqYEl.textContent = coincides
+        ? "A and B coincide \u2014 every point on the axis is equidistant."
+        : (rhs.n === 0 ? "Every point on y-axis (A & B mirror across y-axis)." : "None (AB is horizontal with unequal |x|).");
+    } else {
+      const ey = fDiv(rhs, coefY);
+      eqYEl.innerHTML = `<span class="c-green">(0, ${fStr(ey)})</span> <span class="c-muted" style="font-size:12px;">(0, ${fDec(ey)})</span>`;
+    }
+
+    // Collinearity / Shape check with C(x3, y3)
+    const x3F = toFrac(state.x3), y3F = toFrac(state.y3);
+    const ab2 = fAdd(fMul(fSub(x2F, x1F), fSub(x2F, x1F)), fMul(fSub(y2F, y1F), fSub(y2F, y1F)));
+    const bc2 = fAdd(fMul(fSub(x3F, x2F), fSub(x3F, x2F)), fMul(fSub(y3F, y2F), fSub(y3F, y2F)));
+    const ac2 = fAdd(fMul(fSub(x3F, x1F), fSub(x3F, x1F)), fMul(fSub(y3F, y1F), fSub(y3F, y1F)));
+    const rAB = radicalInfo(fSub(x2F, x1F), fSub(y2F, y1F));
+    const rBC = radicalInfo(fSub(x3F, x2F), fSub(y3F, y2F));
+    const rAC = radicalInfo(fSub(x3F, x1F), fSub(y3F, y1F));
+
+    // Exact collinearity test via cross product (x2-x1)(y3-y1) == (y2-y1)(x3-x1)
+    const cross = fSub(fMul(fSub(x2F, x1F), fSub(y3F, y1F)), fMul(fSub(y2F, y1F), fSub(x3F, x1F)));
+    if (ab2.n === 0 || bc2.n === 0 || ac2.n === 0) {
+      shapeEl.innerHTML = `<span class="c-amber">Two points coincide</span> &mdash; pick 3 distinct points.`;
+    } else if (cross.n === 0) {
+      shapeEl.innerHTML = `<strong class="c-green">Collinear!</strong> A, B, C lie on one straight line. <span class="mono">AB=${rAB.simplified}, BC=${rBC.simplified}, AC=${rAC.simplified}</span>.`;
+    } else {
+      const sides = [fNum(ab2), fNum(bc2), fNum(ac2)].sort((a, b) => a - b);
+      const isRight = Math.abs(sides[0] + sides[1] - sides[2]) < 1e-8;
+      const eqAB_BC = fNum(ab2) === fNum(bc2);
+      const eqBC_AC = fNum(bc2) === fNum(ac2);
+      const eqAB_AC = fNum(ab2) === fNum(ac2);
+      let kind = "Scalene triangle";
+      if (eqAB_BC && eqBC_AC) kind = "Equilateral triangle";
+      else if (eqAB_BC || eqBC_AC || eqAB_AC) kind = isRight ? "Right Isosceles triangle" : "Isosceles triangle";
+      else if (isRight) kind = "Right-angled triangle";
+      shapeEl.innerHTML = `<strong class="c-cyan">${kind}</strong> (not collinear). <span class="mono">AB=${rAB.simplified}, BC=${rBC.simplified}, AC=${rAC.simplified}</span>.`;
+    }
+  }
+
+  function renderExplore() {
+    const x1F = toFrac(state.x1), y1F = toFrac(state.y1);
+    const x2F = toFrac(state.x2), y2F = toFrac(state.y2);
+    const dxF = fSub(x2F, x1F);
+    const dyF = fSub(y2F, y1F);
+    const rad = radicalInfo(dxF, dyF);
+    const M = computeSection(x1F, y1F, x2F, y2F, 1, 1);
+    const P = computeSection(x1F, y1F, x2F, y2F, state.m1, state.m2);
+    const Pwrong = computeSection(x1F, y1F, x2F, y2F, state.m2, state.m1);
+    const P1 = computeSection(x1F, y1F, x2F, y2F, 1, 2);
+    const P2 = computeSection(x1F, y1F, x2F, y2F, 2, 1);
+    const coincides = (dxF.n === 0 && dyF.n === 0);
+
+    const calc = { x1F, y1F, x2F, y2F, dxF, dyF, rad, M, P, Pwrong, P1, P2 };
+
+    // Toggle trisect button visibility
+    btnTrisect.style.display = state.tab === "midpoint" ? "inline-flex" : "none";
+    btnTrisect.setAttribute("aria-pressed", String(state.trisect));
+    btnTrisect.textContent = state.trisect ? "Trisection ON (1:2 & 2:1)" : "Show Trisection (1:2 & 2:1)";
+
+    if (coincides) {
+      modeNote.innerHTML = `<span class="c-amber"><strong>Points coincide!</strong> A and B are both at ${ptStr(x1F, y1F)}, so &Delta;x = 0, &Delta;y = 0, and distance AB = 0 units.</span>`;
+    } else if (state.tab === "distance") {
+      modeNote.textContent = "Cyan segment AB = hypotenuse; green dashed legs = Δx and Δy right triangle.";
+    } else if (state.tab === "section") {
+      modeNote.innerHTML = state.m1 !== state.m2
+        ? `Amber <strong>P</strong> uses criss-cross <span class="mono">${state.m1}:${state.m2}</span>. Coral <strong class="c-coral">TRAP</strong> shows the swapped error!`
+        : `Equal ratio <span class="mono">${state.m1}:${state.m2}</span> gives midpoint M. Try <strong>2:3</strong> or <strong>1:2</strong> to see the Coral swap trap!`;
+    } else {
+      modeNote.textContent = state.trisect
+        ? "Three equal glowing thirds: AP = PQ = QB = AB \u00f7 3."
+        : "Green midpoint M splits AB into 2 equal halves (1:1). Toggle Trisection for 3 equal parts!";
+    }
+
+    drawCoordinatePlane(calc);
+
+    // Summary strip
+    document.getElementById("sum-dist").textContent = `${rad.simplified} units`;
+    document.getElementById("sum-dist-sub").textContent =
+      rad.val === 0 ? "Points coincide (Δx = 0, Δy = 0)" :
+      `\u0394x = ${fStr(dxF)}, \u0394y = ${fStr(dyF)}${rad.isExactInt ? "" : ` \u2248 ${rad.dec} units`}`;
+
+    document.getElementById("sum-mid").textContent = ptStr(M.x, M.y);
+    document.getElementById("sum-mid-sub").textContent = `Decimal: ${ptDecStr(M.x, M.y)}`;
+
+    document.getElementById("sum-sec-label").textContent = `Section P (${state.m1}:${state.m2})`;
+    document.getElementById("sum-sec").textContent = ptStr(P.x, P.y);
+    document.getElementById("sum-sec-sub").textContent = `Decimal: ${ptDecStr(P.x, P.y)}`;
+
+    // Formula card per active tab
+    if (state.tab === "distance") {
+      const dx2 = fMul(dxF, dxF), dy2 = fMul(dyF, dyF);
+      const fromOrig = radicalInfo(x2F, y2F);
+      formulaCard.innerHTML = `
+        <div class="formula-title"><span>Distance Formula (Pythagoras)</span><span class="mono c-muted">AB = &radic;[(x&#8322;&minus;x&#8321;)&sup2; + (y&#8322;&minus;y&#8321;)&sup2;]</span></div>
+        <div class="formula-line mono">&Delta;x = dx = x&#8322; &minus; x&#8321; = ${fStr(x2F)} &minus; ${parenNeg(x1F)} = <strong class="c-green">${fStr(dxF)}</strong> &nbsp;|&nbsp; &Delta;y = dy = y&#8322; &minus; y&#8321; = ${fStr(y2F)} &minus; ${parenNeg(y1F)} = <strong class="c-green">${fStr(dyF)}</strong></div>
+        <div class="formula-line mono">AB = &radic;[(${fStr(dxF)})&sup2; + (${fStr(dyF)})&sup2;] = &radic;[${fStr(dx2)} + ${fStr(dy2)}] = &radic;${rad.d2.d > 1 ? `(${fStr(rad.d2)})` : fStr(rad.d2)}</div>
+        <div class="formula-result mono">AB = <span class="c-cyan">${rad.exact} units</span>${rad.isExactInt || rad.val === 0 ? "" : ` &nbsp;&approx; <span class="c-cyan">${rad.dec} units</span>`}</div>
+        ${coincides ? `<div class="c-amber" style="font-size:13px;margin-top:8px;">Since A = B, the segment has zero length.</div>` : ""}
+        <div class="c-muted" style="font-size:12.5px;margin-top:8px;">Origin distance check for B${ptStr(x2F, y2F)}: <span class="mono">OB = &radic;(x&#8322;&sup2; + y&#8322;&sup2;) = ${fromOrig.simplified} units</span></div>
+      `;
+    } else if (state.tab === "section") {
+      const mSum = state.m1 + state.m2;
+      const t1x = fMul({ n: state.m1, d: 1 }, x2F);
+      const t2x = fMul({ n: state.m2, d: 1 }, x1F);
+      const t1y = fMul({ n: state.m1, d: 1 }, y2F);
+      const t2y = fMul({ n: state.m2, d: 1 }, y1F);
+      const swapHtml = state.m1 !== state.m2
+        ? `<div class="cmp-box trap">
+             <span class="cmp-badge">Coral Exam Trap &mdash; Swapped!</span>
+             <div class="mono">(m&#8321;x&#8321; + m&#8322;x&#8322;) / ${mSum} &nbsp;=&nbsp; <strong class="c-coral">${fStr(Pwrong.x)}</strong></div>
+             <div class="mono">(m&#8321;y&#8321; + m&#8322;y&#8322;) / ${mSum} &nbsp;=&nbsp; <strong class="c-coral">${fStr(Pwrong.y)}</strong></div>
+             <div style="margin-top:4px;font-size:12.5px;">Wrong point: <strong class="c-coral mono">${ptStr(Pwrong.x, Pwrong.y)}</strong> &mdash; it lands closer to the wrong endpoint!</div>
+           </div>`
+        : `<div class="cmp-box trap" style="border-color:rgba(169,190,216,.35);background:rgba(169,190,216,.07);">
+             <span class="cmp-badge" style="color:var(--muted);background:rgba(169,190,216,.15);">No Trap at 1 : 1!</span>
+             <div>When <span class="mono">m&#8321; = m&#8322;</span>, swapping gives the same midpoint <strong>M</strong>. Change ratio to <span class="mono">1:2</span> or <span class="mono">2:3</span> to see the Coral swap trap jump off P!</div>
+           </div>`;
+
+      formulaCard.innerHTML = `
+        <div class="formula-title"><span class="c-amber">Section Formula (${state.m1} : ${state.m2})</span><span class="mono c-muted">((m&#8321;x&#8322;+m&#8322;x&#8321;)/(m&#8321;+m&#8322;), (m&#8321;y&#8322;+m&#8322;y&#8321;)/(m&#8321;+m&#8322;))</span></div>
+        ${buildCrissCrossSvg(x1F, y1F, x2F, y2F, state.m1, state.m2)}
+        <div class="formula-line mono">x = (${state.m1}&middot;${parenNeg(x2F)} + ${state.m2}&middot;${parenNeg(x1F)}) / (${state.m1} + ${state.m2}) = (${fStr(t1x)} + ${parenNeg(t2x)}) / ${mSum} = <strong class="c-amber">${fStr(P.x)}</strong></div>
+        <div class="formula-line mono">y = (${state.m1}&middot;${parenNeg(y2F)} + ${state.m2}&middot;${parenNeg(y1F)}) / (${state.m1} + ${state.m2}) = (${fStr(t1y)} + ${parenNeg(t2y)}) / ${mSum} = <strong class="c-amber">${fStr(P.y)}</strong></div>
+        <div class="formula-result amber mono">P = <span class="c-amber">${ptStr(P.x, P.y)}</span>${ptStr(P.x, P.y) === ptDecStr(P.x, P.y) ? "" : ` &nbsp;&approx; ${ptDecStr(P.x, P.y)}`}</div>
+        <div class="compare-grid">
+          <div class="cmp-box">
+            <span class="cmp-badge">Correct &mdash; Criss-Cross</span>
+            <div class="mono">P = <strong class="c-amber">${ptStr(P.x, P.y)}</strong></div>
+            <div style="margin-top:4px;font-size:12.5px;">Notice <strong>P</strong> sits ${state.m1 < state.m2 ? "closer to <strong>A</strong>" : (state.m1 > state.m2 ? "closer to <strong>B</strong>" : "right in the middle")}.</div>
+          </div>
+          ${swapHtml}
+        </div>
+      `;
+    } else {
+      const thirdLen = radicalInfo(fDiv(dxF, { n: 3, d: 1 }), fDiv(dyF, { n: 3, d: 1 }));
+      const halfLen = radicalInfo(fDiv(dxF, { n: 2, d: 1 }), fDiv(dyF, { n: 2, d: 1 }));
+      const trisectHtml = state.trisect
+        ? `<div class="table-wrap" style="margin-top:10px;">
+             <table>
+               <thead><tr><th>Point</th><th>Ratio</th><th>Exact Coords</th><th>Decimal</th><th>Equal Third</th></tr></thead>
+               <tbody>
+                 <tr><td class="mono c-amber"><strong>P</strong></td><td class="mono">1 : 2</td><td class="mono c-amber"><strong>${ptStr(P1.x, P1.y)}</strong></td><td class="mono">${ptDecStr(P1.x, P1.y)}</td><td class="mono">AP = ${thirdLen.simplified}</td></tr>
+                 <tr><td class="mono c-green"><strong>Q</strong></td><td class="mono">2 : 1</td><td class="mono c-green"><strong>${ptStr(P2.x, P2.y)}</strong></td><td class="mono">${ptDecStr(P2.x, P2.y)}</td><td class="mono">PQ = QB = ${thirdLen.simplified}</td></tr>
+               </tbody>
+             </table>
+           </div>
+           <div class="c-muted" style="font-size:12.5px;margin-top:6px;">Shortcut: Once you find <span class="mono">P</span>, <span class="mono">Q</span> is simply the midpoint of <span class="mono">PB</span>!</div>`
+        : "";
+      formulaCard.innerHTML = `
+        <div class="formula-title"><span class="c-green">Midpoint Formula (Special 1 : 1 Case)</span><span class="mono c-muted">M = ((x&#8321;+x&#8322;)/2, (y&#8321;+y&#8322;)/2)</span></div>
+        <div class="formula-line mono">x = (${fStr(x1F)} + ${parenNeg(x2F)}) / 2 = ${fStr(fAdd(x1F, x2F))} / 2 = <strong class="c-green">${fStr(M.x)}</strong></div>
+        <div class="formula-line mono">y = (${fStr(y1F)} + ${parenNeg(y2F)}) / 2 = ${fStr(fAdd(y1F, y2F))} / 2 = <strong class="c-green">${fStr(M.y)}</strong></div>
+        <div class="formula-result green mono">M = <span class="c-green">${ptStr(M.x, M.y)}</span>${ptStr(M.x, M.y) === ptDecStr(M.x, M.y) ? "" : ` &nbsp;&approx; ${ptDecStr(M.x, M.y)}`} &nbsp;&bull;&nbsp; <span style="font-size:13px;font-weight:600;">AM = MB = ${halfLen.simplified} units</span></div>
+        ${trisectHtml}
+      `;
+    }
+
+    renderBonusChecks(calc);
+  }
+
+  /* ── Stage 03 / Discover Stepper ── */
+  const stepCards = Array.from(document.querySelectorAll("#steps-list .step-card"));
+  const stepEmpty = document.getElementById("step-empty");
+  const btnTeach = document.getElementById("btn-teach");
+  const btnSolveAll = document.getElementById("btn-solve-all");
+  const btnDiscoverReset = document.getElementById("btn-discover-reset");
+  const barPLabel = document.getElementById("bar-p-label");
+  const barQLabel = document.getElementById("bar-q-label");
+  let revealedCount = 0;
+
+  function updateDiscoverUI() {
+    stepEmpty.style.display = revealedCount === 0 ? "block" : "none";
+    stepCards.forEach((card, i) => {
+      card.classList.toggle("revealed", i < revealedCount);
+    });
+    if (revealedCount >= stepCards.length) {
+      btnTeach.textContent = "All 6 Steps Shown ✓";
+      btnTeach.disabled = true;
+      btnTeach.style.opacity = "0.75";
+    } else {
+      btnTeach.textContent = `Teach Me (Step ${revealedCount + 1} / ${stepCards.length})`;
+      btnTeach.disabled = false;
+      btnTeach.style.opacity = "1";
+    }
+    barPLabel.textContent = revealedCount >= 4 ? `P(2, ${MINUS}5/3)` : "P (1:2)";
+    barQLabel.textContent = revealedCount >= 5 ? `Q(0, ${MINUS}7/3)` : "Q (2:1)";
+  }
+
+  btnTeach.addEventListener("click", () => {
+    if (revealedCount < stepCards.length) {
+      revealedCount++;
+      updateDiscoverUI();
+      stepCards[revealedCount - 1].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+  btnSolveAll.addEventListener("click", () => {
+    revealedCount = stepCards.length;
+    updateDiscoverUI();
+  });
+  btnDiscoverReset.addEventListener("click", () => {
+    revealedCount = 0;
+    updateDiscoverUI();
+  });
+
+  /* ── Stage 04 / Understand — 3 Exam Traps ── */
+  const TRAPS = {
+    "1": {
+      correct: "b",
+      ok: `<strong>Exact!</strong> Criss-cross rule: <strong>m&#8321; = 2</strong> multiplies the far coordinate <strong>x&#8322;</strong>, and <strong>m&#8322; = 3</strong> multiplies <strong>x&#8321;</strong>, giving <span class="mono">(2x&#8322; + 3x&#8321;) / 5</span>.`,
+      bad: {
+        a: `<strong>Trap caught!</strong> Pairing same-side <span class="mono">2x&#8321; + 3x&#8322;</span> puts <strong>P</strong> closer to <strong>B</strong> instead of <strong>A</strong>. Always criss-cross: <span class="mono c-green">(2x&#8322; + 3x&#8321;) / 5</span>.`,
+        c: `<strong>Not quite!</strong> You must weight each coordinate by the opposite ratio part before dividing by <span class="mono">2 + 3 = 5</span>: <span class="mono c-green">(2x&#8322; + 3x&#8321;) / 5</span>.`
+      }
+    },
+    "2": {
+      correct: "b",
+      ok: `<strong>Spot on!</strong> Trisection means <strong>3 equal pieces</strong>. Point <strong>P</strong> has <strong>1 part before it</strong> (AP) and <strong>2 parts after it</strong> (PB), so the ratio is <span class="mono">1 : 2</span>.`,
+      bad: {
+        a: `<strong>Trap caught!</strong> <span class="mono">1 : 3</span> compares one piece to the <em>whole</em> segment (4 pieces total!). Compare before vs after: <span class="mono c-green">1 : 2</span>.`,
+        c: `<strong>Almost!</strong> <span class="mono">2 : 1</span> belongs to <strong>Q</strong> (closer to <strong>B</strong>). For <strong>P</strong> (closer to <strong>A</strong>), use <span class="mono c-green">1 : 2</span>.`
+      }
+    },
+    "3": {
+      correct: "b",
+      ok: `<strong>Brilliant!</strong> <span class="mono">&radic;((&minus;3)&sup2; + 4&sup2;) = &radic;(9 + 16) = &radic;25 = 5 units</span>. Squaring removes any negative sign, and distance is always &ge; 0.`,
+      bad: {
+        a: `<strong>Trap caught!</strong> Distance is a length, so it can <strong>never be negative</strong>. <span class="mono">(&minus;3)&sup2; = +9</span>, so <span class="mono c-green">&radic;(9 + 16) = 5 units</span>.`,
+        c: `<strong>Trap caught!</strong> <span class="mono">3 + 4 = 7</span> is walking along both axes, not the straight diagonal. Use Pythagoras: <span class="mono c-green">&radic;(9 + 16) = 5 units</span>.`
+      }
+    }
+  };
+
+  document.querySelectorAll(".trap-card").forEach((card) => {
+    const id = card.dataset.trap;
+    const cfg = TRAPS[id];
+    const fb = card.querySelector(".feedback");
+    const btns = card.querySelectorAll(".choice-btn");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const opt = btn.dataset.opt;
+        btns.forEach((b) => b.classList.remove("correct", "wrong"));
+        fb.className = "feedback show";
+        if (opt === cfg.correct) {
+          btn.classList.add("correct");
+          fb.classList.add("ok");
+          fb.innerHTML = cfg.ok;
+        } else {
+          btn.classList.add("wrong");
+          fb.classList.add("warn");
+          fb.innerHTML = cfg.bad[opt];
+        }
+      });
+    });
+  });
+
+  /* ── Stage 05 / Own It Quiz with Fresh Questions ── */
+  const QUIZ_SETS = [
+    {
+      label: "Default Set (Classic AP SSC Practice)",
+      items: [
+        {
+          marks: "2m",
+          q: "Distance between (0, 0) and (6, 8)",
+          unit: "units",
+          ans: 10,
+          explain: "&radic;(6&sup2; + 8&sup2;) = &radic;(36 + 64) = &radic;100 = 10 units."
+        },
+        {
+          marks: "2m",
+          q: "x-coordinate of the midpoint of (2, 5) and (6, &minus;1)",
+          unit: "",
+          ans: 4,
+          explain: "x = (2 + 6) / 2 = 8 / 2 = 4."
+        },
+        {
+          marks: "4m",
+          q: "x-coordinate of P dividing A(&minus;1, 7) and B(4, &minus;3) in ratio 2 : 3",
+          unit: "",
+          ans: 1,
+          explain: "x = (2(4) + 3(&minus;1)) / (2 + 3) = (8 &minus; 3) / 5 = 5 / 5 = 1."
+        }
+      ]
+    },
+    {
+      label: "Fresh Set A (Origin, Midpoint y & Trisection P)",
+      items: [
+        {
+          marks: "2m",
+          q: "Distance between (&minus;3, 4) and (0, 0)",
+          unit: "units",
+          ans: 5,
+          explain: "&radic;((&minus;3)&sup2; + 4&sup2;) = &radic;(9 + 16) = &radic;25 = 5 units."
+        },
+        {
+          marks: "2m",
+          q: "y-coordinate of the midpoint of (&minus;4, 9) and (2, &minus;3)",
+          unit: "",
+          ans: 3,
+          explain: "y = (9 + (&minus;3)) / 2 = 6 / 2 = 3."
+        },
+        {
+          marks: "4m",
+          q: "x-coordinate of P (ratio 1 : 2) trisecting A(4, &minus;1) and B(&minus;2, &minus;3)",
+          unit: "",
+          ans: 2,
+          explain: "x = (1(&minus;2) + 2(4)) / 3 = (&minus;2 + 8) / 3 = 6 / 3 = 2."
+        }
+      ]
+    },
+    {
+      label: "Fresh Set B (3-4-5 Shift, Negative Midpoint & Ratio y)",
+      items: [
+        {
+          marks: "2m",
+          q: "Distance between (2, 3) and (5, 7)",
+          unit: "units",
+          ans: 5,
+          explain: "&radic;((5 &minus; 2)&sup2; + (7 &minus; 3)&sup2;) = &radic;(3&sup2; + 4&sup2;) = &radic;25 = 5 units."
+        },
+        {
+          marks: "2m",
+          q: "x-coordinate of the midpoint of (&minus;5, 2) and (1, 8)",
+          unit: "",
+          ans: -2,
+          explain: "x = (&minus;5 + 1) / 2 = &minus;4 / 2 = &minus;2."
+        },
+        {
+          marks: "4m",
+          q: "y-coordinate of P dividing A(&minus;1, 7) and B(4, &minus;3) in ratio 2 : 3",
+          unit: "",
+          ans: 3,
+          explain: "y = (2(&minus;3) + 3(7)) / 5 = (&minus;6 + 21) / 5 = 15 / 5 = 3."
+        }
+      ]
+    },
+    {
+      label: "Fresh Set C (5-12-13, Equidistant x-axis & Trisection Q)",
+      items: [
+        {
+          marks: "2m",
+          q: "Distance between (0, 0) and (5, 12)",
+          unit: "units",
+          ans: 13,
+          explain: "&radic;(5&sup2; + 12&sup2;) = &radic;(25 + 144) = &radic;169 = 13 units."
+        },
+        {
+          marks: "2m",
+          q: "x-coordinate of the point on x-axis equidistant from (2, &minus;5) and (&minus;2, 9)",
+          unit: "",
+          ans: -7,
+          explain: "(x&minus;2)&sup2;+25 = (x+2)&sup2;+81 &rarr; &minus;4x+29 = 4x+85 &rarr; &minus;8x = 56 &rarr; x = &minus;7."
+        },
+        {
+          marks: "4m",
+          q: "x-coordinate of Q (ratio 2 : 1) trisecting A(4, &minus;1) and B(&minus;2, &minus;3)",
+          unit: "",
+          ans: 0,
+          explain: "x = (2(&minus;2) + 1(4)) / 3 = (&minus;4 + 4) / 3 = 0."
+        }
+      ]
+    }
+  ];
+
+  let quizSetIdx = 0;
+  const quizItemsEl = document.getElementById("quiz-items");
+  const quizSetLabel = document.getElementById("quiz-set-label");
+  const quizScoreEl = document.getElementById("quiz-score");
+  const quizForm = document.getElementById("quiz-form");
+
+  function renderQuizSet(idx) {
+    quizSetIdx = idx;
+    const set = QUIZ_SETS[idx];
+    quizSetLabel.textContent = set.label;
+    quizScoreEl.className = "quiz-score";
+    quizScoreEl.innerHTML = "";
+    quizItemsEl.innerHTML = set.items.map((item, i) => `
+      <div class="quiz-item">
+        <div class="quiz-head">
+          <label for="qz-${i}">Q${i + 1}. ${item.q}</label>
+          <span class="mark-chip">${item.marks}</span>
+        </div>
+        <div class="quiz-input-row">
+          <input id="qz-${i}" name="qz-${i}" type="text" inputmode="text" autocomplete="off" placeholder="Your answer" aria-label="Answer for question ${i + 1}">
+          ${item.unit ? `<span class="quiz-unit">${item.unit}</span>` : ""}
+        </div>
+        ${i === 2 ? `<div class="c-muted" style="font-size:12px;margin-top:6px;">In a 4-mark exam answer, show the formula, both x &amp; y, and box the final (x, y).</div>` : ""}
+        <div class="q-fb" id="qz-fb-${i}" role="status" aria-live="polite"></div>
+      </div>
+    `).join("");
+  }
+
+  function parseAnswer(raw) {
+    if (!raw) return NaN;
+    const cleaned = raw
+      .trim()
+      .replace(/\u2212|\u2013|\u2014/g, "-")
+      .replace(/\s*(units?|u)$/i, "")
+      .replace(/\s+/g, "");
+    if (!cleaned) return NaN;
+    return Number(cleaned);
+  }
+
+  quizForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const set = QUIZ_SETS[quizSetIdx];
+    const weights = [2, 2, 4];
+    let correctCount = 0;
+    let earnedMarks = 0;
+
+    set.items.forEach((item, i) => {
+      const inp = document.getElementById(`qz-${i}`);
+      const fb = document.getElementById(`qz-fb-${i}`);
+      const val = parseAnswer(inp.value);
+      const isRight = Number.isFinite(val) && Math.abs(val - item.ans) < 1e-6;
+      fb.className = `q-fb show ${isRight ? "ok" : "bad"}`;
+      if (isRight) {
+        correctCount++;
+        earnedMarks += weights[i];
+        inp.style.borderColor = "var(--green)";
+        fb.innerHTML = `&#10003; Correct! <span class="mono">${item.explain}</span>`;
+      } else {
+        inp.style.borderColor = "var(--coral)";
+        const ansLabel = fmtSign(String(item.ans)) + (item.unit ? ` ${item.unit}` : "");
+        fb.innerHTML = `&#10007; Expected <strong class="mono">${ansLabel}</strong>. <span class="c-muted">${item.explain}</span>`;
+      }
+    });
+
+    quizScoreEl.className = `quiz-score show${correctCount === 3 ? " perfect" : ""}`;
+    if (correctCount === 3) {
+      quizScoreEl.innerHTML = `&#127881; <strong>3 / 3 Correct (${earnedMarks} / 8 marks)!</strong> You own Coordinate Geometry. Try a fresh set to lock in speed!`;
+    } else if (correctCount > 0) {
+      quizScoreEl.innerHTML = `<strong>${correctCount} / 3 Correct (${earnedMarks} / 8 marks).</strong> Great start &mdash; read the crisp hint on any missed item and retry!`;
+    } else {
+      quizScoreEl.innerHTML = `<strong>0 / 3 Correct.</strong> Check the explanations above (or test the points in Stage 02 Explore!) and try again.`;
+    }
+  });
+
+  document.getElementById("btn-fresh-quiz").addEventListener("click", () => {
+    renderQuizSet((quizSetIdx + 1) % QUIZ_SETS.length);
+  });
+  document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+    renderQuizSet(0);
+  });
+
+  /* ── Initial Render ── */
+  syncInputsFromState();
+  setTab("distance");
+  updateDiscoverUI();
+  renderQuizSet(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Crect x='11' y='34' width='10' height='20' rx='2' fill='%2338d9ff'/%3E%3Crect x='27' y='16' width='10' height='38' rx='2' fill='%23ffc642'/%3E%3Crect x='43' y='26' width='10' height='28' rx='2' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Statistics Lab — Mean, Median &amp; Mode | V R TOGETHER</title>
+<style>
+  :root {
+    --bg: #060b16;
+    --card: #0e1b31;
+    --card2: #091324;
+    --line: rgba(56, 217, 255, 0.28);
+    --cyan: #38d9ff;
+    --amber: #ffc642;
+    --green: #34d399;
+    --coral: #fb7185;
+    --text: #f4f8ff;
+    --muted: #a9bed8;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 22% 8%, #162b4f 0%, #060b16 58%);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--cyan); }
+  code, .mono {
+    font-family: ui-monospace, Consolas, monospace;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 56px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(14, 27, 49, 0.85);
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .back-link:hover { border-color: var(--cyan); background: #132542; }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 198, 66, 0.55);
+    background: rgba(255, 198, 66, 0.1);
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero { margin-bottom: 22px; }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 720px;
+  }
+  .hero strong { color: var(--text); }
+  .stage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stage-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, 0.25);
+    background: rgba(56, 217, 255, 0.08);
+    color: var(--cyan);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .stage-nav a:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(255, 198, 66, 0.08);
+  }
+
+  /* Cards & Stages */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .stage-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background: rgba(56, 217, 255, 0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(56, 217, 255, 0.35);
+  }
+  .stage-tag.amber { background: rgba(255, 198, 66, 0.14); color: var(--amber); border-color: rgba(255, 198, 66, 0.4); }
+  .stage-tag.green { background: rgba(52, 211, 153, 0.14); color: var(--green); border-color: rgba(52, 211, 153, 0.4); }
+  .stage-tag.coral { background: rgba(251, 113, 133, 0.14); color: var(--coral); border-color: rgba(251, 113, 133, 0.4); }
+  .card h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 1.25;
+  }
+  .sub {
+    margin: 4px 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  /* Buttons & Inputs */
+  button, input, select {
+    font-family: inherit;
+    font-size: 15px;
+  }
+  button {
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, border-color .15s ease, background .15s ease;
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--cyan);
+    background: #11223d;
+  }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(56, 217, 255, 0.22), rgba(56, 217, 255, 0.1));
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .btn-amber {
+    background: linear-gradient(135deg, rgba(255, 198, 66, 0.24), rgba(255, 198, 66, 0.1));
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* Choice buttons (Predict & Traps) */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .choice-btn {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    line-height: 1.35;
+  }
+  .choice-btn .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: rgba(169, 190, 216, 0.4);
+  }
+  .choice-btn.correct {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--text);
+  }
+  .choice-btn.correct .dot { background: var(--green); }
+  .choice-btn.wrong {
+    border-color: var(--coral);
+    background: rgba(251, 113, 133, 0.14);
+    color: var(--text);
+  }
+  .choice-btn.wrong .dot { background: var(--coral); }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    border: 1px solid transparent;
+    background: var(--card2);
+  }
+  .feedback.ok {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(52, 211, 153, 0.1);
+    color: #d6fff0;
+  }
+  .feedback.warn {
+    border-color: rgba(251, 113, 133, 0.45);
+    background: rgba(251, 113, 133, 0.1);
+    color: #ffe2e7;
+  }
+  .feedback.info {
+    border-color: rgba(255, 198, 66, 0.42);
+    background: rgba(255, 198, 66, 0.09);
+    color: #fff2cc;
+  }
+  .hidden { display: none !important; }
+
+  .score-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(56, 217, 255, 0.08);
+    border: 1px solid rgba(56, 217, 255, 0.25);
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 14px;
+    margin: 6px 0 4px;
+  }
+
+  /* Explore Controls */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn.active {
+    border-color: var(--amber);
+    background: rgba(255, 198, 66, 0.15);
+    color: var(--amber);
+  }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .metric {
+    background: var(--card2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .metric .lbl {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .metric .val {
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 800;
+    margin-top: 2px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .metric.mean .val { color: var(--green); }
+  .metric.median .val { color: var(--cyan); }
+  .metric.mode .val { color: var(--amber); }
+  .metric.total .val { color: var(--text); }
+
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    flex: 1 1 110px;
+    min-height: 44px;
+    font-weight: 700;
+  }
+  .tab-btn.active-mean {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--green);
+  }
+  .tab-btn.active-median {
+    border-color: var(--cyan);
+    background: rgba(56, 217, 255, 0.16);
+    color: var(--cyan);
+  }
+  .tab-btn.active-mode {
+    border-color: var(--amber);
+    background: rgba(255, 198, 66, 0.16);
+    color: var(--amber);
+  }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, 0.2);
+    border-radius: 14px;
+  }
+  .sub-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sub-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+  .sub-btn.active {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--green);
+  }
+  .assumed-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .assumed-wrap select {
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Explore two-column grid on desktop */
+  .explore-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .explore-grid > * {
+    min-width: 0;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    border: 1px solid rgba(56, 217, 255, 0.22);
+    border-radius: 14px;
+    background: var(--card2);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    white-space: nowrap;
+  }
+  th {
+    background: rgba(56, 217, 255, 0.09);
+    color: var(--cyan);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tfoot td {
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 800;
+    border-top: 1px solid rgba(56, 217, 255, 0.3);
+    color: var(--text);
+  }
+
+  .freq-input {
+    width: 68px;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, 0.38);
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+
+  tr.row-median td {
+    background: rgba(56, 217, 255, 0.14);
+  }
+  tr.row-median td:first-child {
+    box-shadow: inset 3px 0 0 var(--cyan);
+  }
+  tr.row-prev-cf td {
+    background: rgba(52, 211, 153, 0.09);
+  }
+  tr.row-mode-f1 td {
+    background: rgba(255, 198, 66, 0.16);
+  }
+  tr.row-mode-f1 td:first-child {
+    box-shadow: inset 3px 0 0 var(--amber);
+  }
+  tr.row-mode-adj td {
+    background: rgba(255, 198, 66, 0.07);
+  }
+
+  .role-pill {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .pill-cyan { background: rgba(56, 217, 255, 0.2); color: var(--cyan); border: 1px solid rgba(56, 217, 255, 0.45); }
+  .pill-green { background: rgba(52, 211, 153, 0.18); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+  .pill-amber { background: rgba(255, 198, 66, 0.2); color: var(--amber); border: 1px solid rgba(255, 198, 66, 0.5); }
+  .pill-muted { background: rgba(169, 190, 216, 0.12); color: var(--muted); }
+
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .link-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: transparent;
+    border-color: rgba(169, 190, 216, 0.28);
+    color: var(--muted);
+  }
+
+  /* Histogram container */
+  .plot-box {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, 0.25);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .plot-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Formula Card */
+  .formula-card {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(14, 27, 49, 0.95), rgba(9, 19, 36, 0.98));
+    border: 1px solid var(--line);
+  }
+  .formula-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .f-line {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(13.5px, 2.2vw, 15.5px);
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+    color: var(--text);
+    overflow-x: auto;
+  }
+  .f-line:last-child { border-bottom: none; padding-bottom: 0; }
+  .f-ans {
+    font-weight: 800;
+    color: var(--green);
+    font-size: 17px;
+  }
+  .f-ans.cyan { color: var(--cyan); }
+  .f-ans.amber { color: var(--amber); }
+
+  /* Question-First WHY callout */
+  .why-box {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: rgba(255, 198, 66, 0.08);
+    border: 1px solid rgba(255, 198, 66, 0.42);
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .why-box .why-q {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 6px;
+  }
+  .why-box ul { margin: 4px 0 0 18px; padding: 0; color: var(--muted); }
+  .why-box li { margin-bottom: 4px; }
+  .why-box strong { color: var(--text); }
+  .step-why {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(255, 198, 66, 0.08);
+    border-left: 3px solid var(--amber);
+    color: #fff6d6;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .step-why strong { color: var(--amber); }
+
+  /* Custom Textbook Table builder */
+  .custom-builder {
+    margin: 10px 0 14px;
+    border: 1px dashed rgba(56, 217, 255, 0.42);
+    border-radius: 14px;
+    background: rgba(9, 19, 36, 0.72);
+    padding: 10px 14px;
+  }
+  .custom-builder summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--cyan);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .cb-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cb-field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .cb-field input {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, 0.35);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 15px;
+    font-family: ui-monospace, Consolas, monospace;
+    width: 100%;
+  }
+  .cb-note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+  .quiz-set-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .quiz-set-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 217, 255, 0.1);
+    border: 1px solid rgba(56, 217, 255, 0.3);
+  }
+
+  /* Notice banner */
+  .notice {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 198, 66, 0.1);
+    border: 1px solid rgba(255, 198, 66, 0.38);
+    color: #ffeab0;
+    font-size: 13.5px;
+  }
+  .notice.coral {
+    background: rgba(251, 113, 133, 0.12);
+    border-color: rgba(251, 113, 133, 0.45);
+    color: #ffdce2;
+  }
+
+  /* Discover: 8-mark walkthrough */
+  .walk-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .walk-progress {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    background: rgba(255, 198, 66, 0.1);
+    border: 1px solid rgba(255, 198, 66, 0.35);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .step-card {
+    min-width: 0;
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, 0.22);
+    border-radius: 14px;
+    padding: 14px;
+    animation: fadeIn .2s ease;
+  }
+  .step-card.highlight {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 1px rgba(255, 198, 66, 0.25);
+  }
+  .step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-title {
+    font-weight: 700;
+    color: var(--cyan);
+    font-size: 14.5px;
+  }
+  .mark-badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .boxed-ans {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--amber);
+    background: rgba(255, 198, 66, 0.1);
+    color: var(--amber);
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Trap cards */
+  .trap-item {
+    background: var(--card2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .trap-item:last-child { margin-bottom: 0; }
+  .trap-q {
+    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 15.5px;
+  }
+  .trap-q span { color: var(--coral); margin-right: 6px; }
+
+  /* Own It Quiz */
+  .quiz-item {
+    background: var(--card2);
+    border: 1px solid rgba(56, 217, 255, 0.2);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .quiz-head label {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .quiz-marks {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .quiz-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .quiz-input {
+    width: 150px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 217, 255, 0.42);
+    background: var(--card);
+    color: var(--text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--muted);
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  footer a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  footer a:hover { color: var(--amber); }
+
+  @media (max-width: 820px) {
+    .explore-grid { grid-template-columns: 1fr; }
+    .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .walk-progress { margin-left: 0; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px 10px 44px; }
+    .card { padding: 14px 12px; border-radius: 16px; }
+    th, td { padding: 7px 5px; font-size: 12.5px; }
+    .freq-input { width: 54px; padding: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="back-link" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand-pill">V R TOGETHER &bull; CH 13</span>
+  </header>
+
+  <section class="hero">
+    <h1>Statistics Lab &mdash; Mean, Median &amp; Mode</h1>
+    <p>
+      Master grouped data visually for <strong>AP SSC 10th Maths</strong> (Ref: 12 marks &mdash; 4 + 8 in Section III &amp; IV).
+      Edit any frequency, watch the histogram and formulas update live, and learn every board-exam step mark:
+      <strong>Predict &rarr; Explore &rarr; Discover &rarr; Understand &rarr; Own</strong>.
+    </p>
+    <p style="margin:-8px 0 14px;font-size:12.5px;color:var(--muted);">
+      Ref: 12 marks (verify final weights against official BSEAP 2027 blueprint PDF).
+    </p>
+    <nav class="stage-nav" aria-label="Lesson stages">
+      <a href="#predict">01 / Predict</a>
+      <a href="#explore">02 / Explore</a>
+      <a href="#discover">03 / Discover</a>
+      <a href="#understand">04 / Understand</a>
+      <a href="#own">05 / Own</a>
+    </nav>
+  </section>
+
+  <!-- 01 / PREDICT -->
+  <section class="card" id="predict" aria-labelledby="predict-title">
+    <div class="stage-head">
+      <span class="stage-tag amber">01 / Predict</span>
+      <h2 id="predict-title">Before Any Formula: Spot the Outlier</h2>
+    </div>
+    <p class="sub">
+      A student&rsquo;s 5 quiz scores are <strong class="mono">{10, 12, 12, 14, 92}</strong>.
+      Which average best describes a <em>typical</em> score?
+    </p>
+    <div class="choices" id="predict-choices" role="group" aria-label="Predict question choices">
+      <button type="button" class="choice-btn" data-choice="mean">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Mean = 28 (pulled high by 92)</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="median">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Median = 12 (the middle score)</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="sum">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Sum = 140</span>
+      </button>
+    </div>
+    <div id="predict-feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="card" id="explore" aria-labelledby="explore-title">
+    <div class="stage-head">
+      <span class="stage-tag">02 / Explore</span>
+      <h2 id="explore-title">Interactive Grouped Data Calculator &amp; Live Histogram</h2>
+    </div>
+    <p class="sub">
+      Pick a textbook preset, switch between <strong>Mean</strong>, <strong>Median</strong> &amp; <strong>Mode</strong>,
+      or edit any frequency <code>f&#7522;</code> (0&ndash;200) to see the table, formulas, and histogram react immediately.
+    </p>
+
+    <div class="preset-row" role="group" aria-label="Dataset presets">
+      <button type="button" class="preset-btn active" data-preset="wages">Daily Wages (Mean)</button>
+      <button type="button" class="preset-btn" data-preset="marks">Marks Distribution (Median)</button>
+      <button type="button" class="preset-btn" data-preset="ages">Patients' Ages (Mode)</button>
+    </div>
+
+    <details class="custom-builder" id="custom-builder">
+      <summary>&#43; Build Your Own Textbook Table (any class intervals!)</summary>
+      <p class="cb-note">Have a problem from your AP SCERT textbook or exam paper? Set the start value, class width <code>h</code>, and number of rows (3&ndash;8), then edit each frequency <code>f&#7522;</code> below.</p>
+      <div class="cb-grid">
+        <div class="cb-field">
+          <label for="cb-start">Start Value</label>
+          <input id="cb-start" type="text" inputmode="text" value="0" aria-label="Starting lower limit">
+        </div>
+        <div class="cb-field">
+          <label for="cb-width">Class Width (h)</label>
+          <input id="cb-width" type="text" inputmode="text" value="10" aria-label="Class width h">
+        </div>
+        <div class="cb-field">
+          <label for="cb-rows">Rows (3&ndash;8)</label>
+          <input id="cb-rows" type="number" min="3" max="8" step="1" value="5" aria-label="Number of classes">
+        </div>
+        <div class="cb-field">
+          <label for="cb-unit">Unit (optional)</label>
+          <input id="cb-unit" type="text" maxlength="12" value="marks" placeholder="marks, ₹, yrs" aria-label="Unit label">
+        </div>
+      </div>
+      <button type="button" class="btn-amber" id="cb-build-btn">Build My Table</button>
+      <p class="cb-note" id="cb-msg" role="status" aria-live="polite"></p>
+    </details>
+
+    <div class="summary-strip" aria-live="polite">
+      <div class="metric total">
+        <div class="lbl">Total N (&Sigma;f&#7522;)</div>
+        <div class="val" id="sum-n">50</div>
+      </div>
+      <div class="metric mean">
+        <div class="lbl">Mean (x&#772;)</div>
+        <div class="val" id="sum-mean">145.2</div>
+      </div>
+      <div class="metric median">
+        <div class="lbl">Median</div>
+        <div class="val" id="sum-median">138.57</div>
+      </div>
+      <div class="metric mode">
+        <div class="lbl">Mode</div>
+        <div class="val" id="sum-mode">125</div>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Central tendency method">
+      <button type="button" role="tab" id="tab-mean" class="tab-btn active-mean" aria-selected="true" tabindex="0" data-tab="mean">Mean (x&#772;)</button>
+      <button type="button" role="tab" id="tab-median" class="tab-btn" aria-selected="false" tabindex="-1" data-tab="median">Median</button>
+      <button type="button" role="tab" id="tab-mode" class="tab-btn" aria-selected="false" tabindex="-1" data-tab="mode">Mode</button>
+    </div>
+
+    <div class="sub-controls" id="mean-sub-controls">
+      <div class="sub-pills" role="group" aria-label="Mean calculation method">
+        <button type="button" class="sub-btn active" data-mean-method="direct">Direct Method</button>
+        <button type="button" class="sub-btn" data-mean-method="assumed">Assumed Mean</button>
+        <button type="button" class="sub-btn" data-mean-method="step">Step-Deviation</button>
+      </div>
+      <div class="assumed-wrap hidden" id="assumed-picker-wrap">
+        <label for="assumed-select">Assumed Mean <code>a</code>:</label>
+        <select id="assumed-select" aria-label="Choose assumed mean a"></select>
+      </div>
+    </div>
+
+    <div class="explore-grid">
+      <div>
+        <div class="table-wrap">
+          <table id="calc-table" aria-label="Grouped frequency calculation table">
+            <thead id="calc-thead"></thead>
+            <tbody id="calc-tbody"></tbody>
+            <tfoot id="calc-tfoot"></tfoot>
+          </table>
+        </div>
+        <div class="table-actions">
+          <span id="preset-unit-note">Edit any frequency (0&ndash;200). Class width h = 20.</span>
+          <button type="button" class="link-btn" id="reset-preset-btn">Reset preset f&#7522;</button>
+        </div>
+        <div id="edge-notice" class="notice hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <div class="plot-box">
+          <svg id="hist-svg" viewBox="0 0 580 312" role="img" aria-label="Live grouped data histogram"></svg>
+          <div class="legend" id="hist-legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="formula-card" id="formula-card" aria-live="polite"></div>
+    <div class="why-box" id="why-box" aria-live="polite"></div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="card" id="discover" aria-labelledby="discover-title">
+    <div class="stage-head">
+      <span class="stage-tag green">03 / Discover</span>
+      <h2 id="discover-title">8-Mark Board Exam Template: Marks Distribution (Median)</h2>
+    </div>
+    <p class="sub">
+      Follow how Vasishta Sir secures <strong>8 / 8 marks</strong> on the classic AP SSC Median question:
+      <em>0&ndash;10: 5, 10&ndash;20: 8, 20&ndash;30: 20, 30&ndash;40: 15, 40&ndash;50: 7, 50&ndash;60: 5</em>.
+    </p>
+    <div class="walk-controls">
+      <button type="button" class="btn-primary" id="walk-next-btn">Teach Me (Next Step)</button>
+      <button type="button" id="walk-prev-btn">Previous Step</button>
+      <button type="button" class="btn-amber" id="walk-all-btn">Solve Fully</button>
+      <button type="button" id="walk-reset-btn">Reset</button>
+      <span class="walk-progress" id="walk-progress">Step 1 / 6</span>
+    </div>
+    <div class="steps" id="walk-steps" aria-live="polite"></div>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="card" id="understand" aria-labelledby="understand-title">
+    <div class="stage-head">
+      <span class="stage-tag coral">04 / Understand</span>
+      <h2 id="understand-title">3 AP SSC Exam Traps &mdash; Don&rsquo;t Lose Easy Marks!</h2>
+    </div>
+    <p class="sub">Tap the answer you think is right for each common Class 10 mistake.</p>
+
+    <div class="trap-item" data-trap="0">
+      <p class="trap-q"><span>Trap 1:</span> In the Median formula, which <code>cf</code> do you substitute?</p>
+      <div class="choices">
+        <button type="button" class="choice-btn" data-opt="0"><span class="dot" aria-hidden="true"></span><span><code>cf</code> of the median class itself</span></button>
+        <button type="button" class="choice-btn" data-opt="1"><span class="dot" aria-hidden="true"></span><span><code>cf</code> of the class JUST BEFORE the median class</span></button>
+        <button type="button" class="choice-btn" data-opt="2"><span class="dot" aria-hidden="true"></span><span>Total <code>N</code></span></button>
+      </div>
+      <div class="feedback hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="trap-item" data-trap="1">
+      <p class="trap-q"><span>Trap 2:</span> For class interval <code>120&ndash;140</code>, what is the class mark <code>x&#7522;</code>?</p>
+      <div class="choices">
+        <button type="button" class="choice-btn" data-opt="0"><span class="dot" aria-hidden="true"></span><span>120</span></button>
+        <button type="button" class="choice-btn" data-opt="1"><span class="dot" aria-hidden="true"></span><span>130</span></button>
+        <button type="button" class="choice-btn" data-opt="2"><span class="dot" aria-hidden="true"></span><span>140</span></button>
+      </div>
+      <div class="feedback hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="trap-item" data-trap="2">
+      <p class="trap-q"><span>Trap 3:</span> Which empirical formula connects Mean, Median &amp; Mode?</p>
+      <div class="choices">
+        <button type="button" class="choice-btn" data-opt="0"><span class="dot" aria-hidden="true"></span><span>3 Median = Mode + 2 Mean</span></button>
+        <button type="button" class="choice-btn" data-opt="1"><span class="dot" aria-hidden="true"></span><span>2 Median = Mode + 3 Mean</span></button>
+        <button type="button" class="choice-btn" data-opt="2"><span class="dot" aria-hidden="true"></span><span>Mean = Mode + Median</span></button>
+      </div>
+      <div class="feedback hidden" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="card" id="own" aria-labelledby="own-title">
+    <div class="stage-head">
+      <span class="stage-tag amber">05 / Own It</span>
+      <h2 id="own-title">Self-Check Mini Quiz (7 Marks Practice)</h2>
+    </div>
+    <p class="sub">Solve these three board-style items on paper, type your answers, and check instantly.</p>
+
+    <div class="quiz-set-bar">
+      <span class="quiz-set-badge" id="quiz-set-badge">Practice Set 1 of 4 (Default)</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="quiz-fresh-btn" class="link-btn">Try Fresh Questions</button>
+        <button type="button" id="quiz-reset-set-btn" class="link-btn">Default Set</button>
+      </div>
+    </div>
+
+    <form id="quiz-form" novalidate>
+      <div class="quiz-item">
+        <div class="quiz-head">
+          <label for="q1" id="q1-label">Q1. Find the class mark (<code>x&#7522;</code>) of the interval <code>25&ndash;40</code>.</label>
+          <span class="quiz-marks">1 mark</span>
+        </div>
+        <div class="quiz-input-row">
+          <input id="q1" class="quiz-input" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 32.5" aria-label="Answer for Question 1">
+        </div>
+        <div id="q1-fb" class="feedback hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-head">
+          <label for="q2" id="q2-label">Q2. If <code>Mode = 18</code> and <code>Mean = 12</code>, find the <strong>Median</strong> using <code>3 Median = Mode + 2 Mean</code>.</label>
+          <span class="quiz-marks">2 marks</span>
+        </div>
+        <div class="quiz-input-row">
+          <input id="q2" class="quiz-input" type="text" inputmode="text" autocomplete="off" placeholder="Enter Median" aria-label="Answer for Question 2">
+        </div>
+        <div id="q2-fb" class="feedback hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-head">
+          <label for="q3" id="q3-label">Q3. Given <code>N = 50</code>, <code>l = 20</code>, preceding <code>cf = 14</code>, <code>f = 11</code>, <code>h = 10</code>, find the <strong>Median</strong>.</label>
+          <span class="quiz-marks">4 marks</span>
+        </div>
+        <div class="quiz-input-row">
+          <input id="q3" class="quiz-input" type="text" inputmode="text" autocomplete="off" placeholder="Enter Median" aria-label="Answer for Question 3">
+        </div>
+        <div id="q3-fb" class="feedback hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="submit" class="btn-amber">Check My Answers</button>
+        <button type="button" id="quiz-clear-btn">Clear</button>
+        <span id="quiz-score" class="score-strip hidden" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think &bull; Discover &bull; Grow</span>
+    <div class="footer-links">
+      <a href="../">&larr; All Interactive Lessons</a>
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const PRESETS = {
+    wages: {
+      name: "Daily Wages (Mean)",
+      unit: "₹",
+      axisLabel: "Daily Wages (₹)",
+      defaultAssumedIdx: 2,
+      classes: [
+        { lo: 100, hi: 120, f: 12 },
+        { lo: 120, hi: 140, f: 14 },
+        { lo: 140, hi: 160, f: 8 },
+        { lo: 160, hi: 180, f: 6 },
+        { lo: 180, hi: 200, f: 10 }
+      ]
+    },
+    marks: {
+      name: "Marks Distribution (Median)",
+      unit: "marks",
+      axisLabel: "Marks",
+      defaultAssumedIdx: 2,
+      classes: [
+        { lo: 0, hi: 10, f: 5 },
+        { lo: 10, hi: 20, f: 8 },
+        { lo: 20, hi: 30, f: 20 },
+        { lo: 30, hi: 40, f: 15 },
+        { lo: 40, hi: 50, f: 7 },
+        { lo: 50, hi: 60, f: 5 }
+      ]
+    },
+    ages: {
+      name: "Patients' Ages (Mode)",
+      unit: "yrs",
+      axisLabel: "Age (years)",
+      defaultAssumedIdx: 2,
+      classes: [
+        { lo: 5, hi: 15, f: 6 },
+        { lo: 15, hi: 25, f: 11 },
+        { lo: 25, hi: 35, f: 21 },
+        { lo: 35, hi: 45, f: 23 },
+        { lo: 45, hi: 55, f: 14 },
+        { lo: 55, hi: 65, f: 5 }
+      ]
+    }
+  };
+
+  let state = {
+    presetKey: "wages",
+    freqs: PRESETS.wages.classes.map(c => c.f),
+    tab: "mean",
+    meanMethod: "direct",
+    assumedIdx: PRESETS.wages.defaultAssumedIdx,
+    walkStep: 1
+  };
+
+  function fmt(num, dp = 2) {
+    if (!Number.isFinite(num)) return "—";
+    const cleaned = Math.abs(num) < 1e-9 ? 0 : num;
+    const rounded = Number(cleaned.toFixed(dp));
+    return String(rounded);
+  }
+
+  function fmtSigned(num, dp = 2) {
+    const val = Math.abs(num) < 1e-9 ? 0 : Number(num.toFixed(dp));
+    return val < 0 ? `(${val})` : String(val);
+  }
+
+  function fmtUnit(num, unit, dp = 2) {
+    const valStr = fmt(num, dp);
+    if (valStr === "—") return valStr;
+    return unit === "₹" ? `₹${valStr}` : `${valStr} ${unit}`;
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  /* 01 / PREDICT */
+  const predictBtns = document.querySelectorAll("#predict-choices .choice-btn");
+  const predictFb = document.getElementById("predict-feedback");
+  predictBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const choice = btn.dataset.choice;
+      predictBtns.forEach(b => b.classList.remove("correct", "wrong"));
+      predictFb.classList.remove("hidden", "ok", "warn", "info");
+      if (choice === "median") {
+        btn.classList.add("correct");
+        predictFb.classList.add("ok");
+        predictFb.innerHTML =
+          "<strong>Spot on!</strong> In <code>{10, 12, 12, 14, 92}</code>, four of the five scores sit between 10 and 14. " +
+          "The <strong>Median = 12</strong> (middle score) ignores the extreme outlier <code>92</code>, whereas the " +
+          "Mean is pulled up to <code>140 / 5 = 28</code> — higher than 80% of the scores! (The Mode is also <code>12</code> here.)";
+      } else if (choice === "mean") {
+        btn.classList.add("wrong");
+        predictFb.classList.add("warn");
+        predictFb.innerHTML =
+          "<strong>Great try — classic outlier trap!</strong> Notice that <code>Mean = 28</code> is larger than <em>four out of five</em> scores! " +
+          "The single jump to <code>92</code> pulls the Mean way up. Try <strong>Median = 12</strong> — it stays right at the heart of the data.";
+      } else {
+        btn.classList.add("wrong");
+        predictFb.classList.add("warn");
+        predictFb.innerHTML =
+          "<strong>Close, but 140 is the total, not an average.</strong> A typical score should sit near the center of " +
+          "<code>{10, 12, 12, 14, 92}</code>. Tap <strong>Median = 12</strong> to see why it resists the outlier 92.";
+      }
+    });
+  });
+
+  /* 02 / EXPLORE — STATS ENGINE */
+  function computeStats() {
+    const preset = PRESETS[state.presetKey];
+    const rows = preset.classes.map((c, i) => {
+      const f = state.freqs[i];
+      const xi = (c.lo + c.hi) / 2;
+      const width = c.hi - c.lo;
+      return { idx: i, lo: c.lo, hi: c.hi, f, xi, width, fx: f * xi };
+    });
+
+    const widths = rows.map(r => r.width);
+    const uniformWidth = widths.every(w => Math.abs(w - widths[0]) < 1e-9);
+    const h = rows[0].width;
+    const N = rows.reduce((s, r) => s + r.f, 0);
+
+    // Cumulative frequencies
+    let cum = 0;
+    rows.forEach(r => {
+      cum += r.f;
+      r.cf = cum;
+    });
+
+    // Mean (Direct, Assumed, Step-Deviation)
+    const sumFX = rows.reduce((s, r) => s + r.fx, 0);
+    const aIdx = Math.max(0, Math.min(rows.length - 1, state.assumedIdx));
+    const a = rows[aIdx].xi;
+    rows.forEach(r => {
+      r.di = r.xi - a;
+      r.fdi = r.f * r.di;
+      r.ui = h !== 0 ? (r.xi - a) / h : 0;
+      r.fui = r.f * r.ui;
+    });
+    const sumFD = rows.reduce((s, r) => s + r.fdi, 0);
+    const sumFU = rows.reduce((s, r) => s + r.fui, 0);
+    const mean = N > 0 ? sumFX / N : NaN;
+
+    // Median
+    let medianIdx = -1;
+    let median = NaN;
+    let medianInfo = null;
+    if (N > 0) {
+      const half = N / 2;
+      medianIdx = rows.findIndex(r => r.cf >= half);
+      if (medianIdx >= 0) {
+        const mr = rows[medianIdx];
+        const cfPrev = medianIdx > 0 ? rows[medianIdx - 1].cf : 0;
+        if (mr.f > 0) {
+          median = mr.lo + ((half - cfPrev) / mr.f) * mr.width;
+          medianInfo = { half, l: mr.lo, cfPrev, f: mr.f, h: mr.width, label: `${mr.lo}–${mr.hi}` };
+        }
+      }
+    }
+
+    // Mode
+    let modalIdx = -1;
+    let mode = NaN;
+    let modeInfo = null;
+    let maxF = 0;
+    let minF = 0;
+    let tiedModalCount = 0;
+    let modeUniform = false;
+    let modeFlatError = false;
+
+    if (N > 0) {
+      maxF = Math.max(...rows.map(r => r.f));
+      minF = Math.min(...rows.map(r => r.f));
+      const maxIndices = rows.filter(r => r.f === maxF).map(r => r.idx);
+      tiedModalCount = maxIndices.length;
+      if (maxF === minF || maxIndices.length === rows.length) {
+        modeUniform = true;
+        modeFlatError = true;
+      } else {
+        modalIdx = maxIndices[0];
+        const modRow = rows[modalIdx];
+        const f1 = modRow.f;
+        const f0 = modalIdx > 0 ? rows[modalIdx - 1].f : 0;
+        const f2 = modalIdx < rows.length - 1 ? rows[modalIdx + 1].f : 0;
+        const denom = 2 * f1 - f0 - f2;
+        if (denom === 0) {
+          modeFlatError = true;
+        } else {
+          mode = modRow.lo + ((f1 - f0) / denom) * modRow.width;
+        }
+        modeInfo = {
+          l: modRow.lo, f1, f0, f2, h: modRow.width, denom,
+          label: `${modRow.lo}–${modRow.hi}`,
+          isFirst: modalIdx === 0,
+          isLast: modalIdx === rows.length - 1
+        };
+      }
+    }
+
+    return {
+      preset, rows, h, uniformWidth, N,
+      sumFX, a, aIdx, sumFD, sumFU, mean,
+      medianIdx, median, medianInfo,
+      modalIdx, mode, modeInfo, maxF, tiedModalCount, modeUniform, modeFlatError
+    };
+  }
+
+  function populateAssumedSelect(stats) {
+    const sel = document.getElementById("assumed-select");
+    const current = stats.aIdx;
+    sel.innerHTML = stats.rows.map(r =>
+      `<option value="${r.idx}" ${r.idx === current ? "selected" : ""}>${fmt(r.xi, 1)} (${r.lo}–${r.hi})</option>`
+    ).join("");
+  }
+
+  function renderSummary(stats) {
+    document.getElementById("sum-n").textContent = String(stats.N);
+    document.getElementById("sum-mean").textContent = stats.N > 0 ? fmt(stats.mean, 2) : "—";
+    document.getElementById("sum-median").textContent = stats.N > 0 && Number.isFinite(stats.median) ? fmt(stats.median, 2) : "—";
+    document.getElementById("sum-mode").textContent =
+      stats.N > 0 && Number.isFinite(stats.mode) ? fmt(stats.mode, 2) : "—";
+  }
+
+  function renderTable(stats) {
+    const thead = document.getElementById("calc-thead");
+    const tbody = document.getElementById("calc-tbody");
+    const tfoot = document.getElementById("calc-tfoot");
+
+    const unitNote = document.getElementById("preset-unit-note");
+    unitNote.textContent = `Edit any fᵢ (0–200). Class width h = ${stats.uniformWidth ? stats.h : "varies"}.`;
+
+    if (state.tab === "mean") {
+      if (state.meanMethod === "direct") {
+        thead.innerHTML = `<tr><th>Class</th><th>f&#7522;</th><th>x&#7522;</th><th>f&#7522;x&#7522;</th></tr>`;
+        tbody.innerHTML = stats.rows.map(r => `
+          <tr>
+            <td class="mono">${r.lo}&ndash;${r.hi}</td>
+            <td><input class="freq-input" type="number" min="0" max="200" step="1" value="${r.f}" data-idx="${r.idx}" aria-label="Frequency for class ${r.lo} to ${r.hi}"></td>
+            <td class="mono">${fmt(r.xi, 1)}</td>
+            <td class="mono">${fmt(r.fx, 1)}</td>
+          </tr>
+        `).join("");
+        tfoot.innerHTML = `<tr><td>Total</td><td class="mono">&Sigma;f&#7522; = ${stats.N}</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;x&#7522; = ${fmt(stats.sumFX, 1)}</td></tr>`;
+      } else if (state.meanMethod === "assumed") {
+        thead.innerHTML = `<tr><th>Class</th><th>f&#7522;</th><th>x&#7522;</th><th>d&#7522; = x&#7522;&minus;a</th><th>f&#7522;d&#7522;</th></tr>`;
+        tbody.innerHTML = stats.rows.map(r => `
+          <tr class="${r.idx === stats.aIdx ? "row-prev-cf" : ""}">
+            <td class="mono">${r.lo}&ndash;${r.hi}</td>
+            <td><input class="freq-input" type="number" min="0" max="200" step="1" value="${r.f}" data-idx="${r.idx}" aria-label="Frequency for class ${r.lo} to ${r.hi}"></td>
+            <td class="mono">${fmt(r.xi, 1)}${r.idx === stats.aIdx ? ' <span class="role-pill pill-green">a</span>' : ""}</td>
+            <td class="mono">${fmt(r.di, 1)}</td>
+            <td class="mono">${fmt(r.fdi, 1)}</td>
+          </tr>
+        `).join("");
+        tfoot.innerHTML = `<tr><td>Total</td><td class="mono">${stats.N}</td><td>&mdash;</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;d&#7522; = ${fmt(stats.sumFD, 1)}</td></tr>`;
+      } else {
+        thead.innerHTML = `<tr><th>Class</th><th>f&#7522;</th><th>x&#7522;</th><th>u&#7522; = (x&#7522;&minus;a)/h</th><th>f&#7522;u&#7522;</th></tr>`;
+        tbody.innerHTML = stats.rows.map(r => `
+          <tr class="${r.idx === stats.aIdx ? "row-prev-cf" : ""}">
+            <td class="mono">${r.lo}&ndash;${r.hi}</td>
+            <td><input class="freq-input" type="number" min="0" max="200" step="1" value="${r.f}" data-idx="${r.idx}" aria-label="Frequency for class ${r.lo} to ${r.hi}"></td>
+            <td class="mono">${fmt(r.xi, 1)}${r.idx === stats.aIdx ? ' <span class="role-pill pill-green">a</span>' : ""}</td>
+            <td class="mono">${fmt(r.ui, 2)}</td>
+            <td class="mono">${fmt(r.fui, 2)}</td>
+          </tr>
+        `).join("");
+        tfoot.innerHTML = `<tr><td>Total</td><td class="mono">${stats.N}</td><td>&mdash;</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;u&#7522; = ${fmt(stats.sumFU, 2)}</td></tr>`;
+      }
+    } else if (state.tab === "median") {
+      thead.innerHTML = `<tr><th>Class</th><th>f&#7522;</th><th>cf (Cumul.)</th><th>Role</th></tr>`;
+      tbody.innerHTML = stats.rows.map(r => {
+        const isMed = r.idx === stats.medianIdx;
+        const isPrev = stats.medianIdx > 0 && r.idx === stats.medianIdx - 1;
+        const cls = isMed ? "row-median" : (isPrev ? "row-prev-cf" : "");
+        let role = `<span class="role-pill pill-muted">&mdash;</span>`;
+        if (isMed) role = `<span class="role-pill pill-cyan">Median Class (l, f)</span>`;
+        else if (isPrev) role = `<span class="role-pill pill-green">Use this cf!</span>`;
+        return `
+          <tr class="${cls}">
+            <td class="mono">${r.lo}&ndash;${r.hi}</td>
+            <td><input class="freq-input" type="number" min="0" max="200" step="1" value="${r.f}" data-idx="${r.idx}" aria-label="Frequency for class ${r.lo} to ${r.hi}"></td>
+            <td class="mono">${r.cf}</td>
+            <td>${role}</td>
+          </tr>
+        `;
+      }).join("");
+      tfoot.innerHTML = `<tr><td>Total</td><td class="mono">N = ${stats.N}</td><td class="mono">N/2 = ${stats.N > 0 ? fmt(stats.N / 2, 1) : "—"}</td><td>${stats.medianInfo ? `Class: ${stats.medianInfo.label}` : "—"}</td></tr>`;
+    } else {
+      thead.innerHTML = `<tr><th>Class</th><th>f&#7522;</th><th>Role</th></tr>`;
+      tbody.innerHTML = stats.rows.map(r => {
+        const isF1 = r.idx === stats.modalIdx;
+        const isF0 = stats.modalIdx > 0 && r.idx === stats.modalIdx - 1;
+        const isF2 = stats.modalIdx >= 0 && r.idx === stats.modalIdx + 1;
+        const cls = isF1 ? "row-mode-f1" : (isF0 || isF2 ? "row-mode-adj" : "");
+        let role = `<span class="role-pill pill-muted">&mdash;</span>`;
+        if (isF1) role = `<span class="role-pill pill-amber">f&#8321; (Modal &mdash; max!)</span>`;
+        else if (isF0) role = `<span class="role-pill pill-cyan">f&#8320; (before)</span>`;
+        else if (isF2) role = `<span class="role-pill pill-green">f&#8322; (after)</span>`;
+        return `
+          <tr class="${cls}">
+            <td class="mono">${r.lo}&ndash;${r.hi}</td>
+            <td><input class="freq-input" type="number" min="0" max="200" step="1" value="${r.f}" data-idx="${r.idx}" aria-label="Frequency for class ${r.lo} to ${r.hi}"></td>
+            <td>${role}</td>
+          </tr>
+        `;
+      }).join("");
+      tfoot.innerHTML = `<tr><td>Total</td><td class="mono">N = ${stats.N}</td><td>${stats.modeUniform ? "No unique mode" : (stats.modeInfo ? `Modal: ${stats.modeInfo.label}` : "—")}</td></tr>`;
+    }
+
+    // Bind live frequency editing
+    tbody.querySelectorAll(".freq-input").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.idx);
+        const raw = inp.value.trim();
+        let val = raw === "" ? 0 : Math.round(Number(raw));
+        if (!Number.isFinite(val)) val = 0;
+        if (val < 0) val = 0;
+        if (val > 200) val = 200;
+        state.freqs[idx] = val;
+        // Update everything except overwriting active input cursor if typing
+        updateAll(idx);
+      });
+      inp.addEventListener("blur", () => {
+        const idx = Number(inp.dataset.idx);
+        inp.value = String(state.freqs[idx]);
+      });
+    });
+  }
+
+  function renderFormulaCard(stats) {
+    const el = document.getElementById("formula-card");
+    if (stats.N === 0) {
+      el.innerHTML = `<h3>Formula &amp; Live Substitution</h3><div class="f-line">All frequencies are 0 (<code>&Sigma;f&#7522; = 0</code>). Increase at least one frequency to calculate Mean, Median &amp; Mode.</div>`;
+      return;
+    }
+
+    const unit = stats.preset.unit;
+    if (state.tab === "mean") {
+      if (state.meanMethod === "direct") {
+        el.innerHTML = `
+          <h3>Mean &mdash; Direct Method</h3>
+          <div class="f-line">x&#772; = &Sigma;(f&#7522;x&#7522;) / &Sigma;f&#7522;</div>
+          <div class="f-line">x&#772; = ${fmt(stats.sumFX, 1)} / ${stats.N}</div>
+          <div class="f-line">Answer: <span class="f-ans">x&#772; = ${fmtUnit(stats.mean, unit, 2)}</span></div>
+        `;
+      } else if (state.meanMethod === "assumed") {
+        el.innerHTML = `
+          <h3>Mean &mdash; Assumed Mean Method (a = ${fmt(stats.a, 1)})</h3>
+          <div class="f-line">x&#772; = a + (&Sigma;f&#7522;d&#7522; / &Sigma;f&#7522;) &nbsp;where d&#7522; = x&#7522; &minus; a</div>
+          <div class="f-line">x&#772; = ${fmt(stats.a, 1)} + (${fmt(stats.sumFD, 1)} / ${stats.N}) = ${fmt(stats.a, 1)} + ${fmtSigned(stats.sumFD / stats.N, 3)}</div>
+          <div class="f-line">Answer: <span class="f-ans">x&#772; = ${fmtUnit(stats.mean, unit, 2)}</span> &nbsp;<span style="color:var(--muted);font-size:13px;">(Same answer for every choice of a!)</span></div>
+        `;
+      } else {
+        const ratio = stats.sumFU / stats.N;
+        el.innerHTML = `
+          <h3>Mean &mdash; Step-Deviation Method (a = ${fmt(stats.a, 1)}, h = ${stats.h})</h3>
+          <div class="f-line">x&#772; = a + (&Sigma;f&#7522;u&#7522; / &Sigma;f&#7522;) &times; h &nbsp;where u&#7522; = (x&#7522; &minus; a) / h</div>
+          <div class="f-line">x&#772; = ${fmt(stats.a, 1)} + (${fmt(stats.sumFU, 2)} / ${stats.N}) &times; ${stats.h} = ${fmt(stats.a, 1)} + ${fmtSigned(ratio * stats.h, 3)}</div>
+          <div class="f-line">Answer: <span class="f-ans">x&#772; = ${fmtUnit(stats.mean, unit, 2)}</span></div>
+        `;
+      }
+    } else if (state.tab === "median") {
+      const m = stats.medianInfo;
+      el.innerHTML = `
+        <h3>Median &mdash; Grouped Data (${m.label})</h3>
+        <div class="f-line">Median = l + [(N/2 &minus; cf) / f] &times; h</div>
+        <div class="f-line">l = ${m.l}, &nbsp;N/2 = ${fmt(m.half, 1)}, &nbsp;preceding cf = ${m.cfPrev}, &nbsp;f = ${m.f}, &nbsp;h = ${m.h}</div>
+        <div class="f-line">Median = ${m.l} + [(${fmt(m.half, 1)} &minus; ${m.cfPrev}) / ${m.f}] &times; ${m.h} = ${m.l} + ${fmt(((m.half - m.cfPrev) / m.f) * m.h, 2)}</div>
+        <div class="f-line">Answer: <span class="f-ans cyan">Median = ${fmtUnit(stats.median, unit, 2)}</span></div>
+      `;
+    } else {
+      if (stats.modeUniform) {
+        el.innerHTML = `
+          <h3>Mode &mdash; Grouped Data</h3>
+          <div class="f-line">Mode = l + [(f&#8321; &minus; f&#8320;) / (2f&#8321; &minus; f&#8320; &minus; f&#8322;)] &times; h</div>
+          <div class="f-line" style="color:var(--amber);"><strong>No unique mode</strong> &mdash; all classes have equal frequency (flat distribution, f&#7522; = ${stats.maxF}).</div>
+        `;
+      } else {
+        const mo = stats.modeInfo;
+        if (stats.modeFlatError) {
+          el.innerHTML = `
+            <h3>Mode &mdash; Grouped Data (${mo.label})</h3>
+            <div class="f-line">Mode = l + [(f&#8321; &minus; f&#8320;) / (2f&#8321; &minus; f&#8320; &minus; f&#8322;)] &times; h</div>
+            <div class="f-line">Here f&#8320; = f&#8321; = f&#8322; = ${mo.f1}, so denominator 2f&#8321; &minus; f&#8320; &minus; f&#8322; = 0 (undefined unique mode).</div>
+          `;
+        } else {
+          const edgeNote = mo.isFirst ? " (first class &rArr; f&#8320; = 0)" : (mo.isLast ? " (last class &rArr; f&#8322; = 0)" : "");
+          const num = mo.f1 - mo.f0;
+          el.innerHTML = `
+            <h3>Mode &mdash; Grouped Data (${mo.label})${edgeNote}</h3>
+            <div class="f-line">Mode = l + [(f&#8321; &minus; f&#8320;) / (2f&#8321; &minus; f&#8320; &minus; f&#8322;)] &times; h</div>
+            <div class="f-line">l = ${mo.l}, &nbsp;f&#8321; = ${mo.f1}, &nbsp;f&#8320; = ${mo.f0}, &nbsp;f&#8322; = ${mo.f2}, &nbsp;h = ${mo.h}</div>
+            <div class="f-line">Mode = ${mo.l} + [(${mo.f1} &minus; ${mo.f0}) / (${2 * mo.f1} &minus; ${mo.f0} &minus; ${mo.f2})] &times; ${mo.h} = ${mo.l} + (${num} / ${mo.denom}) &times; ${mo.h}</div>
+            <div class="f-line">Answer: <span class="f-ans amber">Mode = ${fmtUnit(stats.mode, unit, 2)}</span></div>
+          `;
+        }
+      }
+    }
+  }
+
+  function renderWhyBox(stats) {
+    const box = document.getElementById("why-box");
+    if (!box) return;
+    if (stats.N === 0) {
+      box.innerHTML = `<div class="why-q">Why is the result blank?</div>We need at least one observation (<code>&Sigma;f&#7522; &gt; 0</code>) before finding a center!`;
+      return;
+    }
+    if (state.tab === "mean") {
+      if (state.meanMethod === "direct") {
+        box.innerHTML = `
+          <div class="why-q">Why do we do each step? (Direct Mean)</div>
+          <ul>
+            <li><strong>Why middle <code>x&#7522;</code>?</strong> Once numbers are grouped in a basket, we don't know each exact value — the midpoint is the fairest single stand-in.</li>
+            <li><strong>Why multiply <code>f&#7522; &times; x&#7522;</code>?</strong> Multiplication is fast addition (e.g., 12 workers at 110 means adding 110 twelve times).</li>
+            <li><strong>Why divide by <code>&Sigma;f&#7522;</code>?</strong> To share the total equally — giving one fair average value.</li>
+          </ul>`;
+      } else if (state.meanMethod === "assumed") {
+        box.innerHTML = `
+          <div class="why-q">Why subtract an Assumed Mean <code>a</code>?</div>
+          <ul>
+            <li><strong>Why make <code>d&#7522; = x&#7522; &minus; a</code>?</strong> To shrink big numbers like <code>190</code> into small, easy differences like <code>+40</code> so you avoid multiplication mistakes!</li>
+            <li><strong>Why add <code>a</code> back at the end?</strong> Because we subtracted <code>a</code> from every value to shrink them — adding <code>a</code> back restores the real center.</li>
+          </ul>`;
+      } else {
+        box.innerHTML = `
+          <div class="why-q">Why use Step-Deviation <code>u&#7522;</code>?</div>
+          <ul>
+            <li><strong>Why divide by class width <code>h</code>?</strong> To turn differences into tiny counting numbers like <code>&minus;2, &minus;1, 0, +1, +2</code>! It exists to make exam arithmetic effortless.</li>
+            <li><strong>Why multiply by <code>h</code> at the end?</strong> Because dividing by <code>h</code> scaled everything down — multiplying by <code>h</code> brings the answer back to real units.</li>
+          </ul>`;
+      }
+    } else if (state.tab === "median") {
+      const m = stats.medianInfo;
+      box.innerHTML = `
+        <div class="why-q">Why do we do each step? (Grouped Median)</div>
+        <ul>
+          <li><strong>Why build a <code>cf</code> column?</strong> It is a <strong>running roll call</strong> so we know which basket hides the middle observation (<code>N/2 = ${fmt(m.half, 1)}</code>).</li>
+          <li><strong>Why subtract the <em>previous</em> <code>cf</code> (${m.cfPrev}), NOT this class's?</strong> Because ${m.cfPrev} observations already finished <em>before</em> <code>${m.label}</code> began — we only walk the remaining <strong>${fmt(m.half - m.cfPrev, 1)} seats inside</strong> <code>${m.label}</code>!</li>
+          <li><strong>Why divide by <code>f</code> and multiply by <code>h</code>?</strong> Dividing by <code>f = ${m.f}</code> finds what fraction of the way through the class we walked; multiplying by <code>h = ${m.h}</code> converts that fraction into real ${stats.preset.unit ? escapeHTML(stats.preset.unit) : "units"}.</li>
+        </ul>`;
+    } else {
+      if (stats.modeUniform) {
+        box.innerHTML = `<div class="why-q">Why is there no unique Mode?</div>Every class has the exact same height, so there is no single peak bar to stand out as the most popular.`;
+      } else if (stats.modeInfo && !stats.modeFlatError) {
+        const mo = stats.modeInfo;
+        const g1 = mo.f1 - mo.f0;
+        const g2 = mo.f1 - mo.f2;
+        box.innerHTML = `
+          <div class="why-q">Why doesn't Mode just sit at the middle of <code>${mo.label}</code>?</div>
+          <ul>
+            <li><strong>Why compare <code>f&#8321;</code> with <code>f&#8320;</code> and <code>f&#8322;</code>?</strong> The peak shifts toward whichever neighbor bar is taller!</li>
+            <li><strong>Left gap vs Right gap:</strong> Left gap <code>f&#8321;&minus;f&#8320; = ${g1}</code>, right gap <code>f&#8321;&minus;f&#8322; = ${g2}</code>. Total gap is <code>${g1} + ${g2} = ${g1 + g2}</code> (the exact same as <code>2f&#8321;&minus;f&#8320;&minus;f&#8322;</code>!).</li>
+          </ul>`;
+      } else {
+        box.innerHTML = `<div class="why-q">Why compare the neighbors?</div>Mode looks at how tall the peak bar rises above its left and right neighbors to locate the true highest point.`;
+      }
+    }
+  }
+
+  function renderEdgeNotice(stats) {
+    const notice = document.getElementById("edge-notice");
+    notice.className = "notice hidden";
+    notice.textContent = "";
+
+    if (stats.N === 0) {
+      notice.className = "notice coral";
+      notice.textContent = "Σfᵢ is 0 right now — enter at least one positive frequency to see calculations and histogram bars.";
+      return;
+    }
+
+    const messages = [];
+    if (!stats.uniformWidth) {
+      messages.push("Class widths are not uniform; Step-Deviation requires equal class width h.");
+    }
+    if (state.tab === "mode") {
+      if (stats.modeUniform) {
+        messages.push("No unique mode — all classes have equal frequency (flat distribution).");
+      } else if (stats.modeFlatError) {
+        messages.push("Denominator 2f₁ − f₀ − f₂ = 0 (flat plateau around the peak). Adjust an adjacent frequency to find a unique mode.");
+      } else {
+        if (stats.tiedModalCount > 1) {
+          messages.push(`${stats.tiedModalCount} classes tie for max frequency (${stats.maxF}). Showing the first modal class (${stats.modeInfo.label}); the AP SSC formula assumes a unique modal class.`);
+        }
+        if (stats.modeInfo.isFirst) {
+          messages.push("Modal class is the FIRST class, so f₀ gracefully defaults to 0.");
+        } else if (stats.modeInfo.isLast) {
+          messages.push("Modal class is the LAST class, so f₂ gracefully defaults to 0.");
+        }
+      }
+    }
+    if (state.tab === "median" && stats.medianIdx === 0) {
+      messages.push("Median class is the FIRST class, so preceding cf gracefully defaults to 0.");
+    }
+    if (messages.length > 0) {
+      notice.className = "notice";
+      notice.textContent = messages.join(" ");
+    }
+  }
+
+  function renderHistogram(stats) {
+    const svg = document.getElementById("hist-svg");
+    const legend = document.getElementById("hist-legend");
+    const W = 580, H = 312;
+    const padL = 48, padR = 24, padT = 58, padB = 54;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const minX = stats.rows[0].lo;
+    const maxX = stats.rows[stats.rows.length - 1].hi;
+    const spanX = Math.max(1, maxX - minX);
+    const rawMaxF = Math.max(...stats.rows.map(r => r.f), 5);
+    const yStep = rawMaxF <= 12 ? 2 : rawMaxF <= 30 ? 5 : rawMaxF <= 60 ? 10 : rawMaxF <= 120 ? 20 : 40;
+    const maxY = Math.ceil(rawMaxF / yStep) * yStep;
+
+    const xToPx = x => padL + ((x - minX) / spanX) * plotW;
+    const yToPx = f => padT + plotH - (f / maxY) * plotH;
+
+    let out = `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#091324"/>`;
+
+    // Horizontal gridlines & Y ticks
+    for (let v = 0; v <= maxY; v += yStep) {
+      const y = yToPx(v);
+      out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(169,190,216,0.16)" stroke-dasharray="${v === 0 ? "none" : "4 4"}"/>`;
+      out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#a9bed8" font-family="ui-monospace,Consolas,monospace">${v}</text>`;
+    }
+
+    // Axes
+    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="rgba(56,217,255,0.45)" stroke-width="1.5"/>`;
+    out += `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(56,217,255,0.45)" stroke-width="1.5"/>`;
+
+    // Y axis title
+    out += `<text x="15" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="#a9bed8" transform="rotate(-90 15 ${padT + plotH / 2})">Frequency (fᵢ)</text>`;
+
+    // X axis title
+    out += `<text x="${padL + plotW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#a9bed8" font-weight="600">${escapeHTML(stats.preset.axisLabel)}</text>`;
+
+    if (stats.N === 0) {
+      out += `<text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-size="14" fill="#fb7185" font-weight="700">Σfᵢ = 0 — Add a frequency to plot the histogram</text>`;
+      svg.setAttribute("aria-label", "Empty histogram because all frequencies are zero.");
+      svg.innerHTML = out;
+      legend.innerHTML = "";
+      return;
+    }
+
+    // Bars
+    stats.rows.forEach((r, idx) => {
+      const x1 = xToPx(r.lo);
+      const x2 = xToPx(r.hi);
+      const bw = Math.max(1, x2 - x1);
+      const y = yToPx(r.f);
+      const bh = Math.max(0, padT + plotH - y);
+
+      let fill = "rgba(56,217,255,0.22)";
+      let stroke = "rgba(56,217,255,0.58)";
+      if (state.tab === "median" && idx === stats.medianIdx) {
+        fill = "rgba(56,217,255,0.50)";
+        stroke = "#38d9ff";
+      } else if (state.tab === "mode" && idx === stats.modalIdx) {
+        fill = "rgba(255,198,66,0.46)";
+        stroke = "#ffc642";
+      } else if (state.tab === "mode" && (idx === stats.modalIdx - 1 || idx === stats.modalIdx + 1)) {
+        fill = "rgba(255,198,66,0.16)";
+        stroke = "rgba(255,198,66,0.55)";
+      }
+
+      out += `<rect x="${x1.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+
+      // Frequency label above bar
+      if (r.f > 0) {
+        const labelY = Math.max(padT + 12, y - 6);
+        out += `<text x="${(x1 + bw / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f4f8ff" font-family="ui-monospace,Consolas,monospace">${r.f}</text>`;
+      }
+
+      // X tick boundary label
+      out += `<text x="${x1.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#a9bed8" font-family="ui-monospace,Consolas,monospace">${r.lo}</text>`;
+      if (idx === stats.rows.length - 1) {
+        out += `<text x="${x2.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#a9bed8" font-family="ui-monospace,Consolas,monospace">${r.hi}</text>`;
+      }
+    });
+
+    // Classic diagonal Mode intersection guide lines
+    if (state.tab === "mode" && stats.modalIdx >= 0 && !stats.modeFlatError) {
+      const mRow = stats.rows[stats.modalIdx];
+      const f0 = stats.modeInfo.f0;
+      const f1 = stats.modeInfo.f1;
+      const f2 = stats.modeInfo.f2;
+      const xL = xToPx(mRow.lo);
+      const xR = xToPx(mRow.hi);
+      out += `<line x1="${xL.toFixed(1)}" y1="${yToPx(f0).toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yToPx(f1).toFixed(1)}" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      out += `<line x1="${xL.toFixed(1)}" y1="${yToPx(f1).toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yToPx(f2).toFixed(1)}" stroke="rgba(255,255,255,0.72)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      // Intersection dot
+      const t = (f1 - f0) / (2 * f1 - f0 - f2);
+      const ix = xL + t * (xR - xL);
+      const iy = yToPx(f0 + t * (f1 - f0));
+      out += `<circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="4.5" fill="#ffc642" stroke="#060b16" stroke-width="1.5"/>`;
+    }
+
+    // Marker badges with 2dp precision and clean non-overlapping stagger
+    const markers = [];
+    if (Number.isFinite(stats.mean)) {
+      markers.push({
+        key: "mean", xVal: stats.mean, color: "#34d399",
+        label: `x̄ ${fmt(stats.mean, 2)}`, primary: state.tab === "mean"
+      });
+    }
+    if (state.tab === "median" && Number.isFinite(stats.median)) {
+      markers.push({
+        key: "median", xVal: stats.median, color: "#38d9ff",
+        label: `Med ${fmt(stats.median, 2)}`, primary: true
+      });
+    } else if (state.tab === "mode" && Number.isFinite(stats.mode)) {
+      markers.push({
+        key: "mode", xVal: stats.mode, color: "#ffc642",
+        label: `Mode ${fmt(stats.mode, 2)}`, primary: true
+      });
+    } else if (state.tab === "mean" && Number.isFinite(stats.median)) {
+      markers.push({
+        key: "median", xVal: stats.median, color: "#38d9ff",
+        label: `Med ${fmt(stats.median, 2)}`, primary: false
+      });
+    }
+
+    // Compute pixel positions & pill widths, then stagger vertically + gently separate if close
+    markers.forEach(m => {
+      m.px = Math.max(padL, Math.min(W - padR, xToPx(m.xVal)));
+      m.pillW = Math.max(76, m.label.length * 6.9 + 14);
+      m.pillX = Math.max(padL, Math.min(W - padR - m.pillW, m.px - m.pillW / 2));
+      m.lane = 0;
+    });
+    markers.sort((a, b) => a.px - b.px);
+    if (markers.length === 2) {
+      const m0 = markers[0], m1 = markers[1];
+      const c0 = m0.pillX + m0.pillW / 2;
+      const c1 = m1.pillX + m1.pillW / 2;
+      if (Math.abs(c1 - c0) < (m0.pillW + m1.pillW) / 2 + 10) {
+        m0.lane = 1;
+        m1.lane = 0;
+        // Gently separate horizontally so pills never stack directly over each other
+        const overlap = ((m0.pillW + m1.pillW) / 2 + 8) - Math.abs(c1 - c0);
+        if (overlap > 0) {
+          const shift = Math.min(overlap / 2, 24);
+          m0.pillX = Math.max(padL, Math.min(W - padR - m0.pillW, m0.pillX - shift));
+          m1.pillX = Math.max(padL, Math.min(W - padR - m1.pillW, m1.pillX + shift));
+        }
+      }
+    }
+
+    // Pass 1: dashed vertical lines behind label pills
+    markers.forEach(m => {
+      const topY = m.lane === 0 ? 8 : 31;
+      out += `<line x1="${m.px.toFixed(1)}" y1="${topY + 17}" x2="${m.px.toFixed(1)}" y2="${padT + plotH}" stroke="${m.color}" stroke-width="${m.primary ? 2.4 : 1.7}" stroke-dasharray="${m.primary ? "6 4" : "3 4"}" opacity="${m.primary ? 1 : 0.85}"/>`;
+    });
+    // Pass 2: pill labels cleanly on top with clear gap from plot bars
+    markers.forEach(m => {
+      const topY = m.lane === 0 ? 8 : 31;
+      out += `<rect x="${m.pillX.toFixed(1)}" y="${topY}" width="${m.pillW.toFixed(1)}" height="18" rx="9" fill="#060b16" stroke="${m.color}" stroke-width="1.4"/>`;
+      out += `<text x="${(m.pillX + m.pillW / 2).toFixed(1)}" y="${topY + 12.5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${m.color}" font-family="ui-monospace,Consolas,monospace">${escapeHTML(m.label)}</text>`;
+    });
+
+    svg.setAttribute(
+      "aria-label",
+      `Histogram for ${stats.preset.name}. Total N=${stats.N}. Mean=${fmt(stats.mean, 2)}, Median=${fmt(stats.median, 2)}, Mode=${stats.modeUniform ? "none (flat distribution)" : (Number.isFinite(stats.mode) ? fmt(stats.mode, 2) : "undefined")}.`
+    );
+    svg.innerHTML = out;
+
+    // Legend
+    if (state.tab === "mean") {
+      legend.innerHTML = `
+        <span><i class="sw" style="background:#34d399"></i> Mean (x&#772;) balance point</span>
+        <span><i class="sw" style="background:#38d9ff"></i> Median marker</span>
+      `;
+    } else if (state.tab === "median") {
+      legend.innerHTML = `
+        <span><i class="sw" style="background:#38d9ff"></i> Median Class &amp; Median line</span>
+        <span><i class="sw" style="background:#34d399"></i> Mean (x&#772;) marker</span>
+      `;
+    } else {
+      legend.innerHTML = `
+        <span><i class="sw" style="background:#ffc642"></i> Modal Class &amp; Mode intersection</span>
+        <span><i class="sw" style="background:#34d399"></i> Mean (x&#772;) marker</span>
+      `;
+    }
+  }
+
+  function updateAll(skipTableRebuildIdx = null) {
+    const stats = computeStats();
+    populateAssumedSelect(stats);
+    renderSummary(stats);
+
+    if (skipTableRebuildIdx === null) {
+      renderTable(stats);
+    } else {
+      // Preserve active input focus while updating computed cells & highlights
+      const thead = document.getElementById("calc-thead");
+      const tbody = document.getElementById("calc-tbody");
+      const tfoot = document.getElementById("calc-tfoot");
+
+      if (state.tab === "mean") {
+        stats.rows.forEach(r => {
+          const tr = tbody.children[r.idx];
+          if (!tr) return;
+          if (state.meanMethod === "direct") {
+            tr.children[3].textContent = fmt(r.fx, 1);
+          } else if (state.meanMethod === "assumed") {
+            tr.children[4].textContent = fmt(r.fdi, 1);
+          } else {
+            tr.children[4].textContent = fmt(r.fui, 2);
+          }
+        });
+        if (state.meanMethod === "direct") {
+          tfoot.innerHTML = `<tr><td>Total</td><td class="mono">&Sigma;f&#7522; = ${stats.N}</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;x&#7522; = ${fmt(stats.sumFX, 1)}</td></tr>`;
+        } else if (state.meanMethod === "assumed") {
+          tfoot.innerHTML = `<tr><td>Total</td><td class="mono">${stats.N}</td><td>&mdash;</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;d&#7522; = ${fmt(stats.sumFD, 1)}</td></tr>`;
+        } else {
+          tfoot.innerHTML = `<tr><td>Total</td><td class="mono">${stats.N}</td><td>&mdash;</td><td>&mdash;</td><td class="mono">&Sigma;f&#7522;u&#7522; = ${fmt(stats.sumFU, 2)}</td></tr>`;
+        }
+      } else if (state.tab === "median") {
+        stats.rows.forEach(r => {
+          const tr = tbody.children[r.idx];
+          if (!tr) return;
+          const isMed = r.idx === stats.medianIdx;
+          const isPrev = stats.medianIdx > 0 && r.idx === stats.medianIdx - 1;
+          tr.className = isMed ? "row-median" : (isPrev ? "row-prev-cf" : "");
+          tr.children[2].textContent = String(r.cf);
+          tr.children[3].innerHTML = isMed
+            ? `<span class="role-pill pill-cyan">Median Class (l, f)</span>`
+            : isPrev
+              ? `<span class="role-pill pill-green">Use this cf!</span>`
+              : `<span class="role-pill pill-muted">&mdash;</span>`;
+        });
+        tfoot.innerHTML = `<tr><td>Total</td><td class="mono">N = ${stats.N}</td><td class="mono">N/2 = ${stats.N > 0 ? fmt(stats.N / 2, 1) : "—"}</td><td>${stats.medianInfo ? `Class: ${stats.medianInfo.label}` : "—"}</td></tr>`;
+      } else {
+        stats.rows.forEach(r => {
+          const tr = tbody.children[r.idx];
+          if (!tr) return;
+          const isF1 = r.idx === stats.modalIdx;
+          const isF0 = stats.modalIdx > 0 && r.idx === stats.modalIdx - 1;
+          const isF2 = stats.modalIdx >= 0 && r.idx === stats.modalIdx + 1;
+          tr.className = isF1 ? "row-mode-f1" : (isF0 || isF2 ? "row-mode-adj" : "");
+          tr.children[2].innerHTML = isF1
+            ? `<span class="role-pill pill-amber">f&#8321; (Modal &mdash; max!)</span>`
+            : isF0
+              ? `<span class="role-pill pill-cyan">f&#8320; (before)</span>`
+              : isF2
+                ? `<span class="role-pill pill-green">f&#8322; (after)</span>`
+                : `<span class="role-pill pill-muted">&mdash;</span>`;
+        });
+        tfoot.innerHTML = `<tr><td>Total</td><td class="mono">N = ${stats.N}</td><td>${stats.modeUniform ? "No unique mode" : (stats.modeInfo ? `Modal: ${stats.modeInfo.label}` : "—")}</td></tr>`;
+      }
+      void thead;
+    }
+
+    renderFormulaCard(stats);
+    renderWhyBox(stats);
+    renderEdgeNotice(stats);
+    renderHistogram(stats);
+  }
+
+  // Preset buttons
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.preset;
+      state.presetKey = key;
+      state.freqs = PRESETS[key].classes.map(c => c.f);
+      state.assumedIdx = PRESETS[key].defaultAssumedIdx;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+
+      // Switch to the highlighted tab for the preset
+      const targetTab = key === "marks" ? "median" : (key === "ages" ? "mode" : "mean");
+      setTab(targetTab);
+    });
+  });
+
+  // Tab buttons
+  function setTab(tabName) {
+    state.tab = tabName;
+    const tMean = document.getElementById("tab-mean");
+    const tMed = document.getElementById("tab-median");
+    const tMode = document.getElementById("tab-mode");
+
+    tMean.className = "tab-btn" + (tabName === "mean" ? " active-mean" : "");
+    tMed.className = "tab-btn" + (tabName === "median" ? " active-median" : "");
+    tMode.className = "tab-btn" + (tabName === "mode" ? " active-mode" : "");
+    tMean.setAttribute("aria-selected", String(tabName === "mean"));
+    tMed.setAttribute("aria-selected", String(tabName === "median"));
+    tMode.setAttribute("aria-selected", String(tabName === "mode"));
+    tMean.setAttribute("tabindex", tabName === "mean" ? "0" : "-1");
+    tMed.setAttribute("tabindex", tabName === "median" ? "0" : "-1");
+    tMode.setAttribute("tabindex", tabName === "mode" ? "0" : "-1");
+
+    document.getElementById("mean-sub-controls").classList.toggle("hidden", tabName !== "mean");
+    updateAll();
+  }
+
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  tabBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = tabBtns[(i + 1) % tabBtns.length];
+        setTab(next.dataset.tab);
+        next.focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+        setTab(prev.dataset.tab);
+        prev.focus();
+      }
+    });
+  });
+
+  // Mean sub-method toggle
+  document.querySelectorAll(".sub-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.meanMethod = btn.dataset.meanMethod;
+      document.querySelectorAll(".sub-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("assumed-picker-wrap").classList.toggle("hidden", state.meanMethod === "direct");
+      updateAll();
+    });
+  });
+
+  document.getElementById("assumed-select").addEventListener("change", e => {
+    state.assumedIdx = Number(e.target.value);
+    updateAll();
+  });
+
+  document.getElementById("reset-preset-btn").addEventListener("click", () => {
+    state.freqs = PRESETS[state.presetKey].classes.map(c => c.f);
+    state.assumedIdx = PRESETS[state.presetKey].defaultAssumedIdx;
+    updateAll();
+  });
+
+  /* 03 / DISCOVER — 8-MARK WALKTHROUGH */
+  const WALK_STEPS = [
+    {
+      why: "It acts like a running roll call so we know which marks basket hides the middle student (#30 out of 60).",
+      title: "Step 1: Build the Cumulative Frequency (cf) Table",
+      marks: "2 marks",
+      body: `
+        <p style="margin:0 0 8px;color:var(--muted);font-size:14px;">Keep adding each frequency running down the column:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Marks Class</th><th>f&#7522;</th><th>cf (Cumulative)</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0&ndash;10</td><td class="mono">5</td><td class="mono">5</td></tr>
+              <tr class="row-prev-cf"><td class="mono">10&ndash;20</td><td class="mono">8</td><td class="mono">5 + 8 = <strong>13</strong> &larr; preceding cf</td></tr>
+              <tr class="row-median"><td class="mono">20&ndash;30</td><td class="mono"><strong>20</strong></td><td class="mono">13 + 20 = <strong>33</strong> &larr; first &ge; 30</td></tr>
+              <tr><td class="mono">30&ndash;40</td><td class="mono">15</td><td class="mono">33 + 15 = 48</td></tr>
+              <tr><td class="mono">40&ndash;50</td><td class="mono">7</td><td class="mono">48 + 7 = 55</td></tr>
+              <tr><td class="mono">50&ndash;60</td><td class="mono">5</td><td class="mono">55 + 5 = <strong>60</strong></td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Total</td><td class="mono">N = &Sigma;f&#7522; = 60</td><td>&mdash;</td></tr>
+            </tfoot>
+          </table>
+        </div>`
+    },
+    {
+      why: "Median always sits right at the halfway mark, so we divide the total 60 students by 2 to locate #30.",
+      title: "Step 2: Find N and N/2",
+      marks: "1 mark",
+      body: `<div class="mono">N = &Sigma;f&#7522; = 5 + 8 + 20 + 15 + 7 + 5 = <strong>60</strong></div>
+             <div class="mono" style="margin-top:4px;color:var(--cyan);">N / 2 = 60 / 2 = <strong>30</strong></div>`
+    },
+    {
+      why: "13 students finished before 20–30, and 33 finished by the end of it — so #30 must be inside 20–30, and cf = 13 skips the 13 already done.",
+      title: "Step 3: Identify the Median Class & Key Values",
+      marks: "1 mark",
+      body: `<p style="margin:0 0 6px;font-size:14.5px;">The cumulative frequency <em>just greater than</em> <code>N/2 = 30</code> is <code>33</code>, so the <strong>Median Class is 20&ndash;30</strong>.</p>
+             <div class="mono" style="font-size:13.5px;line-height:1.65;">
+               l = <strong>20</strong> (lower limit of median class)<br>
+               cf = cumulative frequency of the class preceding the median class = <strong>13</strong><br>
+               f = <strong>20</strong> (frequency of median class), &nbsp;h = 30 &minus; 20 = <strong>10</strong>
+             </div>`
+    },
+    {
+      why: "Stating the formula earns a guaranteed step mark and reminds us to convert our position inside the class into marks (× h).",
+      title: "Step 4: Write the Formula Clearly",
+      marks: "1 mark",
+      body: `<div class="mono" style="font-size:15.5px;color:var(--amber);">Median = l + [(N/2 &minus; cf) / f] &times; h</div>`
+    },
+    {
+      why: "30 − 13 = 17 means #30 is the 17th student inside the group of 20 — that is 17/20 = 85% of the way across the basket!",
+      title: "Step 5: Substitute Exact Values Carefully",
+      marks: "2 marks",
+      body: `<div class="mono" style="font-size:15px;">Median = 20 + [(30 &minus; 13) / 20] &times; 10</div>
+             <div class="mono" style="font-size:15px;margin-top:4px;">= 20 + (17 / 20) &times; 10</div>`
+    },
+    {
+      why: "85% of the 10-mark width is 8.5 marks past the starting mark 20, giving 28.5 marks — always check it lands inside 20–30!",
+      title: "Step 6: Simplify & Box the Final Answer",
+      marks: "1 mark",
+      body: `<div class="mono" style="font-size:15px;">= 20 + (170 / 20) = 20 + 8.5 = 28.5</div>
+             <div class="boxed-ans">Median Marks = 28.5 marks</div>
+             <p style="margin:8px 0 0;font-size:13.5px;color:var(--green);">Total: 2 + 1 + 1 + 1 + 2 + 1 = <strong>8 / 8 marks!</strong> Notice 28.5 sits neatly inside the median class 20&ndash;30 — a built-in self-check!</p>`
+    }
+  ];
+
+  function renderWalkthrough() {
+    const container = document.getElementById("walk-steps");
+    const prog = document.getElementById("walk-progress");
+    prog.textContent = `Step ${state.walkStep} / ${WALK_STEPS.length}`;
+    container.innerHTML = WALK_STEPS.slice(0, state.walkStep).map((s, idx) => `
+      <div class="step-card ${idx === state.walkStep - 1 ? "highlight" : ""}">
+        <div class="step-top">
+          <span class="step-title">${s.title}</span>
+          <span class="mark-badge">${s.marks}</span>
+        </div>
+        ${s.body}
+        ${s.why ? `<div class="step-why"><strong>Why?</strong> ${s.why}</div>` : ""}
+      </div>
+    `).join("");
+
+    document.getElementById("walk-prev-btn").disabled = state.walkStep <= 1;
+    document.getElementById("walk-next-btn").disabled = state.walkStep >= WALK_STEPS.length;
+  }
+
+  document.getElementById("walk-next-btn").addEventListener("click", () => {
+    if (state.walkStep < WALK_STEPS.length) { state.walkStep += 1; renderWalkthrough(); }
+  });
+  document.getElementById("walk-prev-btn").addEventListener("click", () => {
+    if (state.walkStep > 1) { state.walkStep -= 1; renderWalkthrough(); }
+  });
+  document.getElementById("walk-all-btn").addEventListener("click", () => {
+    state.walkStep = WALK_STEPS.length;
+    renderWalkthrough();
+  });
+  document.getElementById("walk-reset-btn").addEventListener("click", () => {
+    state.walkStep = 1;
+    renderWalkthrough();
+  });
+
+  /* 04 / UNDERSTAND — 3 AP SSC TRAPS */
+  const TRAPS = [
+    {
+      correct: 1,
+      ok: "Correct! Always pick the cumulative frequency of the class <strong>just before</strong> the median class. If you pick the median class's own cf, N/2 − cf turns negative!",
+      bad: "Watch out — that's Rama's classic trap! In the formula, <code>cf</code> means the cumulative frequency of the class <strong>just before</strong> the median class."
+    },
+    {
+      correct: 1,
+      ok: "Yes! Class mark <code>xᵢ = (Lower limit + Upper limit) / 2 = (120 + 140) / 2 = 130</code>.",
+      bad: "Not quite! Class mark <code>xᵢ</code> is the <strong>midpoint</strong> of the interval: <code>(120 + 140) / 2 = 260 / 2 = 130</code>."
+    },
+    {
+      correct: 0,
+      ok: "Nailed it! Memory hook: <strong>3 Median = Mode + 2 Mean</strong> (notice 3 = 1 + 2, and Mode stands alone!).",
+      bad: "Easy to swap those coefficients! Remember: <strong>3 Median = Mode + 2 Mean</strong> (the coefficient sum matches: 3 = 1 + 2)."
+    }
+  ];
+
+  document.querySelectorAll(".trap-item").forEach(card => {
+    const idx = Number(card.dataset.trap);
+    const info = TRAPS[idx];
+    const btns = card.querySelectorAll(".choice-btn");
+    const fb = card.querySelector(".feedback");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const picked = Number(btn.dataset.opt);
+        btns.forEach(b => b.classList.remove("correct", "wrong"));
+        fb.classList.remove("hidden", "ok", "warn");
+        if (picked === info.correct) {
+          btn.classList.add("correct");
+          fb.classList.add("ok");
+          fb.innerHTML = info.ok;
+        } else {
+          btn.classList.add("wrong");
+          fb.classList.add("warn");
+          fb.innerHTML = info.bad;
+        }
+      });
+    });
+  });
+
+  /* Custom Textbook Table Builder */
+  const cbBtn = document.getElementById("cb-build-btn");
+  const cbMsg = document.getElementById("cb-msg");
+  if (cbBtn) {
+    cbBtn.addEventListener("click", () => {
+      const rawStart = document.getElementById("cb-start").value.trim().replace(/[−–—]/g, "-");
+      const rawWidth = document.getElementById("cb-width").value.trim().replace(/[−–—]/g, "-");
+      const start = Number(rawStart);
+      const width = Number(rawWidth);
+      const rowsCount = Math.max(3, Math.min(8, Math.round(Number(document.getElementById("cb-rows").value) || 5)));
+      const unit = document.getElementById("cb-unit").value.trim();
+
+      if (!Number.isFinite(start) || !Number.isFinite(width) || width <= 0) {
+        cbMsg.style.color = "var(--coral)";
+        cbMsg.textContent = "Enter a valid start number and a positive class width (h > 0).";
+        return;
+      }
+
+      const defaultFreqs = [4, 7, 12, 9, 6, 5, 3, 2];
+      const classes = [];
+      for (let i = 0; i < rowsCount; i++) {
+        classes.push({ lo: Number((start + i * width).toFixed(2)), hi: Number((start + (i + 1) * width).toFixed(2)), f: defaultFreqs[i % defaultFreqs.length] });
+      }
+      PRESETS.custom = {
+        name: "My Textbook Table",
+        unit: unit,
+        axisLabel: unit ? `Class (${unit})` : "Class Interval",
+        defaultAssumedIdx: Math.floor(rowsCount / 2),
+        classes
+      };
+      state.presetKey = "custom";
+      state.freqs = classes.map(c => c.f);
+      state.assumedIdx = PRESETS.custom.defaultAssumedIdx;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      cbMsg.style.color = "var(--green)";
+      cbMsg.textContent = `Built ${rowsCount} classes from ${start} to ${Number((start + rowsCount * width).toFixed(2))} (h = ${width}). Edit any fᵢ below!`;
+      updateAll();
+    });
+  }
+
+  /* 05 / OWN IT — MINI QUIZ (4 Verified Practice Sets!) */
+  const QUIZ_SETS = [
+    {
+      name: "Practice Set 1 of 4 (Default)",
+      items: [
+        { id: "q1", label: "Q1. Find the class mark (<code>x&#7522;</code>) of the interval <code>25&ndash;40</code>.", answer: 32.5, marks: 1, explain: "Class mark xᵢ = (25 + 40) / 2 = 65 / 2 = <strong>32.5</strong>. (Why? Midpoint is the fairest stand-in!)" },
+        { id: "q2", label: "Q2. If <code>Mode = 18</code> and <code>Mean = 12</code>, find the <strong>Median</strong> using <code>3 Median = Mode + 2 Mean</code>.", answer: 14, marks: 2, explain: "3 Median = 18 + 2(12) = 18 + 24 = 42 &rArr; Median = 42 / 3 = <strong>14</strong>." },
+        { id: "q3", label: "Q3. Given <code>N = 50</code>, <code>l = 20</code>, preceding <code>cf = 14</code>, <code>f = 11</code>, <code>h = 10</code>, find the <strong>Median</strong>.", answer: 30, marks: 4, explain: "N/2 = 25 &rArr; 25 &minus; 14 = 11 steps inside &rArr; Median = 20 + (11 / 11) &times; 10 = 20 + 10 = <strong>30</strong>." }
+      ]
+    },
+    {
+      name: "Practice Set 2 of 4 (Fresh)",
+      items: [
+        { id: "q1", label: "Q1. Find the class mark (<code>x&#7522;</code>) of the interval <code>10&ndash;20</code>.", answer: 15, marks: 1, explain: "Class mark xᵢ = (10 + 20) / 2 = 30 / 2 = <strong>15</strong>." },
+        { id: "q2", label: "Q2. If <code>Mode = 26</code> and <code>Mean = 17</code>, find the <strong>Median</strong> using <code>3 Median = Mode + 2 Mean</code>.", answer: 20, marks: 2, explain: "3 Median = 26 + 2(17) = 26 + 34 = 60 &rArr; Median = 60 / 3 = <strong>20</strong>." },
+        { id: "q3", label: "Q3. Given <code>N = 60</code>, <code>l = 40</code>, preceding <code>cf = 22</code>, <code>f = 16</code>, <code>h = 4</code>, find the <strong>Median</strong>.", answer: 42, marks: 4, explain: "N/2 = 30 &rArr; 30 &minus; 22 = 8 steps inside &rArr; Median = 40 + (8 / 16) &times; 4 = 40 + 2 = <strong>42</strong>." }
+      ]
+    },
+    {
+      name: "Practice Set 3 of 4 (Fresh)",
+      items: [
+        { id: "q1", label: "Q1. Find the class mark (<code>x&#7522;</code>) of the interval <code>50&ndash;60</code>.", answer: 55, marks: 1, explain: "Class mark xᵢ = (50 + 60) / 2 = 110 / 2 = <strong>55</strong>." },
+        { id: "q2", label: "Q2. If <code>Mode = 28</code> and <code>Mean = 19</code>, find the <strong>Median</strong> using <code>3 Median = Mode + 2 Mean</code>.", answer: 22, marks: 2, explain: "3 Median = 28 + 2(19) = 28 + 38 = 66 &rArr; Median = 66 / 3 = <strong>22</strong>." },
+        { id: "q3", label: "Q3. Given <code>N = 40</code>, <code>l = 20</code>, preceding <code>cf = 11</code>, <code>f = 15</code>, <code>h = 10</code>, find the <strong>Median</strong>.", answer: 26, marks: 4, explain: "N/2 = 20 &rArr; 20 &minus; 11 = 9 steps inside &rArr; Median = 20 + (9 / 15) &times; 10 = 20 + 6 = <strong>26</strong>." }
+      ]
+    },
+    {
+      name: "Practice Set 4 of 4 (Fresh)",
+      items: [
+        { id: "q1", label: "Q1. Find the class mark (<code>x&#7522;</code>) of the interval <code>10&ndash;25</code>.", answer: 17.5, marks: 1, explain: "Class mark xᵢ = (10 + 25) / 2 = 35 / 2 = <strong>17.5</strong>." },
+        { id: "q2", label: "Q2. If <code>Mode = 25</code> and <code>Mean = 16</code>, find the <strong>Median</strong> using <code>3 Median = Mode + 2 Mean</code>.", answer: 19, marks: 2, explain: "3 Median = 25 + 2(16) = 25 + 32 = 57 &rArr; Median = 57 / 3 = <strong>19</strong>." },
+        { id: "q3", label: "Q3. Given <code>N = 80</code>, <code>l = 30</code>, preceding <code>cf = 24</code>, <code>f = 20</code>, <code>h = 5</code>, find the <strong>Median</strong>.", answer: 34, marks: 4, explain: "N/2 = 40 &rArr; 40 &minus; 24 = 16 steps inside &rArr; Median = 30 + (16 / 20) &times; 5 = 30 + 4 = <strong>34</strong>." }
+      ]
+    }
+  ];
+
+  let quizSetIdx = 0;
+  const quizForm = document.getElementById("quiz-form");
+  const quizScore = document.getElementById("quiz-score");
+  const quizSetBadge = document.getElementById("quiz-set-badge");
+
+  function clearQuizInputs() {
+    QUIZ_SETS[quizSetIdx].items.forEach(q => {
+      document.getElementById(q.id).value = "";
+      const fb = document.getElementById(`${q.id}-fb`);
+      fb.className = "feedback hidden";
+      fb.textContent = "";
+    });
+    quizScore.classList.add("hidden");
+  }
+
+  function loadQuizSet(idx) {
+    quizSetIdx = (idx + QUIZ_SETS.length) % QUIZ_SETS.length;
+    const set = QUIZ_SETS[quizSetIdx];
+    quizSetBadge.textContent = set.name;
+    set.items.forEach(q => {
+      document.getElementById(`${q.id}-label`).innerHTML = q.label;
+    });
+    clearQuizInputs();
+  }
+
+  document.getElementById("quiz-fresh-btn").addEventListener("click", () => loadQuizSet(quizSetIdx + 1));
+  document.getElementById("quiz-reset-set-btn").addEventListener("click", () => loadQuizSet(0));
+
+  quizForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const items = QUIZ_SETS[quizSetIdx].items;
+    let earned = 0;
+    const total = items.reduce((s, q) => s + q.marks, 0);
+
+    items.forEach(q => {
+      const inp = document.getElementById(q.id);
+      const fb = document.getElementById(`${q.id}-fb`);
+      const raw = inp.value.trim().replace(/[−–—]/g, "-");
+      fb.classList.remove("hidden", "ok", "warn");
+
+      if (raw === "") {
+        fb.classList.add("warn");
+        fb.innerHTML = `Enter a number first! Hint: ${q.explain}`;
+        return;
+      }
+
+      const val = Number(raw);
+      if (Number.isFinite(val) && Math.abs(val - q.answer) < 1e-6) {
+        earned += q.marks;
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>Correct (+${q.marks}m)!</strong> ${q.explain}`;
+      } else {
+        fb.classList.add("warn");
+        fb.innerHTML = `<strong>You entered ${escapeHTML(raw)}.</strong> Check the steps: ${q.explain}`;
+      }
+    });
+
+    quizScore.classList.remove("hidden");
+    quizScore.textContent = earned === total
+      ? `Score: ${earned} / ${total} — Board-exam ready!`
+      : `Score: ${earned} / ${total} — Review any amber hints and retry!`;
+  });
+
+  document.getElementById("quiz-clear-btn").addEventListener("click", clearQuizInputs);
+
+  /* Initial render */
+  updateAll();
+  renderWalkthrough();
+})();
+</script>
+</body>
+</html>
