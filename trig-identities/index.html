@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Crect x='10' y='26' width='22' height='12' rx='4' fill='%2338d9ff'/%3E%3Crect x='32' y='26' width='22' height='12' rx='4' fill='%23ffc642'/%3E%3Cline x1='10' y1='46' x2='54' y2='46' stroke='%2334d399' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Trig Identities Lab — Step-by-Step Proofs &amp; Game · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(56,217,255,.32);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{color:var(--amber);text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  /* Live sin^2 + cos^2 bar */
+  .slider-box{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .bar-track{
+    display:flex;width:100%;height:34px;border-radius:10px;overflow:hidden;
+    background:#060c18;border:1px solid rgba(52,211,153,.55);margin:10px 0;
+  }
+  .bar-sin{background:linear-gradient(90deg,#0284c7,#38d9ff);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:800;color:#04111f;white-space:nowrap;overflow:hidden}
+  .bar-cos{background:linear-gradient(90deg,#d97706,#ffc642);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:800;color:#171002;white-space:nowrap;overflow:hidden}
+
+  .derive-box{
+    background:var(--card2);border:1px solid rgba(52,211,153,.42);
+    border-radius:16px;padding:16px;margin:12px 0;font-family:var(--mono);font-size:14.5px;
+    line-height:1.7;
+  }
+  .derive-box .final-id{
+    margin-top:8px;padding:10px 12px;border-radius:10px;
+    background:rgba(52,211,153,.13);color:#6ee7b7;font-size:17px;font-weight:800;text-align:center;
+  }
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:16px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  /* Beginner algebra reminder strip */
+  .toolkit{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0 14px;
+  }
+  .tool-card{
+    background:#0a1529;border:1px solid rgba(56,217,255,.22);border-radius:12px;padding:10px 12px;font-size:13px;
+  }
+  .tool-card strong{color:var(--amber);display:block;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .tool-card code{font-family:var(--mono);color:var(--cyan);font-size:13px}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.5}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  /* Tap-to-Order Proof Game */
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{
+    padding:10px 12px;border-radius:12px;background:#0a162a;
+    border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;
+    color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px;
+  }
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:11px 13px}
+  .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,198,66,.35);background:rgba(255,198,66,.12)}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .stat-pill{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan)}
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 08 (PART B)</span>
+  </div>
+
+  <header>
+    <h1>Trig Identities &amp; Step-by-Step Proofs</h1>
+    <p class="lead">Because this is your <strong>first time</strong> seeing trigonometric identities, we go <strong>slow and gentle</strong> — derive all 3 identities from plain Pythagoras, keep every tiny algebra step visible, and finish with a playful 3-proof shuffle game!</p>
+    <div class="companion-strip">
+      <span>First time with sin, cos &amp; tan? Start gently here:</span>
+      <a href="../trigonometry/">&larr; Open Part A: Ratios &amp; 0&deg;&ndash;90&deg; Table</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Detailed Proofs</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Proof Game</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any formula: test a quick magic number!</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Take <code>sin 30&deg; = 1/2</code> and <code>cos 30&deg; = &radic;3/2</code>. Square both: <code>(1/2)&sup2; = 1/4</code> and <code>(&radic;3/2)&sup2; = 3/4</code>. What happens when you <strong>add them together</strong>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="one">1/4 + 3/4 = 4/4 = EXACTLY 1!</button>
+      <button type="button" data-p="half">1/2 — somewhere in the middle</button>
+      <button type="button" data-p="two">2 — double the sine</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: does it equal 1 for OTHER angles too?</h3>
+    <p class="muted">Remember Pythagoras: <code>Opp&sup2; + Adj&sup2; = Hyp&sup2;</code>. What if we divide EVERY term by <code>Hyp&sup2;</code>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="yes">We get (Opp/Hyp)&sup2; + (Adj/Hyp)&sup2; = 1 &rarr; sin&sup2;&theta; + cos&sup2;&theta; = 1 ALWAYS!</button>
+      <button type="button" data-p="no">It only works for 30&deg;</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; Watch All 3 Identities Born Live</p>
+    <h2>1. Slide ANY Angle &theta;: sin&sup2;&theta; + cos&sup2;&theta; Always Fills 1.000!</h2>
+    <p class="muted">Watch the <strong>cyan (sin&sup2;&theta;)</strong> and <strong>amber (cos&sup2;&theta;)</strong> bars trade space inside a box of width <strong>1.000</strong> — they NEVER overflow or leave a gap!</p>
+
+    <div class="slider-box">
+      <div class="slider-head"><span>Test Angle &theta;</span><span class="val" id="idAngLabel">30&deg;</span></div>
+      <input id="idAngSlider" type="range" min="0" max="90" value="30" step="1" aria-label="Angle theta">
+      <div class="bar-track" role="img" aria-label="Stacked bar showing sin squared plus cos squared equals 1">
+        <div class="bar-sin" id="barSin" style="width:25%">sin&sup2; = 0.25</div>
+        <div class="bar-cos" id="barCos" style="width:75%">cos&sup2; = 0.75</div>
+      </div>
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">sin&sup2;&theta; + cos&sup2;&theta;</div><div class="v" id="id1Val">1.000 &check;</div></div>
+      <div class="stat amber"><div class="k">1 + tan&sup2;&theta; vs sec&sup2;&theta;</div><div class="v" id="id2Val">1.333 = 1.333</div></div>
+      <div class="stat green"><div class="k">1 + cot&sup2;&theta; vs csc&sup2;&theta;</div><div class="v" id="id3Val">4.000 = 4.000</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <h2>2. One Equation, Three Identities! (Divide Pythagoras)</h2>
+    <p class="muted">You do <strong>NOT</strong> have to memorize 3 separate formulas! Tap which side to divide <strong>Opp&sup2; + Adj&sup2; = Hyp&sup2;</strong> by — watch each identity appear right in front of your eyes!</p>
+    <div class="btn-row" id="divBtns">
+      <button type="button" data-div="hyp" class="active-tab">Divide by Hyp&sup2;</button>
+      <button type="button" data-div="adj">Divide by Adj&sup2;</button>
+      <button type="button" data-div="opp">Divide by Opp&sup2;</button>
+    </div>
+    <div class="derive-box" id="deriveBox"></div>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Detailed 4-Mark Proofs (Zero Skipped Steps!)</p>
+    <h2>Beginner&rsquo;s Proof Toolkit — keep these 4 tricks handy</h2>
+    <div class="toolkit">
+      <div class="tool-card"><strong>Golden Rule #1</strong><code>Turn everything into sin &amp; cos!</code></div>
+      <div class="tool-card"><strong>Square Difference</strong><code>a&sup2; &minus; b&sup2; = (a &minus; b)(a + b)</code></div>
+      <div class="tool-card"><strong>Perfect Square</strong><code>(a &plusmn; b)&sup2; = a&sup2; &plusmn; 2ab + b&sup2;</code></div>
+      <div class="tool-card"><strong>Quick Swap</strong><code>1 &minus; cos&sup2;&theta; = sin&sup2;&theta;</code> (and vice versa!)</div>
+    </div>
+
+    <p class="muted">Pick any classic AP SSC 4-mark proof below and reveal <strong>one calm line at a time</strong> — every single algebra step is written out in full!</p>
+    <div class="btn-row" id="proofTabs" role="tablist">
+      <button type="button" role="tab" data-tab="p1" class="active-tab">Proof 1 &bull; (csc &minus; cot)&sup2;</button>
+      <button type="button" role="tab" data-tab="p2">Proof 2 &bull; Fraction Sum = 2 sec A</button>
+      <button type="button" role="tab" data-tab="p3">Proof 3 &bull; &radic;[(1+sin)/(1&minus;sin)]</button>
+      <button type="button" role="tab" data-tab="p4">Proof 4 &bull; (sin+csc)&sup2;+(cos+sec)&sup2;</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="proofSteps" aria-live="polite"></ol>
+    <p class="muted" id="proofStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Catch these 3 beginner mistakes kindly!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Meaning of sin&sup2;A</div>
+      <p class="q-prompt">What does <code>sin&sup2;A</code> actually mean?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">(sin A)&sup2; — take the sine value FIRST, then square the number!</button>
+        <button type="button" data-ok="false">sin(A&sup2;) — square the angle first</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Same Angle Only!</div>
+      <p class="q-prompt">Does <code>sin&sup2;30&deg; + cos&sup2;60&deg;</code> equal <code>1</code>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">Yes, sin&sup2; + cos&sup2; is always 1</button>
+        <button type="button" data-ok="true">NO! Here 0.5&sup2; + 0.5&sup2; = 0.25 + 0.25 = 0.5! Both angles must match (&theta; and &theta;)!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Sign of sec&sup2;&theta; &minus; tan&sup2;&theta;</div>
+      <p class="q-prompt">Since <code>1 + tan&sup2;&theta; = sec&sup2;&theta;</code>, what does <code>tan&sup2;&theta; &minus; sec&sup2;&theta;</code> equal (notice the REVERSED order!)?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">&minus;1 (because sec&sup2;&theta; &minus; tan&sup2;&theta; = +1, so flipping subtraction gives &minus;1!)</button>
+        <button type="button" data-ok="false">+1</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Playful Proof Shuffle Game + Quick Checks</p>
+    <h2 id="orderHeading">Build Proof 1: (csc &theta; &minus; cot &theta;)&sup2; in order!</h2>
+    <p class="muted">Tap the mixed-up algebra steps in exact logical order. Use <strong>Show Hint</strong> anytime — zero pressure, pure understanding!</p>
+
+    <div class="game-stats" aria-live="polite">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 3</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+      <span class="stat-pill" id="stepProgressPill">Step: 0 / 5</span>
+    </div>
+    <div class="btn-row" id="orderPicker">
+      <button type="button" data-order="csc" class="active-tab">(csc &minus; cot)&sup2;</button>
+      <button type="button" data-order="sqrt">&radic;[(1+sin)/(1&minus;sin)]</button>
+      <button type="button" data-order="frac">cos/(1+sin) + (1+sin)/cos</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="randomOrderBtn" class="primary">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
+      <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
+    </div>
+    <div class="story-box" id="orderGoal" aria-live="polite" style="font-family:var(--mono);font-size:13.5px"></div>
+    <h3>Your Proof so far:</h3>
+    <div class="order-slots" id="orderSlots"></div>
+    <h3>Tap the NEXT logical step:</h3>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb" role="status"></div>
+
+    <hr class="divider">
+
+    <h3>Quick 3-Question Numerical Check</h3>
+    <div class="q-card">
+      <div class="q-tag">Check 1 &bull; 1m Board Favourite</div>
+      <p class="q-prompt">Evaluate: <code>9 sec&sup2;A &minus; 9 tan&sup2;A</code></p>
+      <div class="ans-row"><input id="q1In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="1">Check</button></div>
+      <div class="fb" id="q1Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 2 &bull; Identity Check</div>
+      <p class="q-prompt">Evaluate: <code>sin&sup2;60&deg; + cos&sup2;60&deg;</code></p>
+      <div class="ans-row"><input id="q2In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="2">Check</button></div>
+      <div class="fb" id="q2Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 3 &bull; Second Identity</div>
+      <p class="q-prompt">Evaluate: <code>1 + tan&sup2;45&deg;</code> (same as <code>sec&sup2;45&deg;</code>!)</p>
+      <div class="ans-row"><input id="q3In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="3">Check</button></div>
+      <div class="fb" id="q3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../trigonometry/">&larr; Part A: Ratios &amp; Table</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'one'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>EXACTLY 1!</strong> <code>1/4 + 3/4 = 4/4 = 1</code>! And it is not a coincidence — Pythagoras guarantees <strong>sin&sup2;&theta; + cos&sup2;&theta; = 1</strong> for EVERY angle!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Add the numerators!</strong> <code>1/4 + 3/4 = (1 + 3)/4 = 4/4 = 1</code>! Try sliding ANY angle in Lab 1 below — the sum stays locked at <strong>1.000</strong>!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'yes'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Yes!</strong> Dividing <code>Opp&sup2; + Adj&sup2; = Hyp&sup2;</code> by <code>Hyp&sup2;</code> gives <code>(Opp/Hyp)&sup2; + (Adj/Hyp)&sup2; = 1</code> — which IS <strong>sin&sup2;&theta; + cos&sup2;&theta; = 1</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Check 45&deg; too:</strong> <code>(1/&radic;2)&sup2; + (1/&radic;2)&sup2; = 1/2 + 1/2 = 1</code>! Because Pythagoras works for EVERY right triangle, it works for ALL angles!';
+    }
+  });
+
+  // ---------- Lab 1: Live Stacked Bar ----------
+  function renderBars(deg){
+    $('idAngLabel').textContent = `${deg}°`;
+    const rad = deg * Math.PI / 180;
+    const s2 = Math.sin(rad) ** 2;
+    const c2 = Math.cos(rad) ** 2;
+    const sp = (s2 * 100).toFixed(1), cp = (c2 * 100).toFixed(1);
+    $('barSin').style.width = `${sp}%`;
+    $('barCos').style.width = `${cp}%`;
+    $('barSin').textContent = s2 > 0.16 ? `sin²=${s2.toFixed(2)}` : '';
+    $('barCos').textContent = c2 > 0.16 ? `cos²=${c2.toFixed(2)}` : '';
+    $('id1Val').textContent = `${(s2 + c2).toFixed(3)} ✓`;
+
+    if(deg === 90){
+      $('id2Val').textContent = 'Not Def. (cos 90°=0)';
+    } else {
+      const t2 = Math.tan(rad) ** 2, sec2 = 1 / c2;
+      $('id2Val').textContent = `${(1 + t2).toFixed(2)} = ${sec2.toFixed(2)}`;
+    }
+    if(deg === 0){
+      $('id3Val').textContent = 'Not Def. (sin 0°=0)';
+    } else {
+      const cot2 = (1 / Math.tan(rad)) ** 2, csc2 = 1 / s2;
+      $('id3Val').textContent = `${(1 + cot2).toFixed(2)} = ${csc2.toFixed(2)}`;
+    }
+  }
+  $('idAngSlider').addEventListener('input', e => renderBars(Number(e.target.value)));
+
+  // ---------- Lab 2: Divide Pythagoras ----------
+  const DERIVE = {
+    hyp: `
+      <div>Start with Pythagoras: &nbsp;<strong>Opp&sup2; + Adj&sup2; = Hyp&sup2;</strong></div>
+      <div>Divide EVERY term by <strong>Hyp&sup2;</strong>:</div>
+      <div>(Opp/Hyp)&sup2; + (Adj/Hyp)&sup2; = (Hyp/Hyp)&sup2;</div>
+      <div style="color:var(--muted);font-size:13px">Notice: Opp/Hyp = sin &theta;, &nbsp; Adj/Hyp = cos &theta;, &nbsp; Hyp/Hyp = 1</div>
+      <div class="final-id">sin&sup2;&theta; + cos&sup2;&theta; = 1</div>`,
+    adj: `
+      <div>Start with Pythagoras: &nbsp;<strong>Opp&sup2; + Adj&sup2; = Hyp&sup2;</strong></div>
+      <div>Divide EVERY term by <strong>Adj&sup2;</strong>:</div>
+      <div>(Opp/Adj)&sup2; + (Adj/Adj)&sup2; = (Hyp/Adj)&sup2;</div>
+      <div style="color:var(--muted);font-size:13px">Notice: Opp/Adj = tan &theta;, &nbsp; Adj/Adj = 1, &nbsp; Hyp/Adj = sec &theta;</div>
+      <div class="final-id">1 + tan&sup2;&theta; = sec&sup2;&theta;</div>`,
+    opp: `
+      <div>Start with Pythagoras: &nbsp;<strong>Opp&sup2; + Adj&sup2; = Hyp&sup2;</strong></div>
+      <div>Divide EVERY term by <strong>Opp&sup2;</strong>:</div>
+      <div>(Opp/Opp)&sup2; + (Adj/Opp)&sup2; = (Hyp/Opp)&sup2;</div>
+      <div style="color:var(--muted);font-size:13px">Notice: Opp/Opp = 1, &nbsp; Adj/Opp = cot &theta;, &nbsp; Hyp/Opp = csc &theta;</div>
+      <div class="final-id">1 + cot&sup2;&theta; = csc&sup2;&theta;</div>`
+  };
+  $('divBtns').addEventListener('click', e => {
+    const b = e.target.closest('button[data-div]'); if(!b) return;
+    document.querySelectorAll('#divBtns button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    $('deriveBox').innerHTML = DERIVE[b.dataset.div];
+  });
+
+  // ---------- Stage 03 Extra-Detailed Proofs ----------
+  const PROOFS = {
+    p1: [
+      { m: 'Prove: (csc θ − cot θ)² = (1 − cos θ) / (1 + cos θ)', w: 'Start with the Left-Hand Side (LHS). Golden Rule #1: rewrite csc and cot using sin & cos!' },
+      { m: 'LHS = (1/sin θ − cos θ/sin θ)²', w: 'Because csc θ = 1/sin θ and cot θ = cos θ/sin θ. Notice BOTH fractions already share the same denominator sin θ!' },
+      { m: '= [(1 − cos θ) / sin θ]² = (1 − cos θ)² / sin²θ', w: 'Combine into one fraction first, then apply the square to both numerator and denominator.' },
+      { m: '= (1 − cos θ)² / (1 − cos²θ)', w: 'Swap sin²θ using sin²θ + cos²θ = 1 → sin²θ = 1 − cos²θ. (Why? Because our target RHS only uses cos θ!)' },
+      { m: '= [(1 − cos θ)(1 − cos θ)] / [(1 − cos θ)(1 + cos θ)]', w: 'Write numerator as two copies, and factor denominator with a² − b² = (a − b)(a + b) (here 1² − cos²θ).' },
+      { m: '= (1 − cos θ) / (1 + cos θ) = RHS  (Q.E.D.)', w: 'Cancel one common (1 − cos θ) factor from top and bottom — exact match with RHS!', final: true }
+    ],
+    p2: [
+      { m: 'Prove: cos A / (1 + sin A) + (1 + sin A) / cos A = 2 sec A', w: 'Start with LHS: two fractions already written in sin & cos — so take a common denominator!' },
+      { m: 'LHS = [cos²A + (1 + sin A)²] / [cos A (1 + sin A)]', w: 'Multiply the first numerator by cos A, and the second numerator by (1 + sin A).' },
+      { m: 'Expand (1 + sin A)² = 1² + 2(1)(sin A) + sin²A = 1 + 2 sin A + sin²A', w: 'Use (a + b)² = a² + 2ab + b² carefully so you never forget the middle 2 sin A term!' },
+      { m: 'Numerator = (cos²A + sin²A) + 1 + 2 sin A = 1 + 1 + 2 sin A = 2 + 2 sin A', w: 'Group cos²A + sin²A = 1! That shrinks the messy top into just 2 + 2 sin A.' },
+      { m: '= 2(1 + sin A) / [cos A (1 + sin A)]', w: 'Factor out the common 2 on top — spot the matching (1 + sin A) on top and bottom!' },
+      { m: '= 2 / cos A = 2 sec A = RHS  (Q.E.D.)', w: 'Cancel (1 + sin A) and remember 1/cos A = sec A!', final: true }
+    ],
+    p3: [
+      { m: 'Prove: √[(1 + sin A) / (1 − sin A)] = sec A + tan A', w: 'Whenever you see √ with (1 − sin A) underneath, multiply top & bottom by its partner (1 + sin A)!' },
+      { m: 'Inside √: [(1 + sin A)(1 + sin A)] / [(1 − sin A)(1 + sin A)]', w: 'Why? Because (1 + sin A) / (1 + sin A) = 1 — it does NOT change the value, it just clears the denominator!' },
+      { m: '= (1 + sin A)² / (1 − sin²A)', w: 'Denominator uses (a − b)(a + b) = a² − b² → 1² − sin²A = 1 − sin²A.' },
+      { m: '= (1 + sin A)² / cos²A', w: 'Since sin²A + cos²A = 1, we replace 1 − sin²A with cos²A — now BOTH top and bottom are perfect squares!' },
+      { m: 'Take √ of both squares:  (1 + sin A) / cos A', w: 'For acute angle A, both 1 + sin A and cos A are positive, so √ removes the squares cleanly!' },
+      { m: '= 1/cos A + sin A/cos A = sec A + tan A = RHS  (Q.E.D.)', w: 'Split the single fraction into two separate pieces — instant finish!', final: true }
+    ],
+    p4: [
+      { m: 'Prove: (sin A + csc A)² + (cos A + sec A)² = 7 + tan²A + cot²A', w: 'Expand BOTH brackets carefully using (a + b)² = a² + 2ab + b²!' },
+      { m: '(sin²A + 2·sin A·csc A + csc²A) + (cos²A + 2·cos A·sec A + sec²A)', w: 'Remember sin A·csc A = 1 (they are reciprocals!) and cos A·sec A = 1!' },
+      { m: '= (sin²A + cos²A) + 2(1) + 2(1) + csc²A + sec²A', w: 'Group sin²A + cos²A = 1. Together with 2 + 2, we already have 1 + 2 + 2 = 5!' },
+      { m: '= 5 + (1 + cot²A) + (1 + tan²A)', w: 'Look at RHS: it wants tan²A and cot²A! So swap csc²A = 1 + cot²A and sec²A = 1 + tan²A.' },
+      { m: '= (5 + 1 + 1) + tan²A + cot²A = 7 + tan²A + cot²A = RHS  (Q.E.D.)', w: 'Add the plain numbers: 5 + 1 + 1 = 7. Done with zero guesswork!', final: true }
+    ]
+  };
+  let pTab = 'p1', pShown = 1;
+  function renderProof(){
+    const list = PROOFS[pTab];
+    $('proofSteps').innerHTML = list.slice(0, pShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('proofStatus').textContent = pShown >= list.length ? 'Full proof shown! Try another proof tab above.' : `Showing ${pShown} of ${list.length} steps.`;
+  }
+  $('proofTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    pTab = b.dataset.tab; pShown = 1;
+    document.querySelectorAll('#proofTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderProof();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(pShown < PROOFS[pTab].length){ pShown++; renderProof(); } });
+  $('allStepsBtn').addEventListener('click', () => { pShown = PROOFS[pTab].length; renderProof(); });
+  $('resetStepsBtn').addEventListener('click', () => { pShown = 1; renderProof(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Spot on!</strong> For example, <code>sin²30° = (sin 30°)² = (0.5)² = 0.25</code> (not <code>sin 900°</code>!).',
+      no: '<strong>Careful — super common first-timer mix-up!</strong> The little <code>²</code> sits on <code>sin</code>, meaning <strong>(sin A)²</strong> — find the ratio first, then square it!'
+    },
+    t2: {
+      ok: '<strong>Yes!</strong> Both angles MUST be identical (<code>θ</code> and <code>θ</code>) for <code>sin²θ + cos²θ = 1</code> to hold!',
+      no: '<strong>Check with numbers!</strong> <code>sin²30° + cos²60° = (1/2)² + (1/2)² = 1/4 + 1/4 = 1/2 ≠ 1</code>! Angles must match!'
+    },
+    t3: {
+      ok: '<strong>Correct!</strong> Subtracting in reverse flips the sign: <code>tan²θ − sec²θ = −(sec²θ − tan²θ) = −1</code>!',
+      no: '<strong>Test θ = 45°!</strong> <code>tan²45° − sec²45° = 1 − 2 = −1</code>! Reversing subtraction always flips the sign!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Proof Shuffle Game ----------
+  const ORDER_SETS = {
+    csc: {
+      label: '(csc − cot)²',
+      lhs: '(csc θ − cot θ)²',
+      rhs: '(1 − cos θ) / (1 + cos θ)',
+      steps: [
+        'Rewrite in sin & cos: (1/sin θ − cos θ/sin θ)².',
+        'Combine over common denominator: (1 − cos θ)² / sin²θ.',
+        'Replace sin²θ with (1 − cos²θ).',
+        'Factor: [(1−cos θ)(1−cos θ)] / [(1−cos θ)(1+cos θ)].',
+        'Cancel (1 − cos θ) ⇒ (1 − cos θ) / (1 + cos θ)!'
+      ],
+      hints: [
+        'Golden Rule #1: turn csc and cot into sin & cos first!',
+        'Combine the two fractions inside the square.',
+        'Replace sin²θ so everything uses cos θ.',
+        'Factor the bottom using a² − b² = (a − b)(a + b).',
+        'Cancel the matching factor from top and bottom!'
+      ]
+    },
+    sqrt: {
+      label: '√[(1+sin)/(1−sin)]',
+      lhs: '√[(1 + sin A) / (1 − sin A)]',
+      rhs: 'sec A + tan A',
+      steps: [
+        'Multiply top & bottom inside √ by (1 + sin A).',
+        'Simplify: √[(1 + sin A)² / (1 − sin²A)].',
+        'Replace 1 − sin²A with cos²A inside √.',
+        'Remove √ from both squares: (1 + sin A) / cos A.',
+        'Split fraction: 1/cos A + sin A/cos A = sec A + tan A!'
+      ],
+      hints: [
+        'Clear (1 − sin A) using its partner (1 + sin A).',
+        'Combine numerator to a square and denominator to 1 − sin²A.',
+        'Swap 1 − sin²A for cos²A.',
+        'Take the square root of top and bottom.',
+        'Split into two separate fractions to get sec A + tan A!'
+      ]
+    },
+    frac: {
+      label: 'cos/(1+sin) + (1+sin)/cos',
+      lhs: 'cos A / (1 + sin A) + (1 + sin A) / cos A',
+      rhs: '2 sec A',
+      steps: [
+        'Take common denominator: [cos²A + (1 + sin A)²] / [cos A(1 + sin A)].',
+        'Expand top: cos²A + 1 + 2 sin A + sin²A.',
+        'Use cos²A + sin²A = 1 ⇒ numerator becomes 2 + 2 sin A.',
+        'Factor out 2: 2(1 + sin A) / [cos A(1 + sin A)].',
+        'Cancel (1 + sin A) ⇒ 2 / cos A = 2 sec A!'
+      ],
+      hints: [
+        'Combine the two fractions over cos A(1 + sin A).',
+        'Expand (1 + sin A)² carefully — don’t miss 2 sin A!',
+        'Spot cos²A + sin²A = 1 in the numerator.',
+        'Factor out the common number 2 from 2 + 2 sin A.',
+        'Cancel (1 + sin A) and convert 1/cos A to sec A!'
+      ]
+    }
+  };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
+  let orderKey = 'csc', orderPicked = [], orderShuffled = [], streak = 0, hintedIdx = -1;
+  const mastered = new Set();
+
+  function shuffle(arr){
+    const a = arr.map((text, idx) => ({ text, idx }));
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if(a.every((x, i) => x.idx === i) && a.length > 1) [a[0], a[1]] = [a[1], a[0]];
+    return a;
+  }
+  function updateOrderStats(){
+    const total = ORDER_SETS[orderKey].steps.length;
+    $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`;
+    $('streakPill').textContent = `Streak: ${streak}`;
+    $('stepProgressPill').textContent = `Step: ${orderPicked.length} / ${total}`;
+    document.querySelectorAll('#orderPicker button[data-order]').forEach(btn => {
+      const k = btn.dataset.order;
+      btn.classList.toggle('active-tab', k === orderKey);
+      btn.innerHTML = mastered.has(k) ? `${ORDER_SETS[k].label}<span class="done-mark" aria-label="mastered">&#10003;</span>` : ORDER_SETS[k].label;
+    });
+  }
+  function startOrder(key){
+    orderKey = key; orderPicked = []; hintedIdx = -1;
+    const set = ORDER_SETS[key];
+    orderShuffled = shuffle(set.steps);
+    $('orderHeading').textContent = `Build Proof: ${set.label} in order!`;
+    $('orderGoal').innerHTML = `<strong>Start (LHS):</strong> ${set.lhs}<br><strong>Prove (RHS):</strong> ${set.rhs}`;
+    $('orderFb').className = 'fb';
+    renderOrder();
+  }
+  function renderOrder(){
+    const steps = ORDER_SETS[orderKey].steps;
+    $('orderSlots').innerHTML = Array.from({ length: steps.length }, (_, i) => {
+      const text = orderPicked[i];
+      return `<div class="slot ${text ? 'filled' : ''}"><span class="num">${i + 1}.</span><span>${text || 'Tap the next logical step below…'}</span></div>`;
+    }).join('');
+    $('orderPool').innerHTML = orderShuffled.map(item => {
+      const used = orderPicked.includes(item.text);
+      const cls = ['pool-btn', used ? 'used' : '', (!used && item.idx === hintedIdx) ? 'hinted' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-idx="${item.idx}">${item.text}</button>`;
+    }).join('');
+    updateOrderStats();
+  }
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-idx]'); if(!b) return;
+    const expected = orderPicked.length, chosen = Number(b.dataset.idx);
+    const set = ORDER_SETS[orderKey], fb = $('orderFb');
+    if(chosen === expected){
+      hintedIdx = -1; orderPicked.push(set.steps[chosen]); streak++; renderOrder();
+      if(orderPicked.length === set.steps.length){
+        mastered.add(orderKey); updateOrderStats();
+        fb.className = 'fb show';
+        fb.innerHTML = mastered.size === ORDER_KEYS.length
+          ? '<strong>ALL 3 TRIG PROOFS MASTERED!</strong> You conquered your very first Trigonometry identities!'
+          : `<strong>PERFECT ${set.label} PROOF!</strong> Try another proof above or tap <strong>Random Challenge</strong>!`;
+      } else {
+        fb.className = 'fb info show';
+        fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}). What comes next?`;
+      }
+    } else {
+      streak = 0; updateOrderStats();
+      fb.className = 'fb warn show';
+      fb.textContent = `Almost there! For Step ${expected + 1}: ${set.hints[expected]}`;
+    }
+  });
+  $('orderPicker').addEventListener('click', e => {
+    const b = e.target.closest('button[data-order]'); if(!b) return;
+    startOrder(b.dataset.order);
+  });
+  $('randomOrderBtn').addEventListener('click', () => {
+    const rem = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k));
+    const pool = rem.length ? rem : ORDER_KEYS.filter(k => k !== orderKey);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    startOrder(next);
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.textContent = `Random challenge loaded: ${ORDER_SETS[next].label}!`;
+  });
+  $('hintOrderBtn').addEventListener('click', () => {
+    const set = ORDER_SETS[orderKey], expected = orderPicked.length;
+    if(expected >= set.steps.length) return;
+    hintedIdx = expected; renderOrder();
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.innerHTML = `<strong>Hint for Step ${expected + 1}:</strong> ${set.hints[expected]} (Look for the glowing amber card!)`;
+  });
+  $('resetOrderBtn').addEventListener('click', () => startOrder(orderKey));
+
+  // ---------- Quick 3 Numerical Checks ----------
+  const NUM_Q = {
+    1: { ans: 9, ok: '<strong>Correct!</strong> Factor out 9: <code>9(sec²A − tan²A) = 9(1) = 9</code>!', no: 'Factor out 9 first: <code>9 × (sec²A − tan²A)</code>. What is <code>sec²A − tan²A</code>?' },
+    2: { ans: 1, ok: '<strong>Yes!</strong> Both angles match (60°), so <code>sin²60° + cos²60° = 3/4 + 1/4 = 1</code>!', no: 'Use <code>sin²θ + cos²θ = 1</code> (or check <code>3/4 + 1/4</code>)!' },
+    3: { ans: 2, ok: '<strong>Spot on!</strong> <code>tan 45° = 1</code>, so <code>1 + 1² = 1 + 1 = 2</code>!', no: 'Remember <code>tan 45° = 1</code>, so compute <code>1 + (1)²</code>!' }
+  };
+  document.querySelectorAll('button[data-chk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.chk, val = Number($(`q${id}In`).value.trim());
+      const fb = $(`q${id}Fb`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === NUM_Q[id].ans;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? NUM_Q[id].ok : NUM_Q[id].no;
+    });
+  });
+
+  // Init
+  renderBars(30);
+  $('deriveBox').innerHTML = DERIVE.hyp;
+  renderProof();
+  startOrder('csc');
+})();
+</script>
+</body>
+</html>
