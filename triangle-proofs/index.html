@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpolygon points='14,48 28,18 42,48' fill='rgba(56,217,255,.15)' stroke='%2338d9ff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpolygon points='34,48 44,28 54,48' fill='rgba(255,198,66,.14)' stroke='%23ffc642' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Triangle Proofs Lab — AA, SSS, SAS &amp; 8m Proof Game · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:295px}
+
+  .slider-box{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin:10px 0}
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.coral{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.09)} .stat.coral .v{color:var(--coral)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  .trap-grid{display:grid;gap:12px;margin-top:12px}
+  .trap{background:var(--card2);border:1px solid rgba(251,113,133,.35);border-left:4px solid var(--coral);border-radius:14px;padding:13px 15px}
+  .trap h3{margin:0 0 6px;font-size:16px;color:var(--coral)}
+  .trap p{margin:0;font-size:14px;color:var(--text)}
+  .trap .fix{margin-top:6px;color:var(--green);font-weight:700;font-size:13.5px}
+
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{
+    padding:10px 12px;border-radius:12px;background:#0a162a;
+    border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;
+    color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px;
+  }
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:11px 13px}
+  .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,198,66,.35);background:rgba(255,198,66,.12)}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .stat-pill{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan)}
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 06 (PART B)</span>
+  </div>
+
+  <header>
+    <h1>Triangles: Criteria, Shadows &amp; Proof Game</h1>
+    <p class="lead">Test <strong>AA / AAA</strong>, <strong>SSS</strong>, and <strong>SAS</strong> similarity live, measure a towering building using its shadow, walk through every step of AP SSC&rsquo;s favourite <strong>8-mark proofs</strong>, and master the Tap-to-Order Proof Game!</p>
+    <div class="companion-strip">
+      <span>New to Similarity &amp; Thales&rsquo; BPT slider?</span>
+      <a href="../triangles/">&larr; Start with Part A: BPT &amp; Similar Shapes</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 2 &bull; Similarity Shortcuts</p>
+    <h2>Why check all 6 parts when 2 angles are enough?</h2>
+    <div class="story-box">
+      <strong>Mythili asks:</strong> In <code>&triangle;ABC</code> and <code>&triangle;DEF</code>, suppose we only check two angles: <code>&ang;A = &ang;D = 50&deg;</code> and <code>&ang;B = &ang;E = 70&deg;</code>. What MUST happen to the third pair, <code>&ang;C</code> and <code>&ang;F</code>?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="same">Both MUST equal 60&deg; (so AA automatically gives AAA!)</button>
+      <button type="button" data-p="diff">They can be completely different depending on side lengths</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: the SAS angle trap!</h3>
+    <p class="muted">Suppose <code>AB / DE = AC / DF = 1 / 2</code>. Which pair of equal angles guarantees <strong>SAS similarity</strong>?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="inc">&ang;A = &ang;D — the INCLUDED angle squeezed between those two sides</button>
+      <button type="button" data-p="any">&ang;B = &ang;E — any matching angle works</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 2 Visual Similarity Labs</p>
+    <h2>1. Similarity Criteria Tester (AA / AAA, SSS &amp; SAS)</h2>
+    <p class="muted">Pick a criterion below and experiment with the controls to see <strong>exact side ratios, angles, and when similarity succeeds or breaks!</strong></p>
+
+    <div class="btn-row" id="critTabs">
+      <button type="button" data-crit="aa" class="active-tab">AA / AAA</button>
+      <button type="button" data-crit="sss">SSS</button>
+      <button type="button" data-crit="sas">SAS (Included Angle)</button>
+    </div>
+
+    <div id="critControls"></div>
+
+    <div class="svg-wrap">
+      <svg id="critSvg" viewBox="0 0 560 275" role="img" aria-label="Comparison diagram of triangle ABC and triangle DEF under similarity criteria"></svg>
+    </div>
+
+    <div class="grid-stats" id="critStats"></div>
+    <div class="fb show info" id="critNote" style="margin-top:8px"></div>
+
+    <hr class="divider">
+
+    <h2>2. Pole &amp; Tower Shadow Explorer (AA in Real Life!)</h2>
+    <p class="muted">At the same moment, sun rays hit the ground at the <strong>exact same angle &theta;</strong>. Both pole and tower stand straight (<code>90&deg;</code>). That gives <strong>AA Similarity</strong> — so you can measure a huge tower using just a tape measure on the ground!</p>
+
+    <div class="btn-row" id="shadowPresets">
+      <button type="button" data-st="12">Shadow = 12 m</button>
+      <button type="button" data-st="20">Shadow = 20 m</button>
+      <button type="button" data-st="28" class="preset-active">Shadow = 28 m (Board)</button>
+      <button type="button" data-st="36">Shadow = 36 m</button>
+    </div>
+
+    <div class="svg-wrap">
+      <svg id="shadowSvg" viewBox="0 0 560 275" role="img" aria-label="Vertical pole and tower casting similar shadow triangles under parallel sun rays"></svg>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head"><span>Tower shadow length (ground)</span><span class="val" id="shadowLabel">28 m</span></div>
+      <input id="shadowSlider" type="range" min="8" max="40" value="28" step="2" aria-label="Tower shadow length in meters">
+    </div>
+
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">Pole (h / shadow)</div><div class="v">6 / 4 = 1.5</div></div>
+      <div class="stat amber"><div class="k">Tower Shadow</div><div class="v" id="stVal">28 m</div></div>
+      <div class="stat green"><div class="k">Tower Height (h)</div><div class="v" id="thVal">42 m</div></div>
+    </div>
+    <p class="muted" id="shadowMath" style="font-family:var(--mono);color:var(--text);font-size:13.5px;text-align:center"></p>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step WHY? Walkthroughs</p>
+    <h2>4 Classic AP SSC Proofs &amp; Problems (Zero Skipped Steps)</h2>
+    <div class="btn-row" id="discTabs">
+      <button type="button" data-d="bpt" class="active-tab">BPT / Thales (8m)</button>
+      <button type="button" data-d="trap">Trapezium Diagonals</button>
+      <button type="button" data-d="lamp">Lamp-Post &amp; Girl</button>
+      <button type="button" data-d="tower">Pole &amp; Tower Shadow</button>
+    </div>
+    <div class="story-box" id="discStory"></div>
+    <ol class="step-list" id="discSteps"></ol>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common Exam Traps</p>
+    <h2>3 Mistakes That Quietly Cost Marks in Triangles</h2>
+    <div class="trap-grid">
+      <div class="trap">
+        <h3>Trap 1: Scrambled Vertex Order in <code>&triangle;ABC ~ &triangle;DEF</code></h3>
+        <p>Writing <code>&triangle;ABC ~ &triangle;EDF</code> when <code>&ang;A = &ang;D</code> and <code>&ang;B = &ang;E</code> tells the examiner that <code>&ang;A = &ang;E</code> — wrong!</p>
+        <p class="fix">Always match corner-to-corner: 1st = 1st, 2nd = 2nd, 3rd = 3rd (&ang;A=&ang;D, &ang;B=&ang;E, &ang;C=&ang;F &rArr; &triangle;ABC ~ &triangle;DEF).</p>
+      </div>
+      <div class="trap">
+        <h3>Trap 2: Forgetting the INCLUDED Angle in SAS</h3>
+        <p>Two proportional sides (<code>AB/DE = AC/DF</code>) with a non-included equal angle (like <code>&ang;B = &ang;E</code>) do <strong>NOT</strong> force the third side to stay proportional!</p>
+        <p class="fix">Check the letter in the middle: sides AB &amp; AC meet at <strong>&ang;A</strong>; sides DE &amp; DF meet at <strong>&ang;D</strong>. You MUST verify &ang;A = &ang;D.</p>
+      </div>
+      <div class="trap">
+        <h3>Trap 3: Writing <code>AD / DB = DE / BC</code></h3>
+        <p>BPT compares <strong>part-to-part</strong> (<code>AD / DB = AE / EC</code>) only on the two cut sides — NOT on the parallel bases <code>DE</code> and <code>BC</code>!</p>
+        <p class="fix">To find <code>DE</code> or <code>BC</code>, use similar triangles <code>&triangle;ADE ~ &triangle;ABC</code> with <strong>part-to-whole</strong>: <code>AD / AB = DE / BC</code> (where <code>AB = AD + DB</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Proof Shuffle Game &amp; Quick Check</p>
+    <h2>1. Tap-to-Order 8-Mark Proof Shuffle Game</h2>
+    <p class="muted">Tap the shuffled steps in exact logical order. Master all <strong>3 classic AP SSC proofs</strong>!</p>
+
+    <div class="game-stats">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 3</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+    </div>
+
+    <div class="btn-row" id="orderTabs">
+      <button type="button" data-o="bpt" class="active-tab">BPT / Thales&rsquo; Theorem</button>
+      <button type="button" data-o="trap">Trapezium Diagonals</button>
+      <button type="button" data-o="lamp">Lamp-Post Shadow</button>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="randomOrderBtn" class="amber">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
+      <button type="button" id="resetOrderBtn">Reset / Reshuffle</button>
+    </div>
+
+    <div class="story-box" id="orderGoal" aria-live="polite" style="font-size:13.5px"></div>
+
+    <div class="order-slots" id="orderSlots" aria-label="Proof slots"></div>
+    <p class="muted" style="margin:10px 0 6px;font-weight:700">Tap the next correct step:</p>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb" role="status"></div>
+
+    <hr class="divider">
+
+    <h2>2. Quick Numeric Check (3 Exam Classics)</h2>
+    <div id="quickChecks">
+      <div class="q-card">
+        <div class="q-tag">Check 1 &bull; Shadow Similarity</div>
+        <p class="q-prompt">A vertical pole of length <strong>6 m</strong> casts a shadow <strong>4 m</strong> long. At the same time, a tower casts a shadow <strong>28 m</strong> long. Find the height of the tower (m).</p>
+        <div class="ans-row">
+          <input id="qc1" type="text" inputmode="decimal" placeholder="Height (m)" aria-label="Tower height in meters">
+          <button type="button" class="primary" data-qc="1">Check</button>
+        </div>
+        <div class="fb" id="qcfb1" role="status"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-tag">Check 2 &bull; Lamp-Post &amp; Walking Girl</div>
+        <p class="q-prompt">A girl of height <strong>0.9 m</strong> walks away from the base of a <strong>3.6 m</strong> lamp-post at <strong>1.2 m/s</strong>. Find the length of her shadow after <strong>4 seconds</strong> (m).</p>
+        <div class="ans-row">
+          <input id="qc2" type="text" inputmode="decimal" placeholder="Shadow (m)" aria-label="Girl shadow length in meters">
+          <button type="button" class="primary" data-qc="2">Check</button>
+        </div>
+        <div class="fb" id="qcfb2" role="status"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-tag">Check 3 &bull; Trap Buster (Part-to-Whole!)</div>
+        <p class="q-prompt">In <code>&triangle;ABC</code>, <code>DE &parallel; BC</code> with <code>AD = 2 cm</code>, <code>DB = 4 cm</code>, and <code>BC = 6 cm</code>. Find <strong>DE</strong> (cm).</p>
+        <div class="ans-row">
+          <input id="qc3" type="text" inputmode="decimal" placeholder="DE (cm)" aria-label="DE length in cm">
+          <button type="button" class="primary" data-qc="3">Check</button>
+        </div>
+        <div class="fb" id="qcfb3" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../triangles/">&larr; Back to Part A: BPT &amp; Similar Shapes</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+  const fmt = n => Number.isInteger(Math.round(n * 100) / 100) ? String(Math.round(n)) : n.toFixed(2).replace(/\.?0+$/, '');
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'same'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>YES!</strong> <code>180&deg; &minus; (50&deg; + 70&deg;) = 60&deg;</code> in BOTH triangles! That&rsquo;s why checking just <strong>2 equal angles (AA)</strong> automatically guarantees all <strong>3 (AAA)</strong>.';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Check the angle sum!</strong> Every triangle sums to <code>180&deg;</code>. Once <code>50&deg;</code> and <code>70&deg;</code> are used up, only <code>60&deg;</code> is left in both triangles!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === 'inc'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Spot on!</strong> Sides <code>AB</code> &amp; <code>AC</code> meet at <strong>&ang;A</strong>; sides <code>DE</code> &amp; <code>DF</code> meet at <strong>&ang;D</strong>. Locking that hinge angle guarantees the exact same shape!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Watch the SAS tab below!</strong> If the equal angle is NOT between the two proportional sides, the third side can swing open into a different shape.';
+    }
+  });
+
+  // ---------- Lab 1: Similarity Criteria Tester ----------
+  let critMode = 'aa';
+  let aaScale = 1.3;
+  let sssChoice = 'sim2';
+  let sasChoice = 'inc_ok';
+
+  const SSS_PRESETS = {
+    sim2: { label: '6, 8, 10 (Similar!)', d: [6, 8, 10] },
+    sim15: { label: '4.5, 6, 7.5 (Similar!)', d: [4.5, 6, 7.5] },
+    bad: { label: '6, 8, 11 (NOT Similar!)', d: [6, 8, 11] }
+  };
+  const SAS_PRESETS = {
+    inc_ok: { label: 'Included \u2220A = \u2220D = 60\u00b0', angA: 60, angD: 60, status: 'ok', text: 'SIMILAR \u2713 (SAS)', note: 'AB/DE = 4/6 = 0.67, AC/DF = 6/9 = 0.67, AND the included angle \u2220A = \u2220D = 60\u00b0 locks the opening between them. Triangles MUST be similar!' },
+    inc_bad: { label: 'Included \u2220A = 60\u00b0, \u2220D = 88\u00b0', angA: 60, angD: 88, status: 'bad', text: 'NOT SIMILAR \u2717', note: 'Even though AB/DE = AC/DF = 2/3, the included angle opened wider (88\u00b0 vs 60\u00b0), stretching EF longer. Different shape!' },
+    non_inc: { label: 'Non-included Angle (\u2220B = \u2220E)', angA: 56, angD: 78, status: 'bad', text: 'TRAP! NOT GUARANTEED', note: 'Exam trap! Knowing a non-included angle (\u2220B = \u2220E) does NOT lock the gap between the two proportional sides. Always check the angle BETWEEN the sides!' }
+  };
+
+  function triFromSSS(a, b, c){
+    // base c along x from (0,0) to (c,0), side b from (0,0) to top, side a from (c,0) to top
+    const x = (b * b + c * c - a * a) / (2 * c);
+    const y = Math.sqrt(Math.max(0.01, b * b - x * x));
+    return [[0, 0], [c, 0], [x, y]];
+  }
+  function triFromSAS(side1, side2, deg){
+    const r = deg * Math.PI / 180;
+    return [[0, 0], [side1, 0], [side2 * Math.cos(r), side2 * Math.sin(r)]];
+  }
+  function renderTwoTris(pts1, pts2, scaleShared, names1, names2, sLabels1, sLabels2, angNotes1, angNotes2, ok){
+    const svg = $('critSvg');
+    svg.innerHTML = '';
+
+    // Compute shared px/unit scale so both triangles visually show real relative size!
+    const bounds = pts => {
+      let lx = Infinity, hx = -Infinity, ly = Infinity, hy = -Infinity;
+      pts.forEach(([x, y]) => { if(x < lx) lx = x; if(x > hx) hx = x; if(y < ly) ly = y; if(y > hy) hy = y; });
+      return { lx, hx, ly, hy, w: hx - lx, h: hy - ly };
+    };
+    const b1 = bounds(pts1), b2 = bounds(pts2);
+    const sc = scaleShared || Math.min(185 / Math.max(b1.w, b2.w), 165 / Math.max(b1.h, b2.h));
+    const baseY = 228;
+
+    const place = (pts, b, cx, color, fill, vnames, slabels, alabels) => {
+      const m = ([x, y]) => [cx + (x - (b.lx + b.hx) / 2) * sc, baseY - (y - b.ly) * sc];
+      const mp = pts.map(m);
+      svg.appendChild(svgEl('polygon', {
+        points: mp.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '),
+        fill, stroke: color, 'stroke-width': 2.6, 'stroke-linejoin': 'round'
+      }));
+      // Vertex labels pushed away from centroid
+      const cen = [
+        (mp[0][0] + mp[1][0] + mp[2][0]) / 3,
+        (mp[0][1] + mp[1][1] + mp[2][1]) / 3
+      ];
+      mp.forEach((p, i) => {
+        const dx = p[0] - cen[0], dy = p[1] - cen[1];
+        const d = Math.hypot(dx, dy) || 1;
+        svg.appendChild(svgEl('text', {
+          x: (p[0] + dx / d * 17).toFixed(1),
+          y: (p[1] + dy / d * 16 + 4).toFixed(1),
+          fill: color, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 800
+        }, vnames[i]));
+        if(alabels && alabels[i]){
+          svg.appendChild(svgEl('text', {
+            x: (p[0] - dx / d * 22).toFixed(1),
+            y: (p[1] - dy / d * 20 + 4).toFixed(1),
+            fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700
+          }, alabels[i]));
+        }
+      });
+      // Edge labels pushed slightly outside centroid
+      const pairs = [[0, 1], [1, 2], [2, 0]];
+      pairs.forEach(([i, j], ei) => {
+        if(!slabels[ei]) return;
+        const mx = (mp[i][0] + mp[j][0]) / 2;
+        const my = (mp[i][1] + mp[j][1]) / 2;
+        const dx = mx - cen[0], dy = my - cen[1];
+        const d = Math.hypot(dx, dy) || 1;
+        svg.appendChild(svgEl('text', {
+          x: (mx + dx / d * 16).toFixed(1),
+          y: (my + dy / d * 14 + 4).toFixed(1),
+          fill: '#f4f8ff', 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700
+        }, slabels[ei]));
+      });
+    };
+
+    place(pts1, b1, 145, '#38d9ff', 'rgba(56,217,255,.12)', names1, sLabels1, angNotes1);
+    place(pts2, b2, 412, ok ? '#34d399' : '#fb7185', ok ? 'rgba(52,211,153,.12)' : 'rgba(251,113,133,.12)', names2, sLabels2, angNotes2);
+
+    // Middle status symbol (~ or ≁)
+    svg.appendChild(svgEl('text', {
+      x: 278, y: 138, fill: ok ? '#34d399' : '#fb7185',
+      'text-anchor': 'middle', 'font-size': 30, 'font-weight': 900
+    }, ok ? '~' : '\u2241'));
+    svg.appendChild(svgEl('text', {
+      x: 278, y: 162, fill: ok ? '#34d399' : '#fb7185',
+      'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800
+    }, ok ? 'SIMILAR' : 'NOT SIM.'));
+    svg.appendChild(svgEl('text', { x: 145, y: 26, fill: '#a9bed8', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, '\u25b3ABC (Original)'));
+    svg.appendChild(svgEl('text', { x: 412, y: 26, fill: ok ? '#34d399' : '#fb7185', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, '\u25b3DEF (Test Copy)'));
+  }
+
+  function renderCritControls(){
+    const c = $('critControls');
+    if(critMode === 'aa'){
+      c.innerHTML = `<div class="slider-box">
+        <div class="slider-head"><span>Zoom factor (k) of &triangle;DEF</span><span class="val" id="aaKVal">${aaScale.toFixed(2)}&times;</span></div>
+        <input id="aaSlider" type="range" min="0.55" max="1.55" step="0.05" value="${aaScale}" aria-label="Zoom factor for triangle DEF">
+      </div>`;
+      $('aaSlider').addEventListener('input', e => {
+        aaScale = Number(e.target.value);
+        $('aaKVal').textContent = `${aaScale.toFixed(2)}\u00d7`;
+        renderCrit();
+      });
+    } else if(critMode === 'sss'){
+      c.innerHTML = `<div class="btn-row" id="sssBtns">${Object.entries(SSS_PRESETS).map(([k, v]) =>
+        `<button type="button" data-sss="${k}" class="${sssChoice === k ? 'preset-active' : ''}">${v.label}</button>`
+      ).join('')}</div>`;
+      $('sssBtns').addEventListener('click', e => {
+        const b = e.target.closest('button[data-sss]'); if(!b) return;
+        sssChoice = b.dataset.sss;
+        renderCritControls();
+        renderCrit();
+      });
+    } else {
+      c.innerHTML = `<div class="btn-row" id="sasBtns">${Object.entries(SAS_PRESETS).map(([k, v]) =>
+        `<button type="button" data-sas="${k}" class="${sasChoice === k ? 'preset-active' : ''}">${v.label}</button>`
+      ).join('')}</div>`;
+      $('sasBtns').addEventListener('click', e => {
+        const b = e.target.closest('button[data-sas]'); if(!b) return;
+        sasChoice = b.dataset.sas;
+        renderCritControls();
+        renderCrit();
+      });
+    }
+  }
+
+  function renderCrit(){
+    if(critMode === 'aa'){
+      // Fixed 50-70-60 triangle scaled by k
+      const basePts = triFromSAS(5, 5 * Math.sin(70 * Math.PI / 180) / Math.sin(60 * Math.PI / 180), 50);
+      const scaled = basePts.map(([x, y]) => [x * aaScale, y * aaScale]);
+      const sideC1 = 5, sideB1 = 5 * Math.sin(70 * Math.PI / 180) / Math.sin(60 * Math.PI / 180), sideA1 = 5 * Math.sin(50 * Math.PI / 180) / Math.sin(60 * Math.PI / 180);
+      renderTwoTris(
+        basePts, scaled, 22,
+        ['A', 'B', 'C'], ['D', 'E', 'F'],
+        [fmt(sideC1), fmt(sideA1), fmt(sideB1)],
+        [fmt(sideC1 * aaScale), fmt(sideA1 * aaScale), fmt(sideB1 * aaScale)],
+        ['50\u00b0', '70\u00b0', '60\u00b0'], ['50\u00b0', '70\u00b0', '60\u00b0'], true
+      );
+      $('critStats').innerHTML = `
+        <div class="stat cyan"><div class="k">Angles Matched</div><div class="v">50&deg;, 70&deg;, 60&deg;</div></div>
+        <div class="stat amber"><div class="k">All 3 Side Ratios</div><div class="v">${aaScale.toFixed(2)} : 1</div></div>
+        <div class="stat green"><div class="k">Verdict</div><div class="v">SIMILAR &check; (AA)</div></div>`;
+      $('critNote').className = 'fb show info';
+      $('critNote').innerHTML = '<strong>Why AA = AAA:</strong> Because every triangle sums to <code>180&deg;</code>, locking <code>&ang;A = &ang;D</code> and <code>&ang;B = &ang;E</code> forces <code>&ang;C = &ang;F = 60&deg;</code>. Zooming changes side lengths, never angles!';
+    } else if(critMode === 'sss'){
+      const p = SSS_PRESETS[sssChoice];
+      const [d1, d2, d3] = p.d;
+      const r1 = d1 / 3, r2 = d2 / 4, r3 = d3 / 5;
+      const ok = Math.abs(r1 - r2) < 0.01 && Math.abs(r2 - r3) < 0.01;
+      const pts1 = triFromSSS(4, 5, 3);
+      const pts2 = triFromSSS(d2, d3, d1);
+      renderTwoTris(
+        pts1, pts2, 16,
+        ['A', 'B', 'C'], ['D', 'E', 'F'],
+        ['3', '4', '5'], [String(d1), String(d2), String(d3)],
+        ['', '', ''], ['', '', ''], ok
+      );
+      $('critStats').innerHTML = `
+        <div class="stat cyan"><div class="k">DE / AB &bull; EF / BC</div><div class="v">${fmt(r1)} &bull; ${fmt(r2)}</div></div>
+        <div class="stat amber"><div class="k">DF / AC</div><div class="v">${fmt(r3)}</div></div>
+        <div class="stat ${ok ? 'green' : 'coral'}"><div class="k">Verdict</div><div class="v">${ok ? 'SIMILAR \u2713 (SSS)' : 'NOT SIMILAR \u2717'}</div></div>`;
+      $('critNote').className = ok ? 'fb show' : 'fb show warn';
+      $('critNote').innerHTML = ok
+        ? `<strong>All 3 ratios match (${fmt(r1)})!</strong> Every side scaled uniformly, so all angles match automatically &rArr; <code>&triangle;ABC ~ &triangle;DEF</code> by <strong>SSS</strong>.`
+        : `<strong>Ratio broke!</strong> Two sides scaled by <code>2.00</code>, while the third scaled by <code>${fmt(r3)}</code>. One stretched side bends the whole shape!`;
+    } else {
+      const p = SAS_PRESETS[sasChoice];
+      const ok = p.status === 'ok';
+      const pts1 = triFromSAS(4, 6, p.angA);
+      const pts2 = triFromSAS(6, 9, p.angD);
+      renderTwoTris(
+        pts1, pts2, 18,
+        ['A', 'B', 'C'], ['D', 'E', 'F'],
+        ['4', '', '6'], ['6', '', '9'],
+        [`${p.angA}\u00b0`, sasChoice === 'non_inc' ? '\u2713?' : '', ''],
+        [`${p.angD}\u00b0`, sasChoice === 'non_inc' ? '\u2713?' : '', ''], ok
+      );
+      $('critStats').innerHTML = `
+        <div class="stat cyan"><div class="k">Two Side Ratios</div><div class="v">6/4 = 9/6 = 1.5</div></div>
+        <div class="stat amber"><div class="k">Included &ang;A vs &ang;D</div><div class="v">${p.angA}&deg; vs ${p.angD}&deg;</div></div>
+        <div class="stat ${ok ? 'green' : 'coral'}"><div class="k">Verdict</div><div class="v">${p.text}</div></div>`;
+      $('critNote').className = ok ? 'fb show' : 'fb show warn';
+      $('critNote').innerHTML = `<strong>${ok ? 'Why it works:' : 'Check closely:'}</strong> ${p.note}`;
+    }
+  }
+
+  $('critTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-crit]'); if(!b) return;
+    critMode = b.dataset.crit;
+    document.querySelectorAll('#critTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderCritControls();
+    renderCrit();
+  });
+
+  // ---------- Lab 2: Pole & Tower Shadow Explorer ----------
+  function renderShadow(st){
+    $('shadowLabel').textContent = `${st} m`;
+    $('stVal').textContent = `${st} m`;
+    const th = (6 / 4) * st;
+    $('thVal').textContent = `${fmt(th)} m`;
+    $('shadowMath').textContent = `\u25b3PQR ~ \u25b3TSU (AA)  \u21d2  h / 6 = ${st} / 4  \u21d2  h = 6 \u00d7 ${fmt(st / 4)} = ${fmt(th)} m`;
+
+    const svg = $('shadowSvg');
+    svg.innerHTML = '';
+    // Ground line
+    svg.appendChild(svgEl('line', { x1: 24, y1: 230, x2: 536, y2: 230, stroke: '#64748b', 'stroke-width': 2.5 }));
+    // Pole (scaled cleanly on left side)
+    const px = 90, pH = 44, pS = 30;
+    svg.appendChild(svgEl('polygon', {
+      points: `${px},230 ${px},${230 - pH} ${px + pS},230`,
+      fill: 'rgba(56,217,255,.16)', stroke: 'rgba(56,217,255,.5)', 'stroke-width': 1.5
+    }));
+    svg.appendChild(svgEl('line', { x1: px, y1: 230, x2: px, y2: 230 - pH, stroke: '#38d9ff', 'stroke-width': 4 }));
+    svg.appendChild(svgEl('line', { x1: px, y1: 230, x2: px + pS, y2: 230, stroke: '#ffc642', 'stroke-width': 3.5 }));
+    // Parallel sun ray for pole
+    svg.appendChild(svgEl('line', { x1: px - 22, y1: 230 - pH - 32, x2: px + pS, y2: 230, stroke: '#ffc642', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
+    svg.appendChild(svgEl('rect', { x: px, y: 222, width: 8, height: 8, fill: 'none', stroke: '#34d399', 'stroke-width': 1.6 }));
+    svg.appendChild(svgEl('text', { x: px - 8, y: 230 - pH / 2 + 4, fill: '#38d9ff', 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 800 }, '6 m'));
+    svg.appendChild(svgEl('text', { x: px + pS / 2, y: 249, fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, '4 m'));
+    svg.appendChild(svgEl('text', { x: px + 44, y: 224, fill: '#34d399', 'font-size': 11, 'font-weight': 700 }, '\u03b8'));
+    svg.appendChild(svgEl('text', { x: px + 14, y: 140, fill: '#a9bed8', 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, 'Pole'));
+
+    // Tower scaled proportionally on right (capped to fit SVG neatly)
+    const tx = 280;
+    const sc = Math.min(180 / Math.max(th, 1), 210 / Math.max(st, 1), 4.2);
+    const tH = Math.max(30, th * sc), tS = Math.max(20, st * sc);
+    svg.appendChild(svgEl('polygon', {
+      points: `${tx},230 ${tx},${230 - tH} ${tx + tS},230`,
+      fill: 'rgba(52,211,153,.13)', stroke: 'rgba(52,211,153,.45)', 'stroke-width': 1.5
+    }));
+    svg.appendChild(svgEl('rect', { x: tx - 8, y: 230 - tH, width: 16, height: tH, fill: 'rgba(56,217,255,.22)', stroke: '#38d9ff', 'stroke-width': 2.2 }));
+    svg.appendChild(svgEl('line', { x1: tx, y1: 230, x2: tx + tS, y2: 230, stroke: '#ffc642', 'stroke-width': 4 }));
+    svg.appendChild(svgEl('line', { x1: tx, y1: 230 - tH, x2: tx + tS, y2: 230, stroke: '#ffc642', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+    svg.appendChild(svgEl('rect', { x: tx + 8, y: 220, width: 10, height: 10, fill: 'none', stroke: '#34d399', 'stroke-width': 1.6 }));
+    svg.appendChild(svgEl('text', { x: tx - 14, y: 230 - tH / 2 + 4, fill: '#34d399', 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 800 }, `h = ${fmt(th)} m`));
+    svg.appendChild(svgEl('text', { x: tx + tS / 2, y: 249, fill: '#ffc642', 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800 }, `Shadow = ${st} m`));
+    svg.appendChild(svgEl('text', { x: tx + tS - 20, y: 222, fill: '#34d399', 'font-size': 11.5, 'font-weight': 700 }, '\u03b8'));
+    svg.appendChild(svgEl('text', { x: tx + tS / 2, y: Math.max(24, 230 - tH - 12), fill: '#f4f8ff', 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700 }, 'Sun rays parallel \u21d2 equal \u03b8!'));
+  }
+
+  $('shadowSlider').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    document.querySelectorAll('#shadowPresets button').forEach(b => b.classList.toggle('preset-active', Number(b.dataset.st) === v));
+    renderShadow(v);
+  });
+  $('shadowPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-st]'); if(!b) return;
+    const v = Number(b.dataset.st);
+    $('shadowSlider').value = v;
+    document.querySelectorAll('#shadowPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    renderShadow(v);
+  });
+
+  // ---------- Stage 03: Discover ----------
+  const DISC = {
+    bpt: {
+      story: '<strong>8-Mark Anchor (Thales&rsquo; Theorem / BPT):</strong> If a line is drawn parallel to one side of a triangle (<code>DE &parallel; BC</code>), prove it divides the other two sides in the exact same ratio: <code>AD/DB = AE/EC</code>.',
+      steps: [
+        { m: 'Given: \u25b3ABC with DE \u2225 BC. To prove: AD/DB = AE/EC.', w: '<strong>Why state first?</strong> Clearly separates what is given from the target ratio.' },
+        { m: 'Construction: Join BE &amp; CD. Draw DM \u22a5 AC and EN \u22a5 AB.', w: '<strong>Why perpendiculars?</strong> Triangle area is \u00bd \u00d7 base \u00d7 height, so perpendiculars unlock clean side ratios!' },
+        { m: 'ar(\u25b3ADE) / ar(\u25b3BDE) = (\u00bd\u00b7AD\u00b7EN) / (\u00bd\u00b7DB\u00b7EN) = AD / DB', w: '<strong>Why does EN cancel?</strong> Both triangles share the exact same altitude EN!' },
+        { m: 'ar(\u25b3ADE) / ar(\u25b3DEC) = (\u00bd\u00b7AE\u00b7DM) / (\u00bd\u00b7EC\u00b7DM) = AE / EC', w: '<strong>Same trick on the right side!</strong> Altitude DM cancels out cleanly.' },
+        { m: 'ar(\u25b3BDE) = ar(\u25b3DEC) \u21d2 AD/DB = AE/EC (Proved!)', w: '<strong>Why equal areas?</strong> Same base DE and between the same parallels DE \u2225 BC! So both LHS fractions are identical.', f: true }
+      ]
+    },
+    trap: {
+      story: '<strong>AP SSC Classic (Trapezium Diagonals):</strong> Diagonals <code>AC</code> and <code>BD</code> of trapezium <code>ABCD</code> (<code>AB &parallel; DC</code>) intersect at <code>O</code>. Show that <code>OA / OC = OB / OD</code>.',
+      steps: [
+        { m: 'In \u25b3OAB and \u25b3OCD, AB \u2225 DC (given).', w: '<strong>Why look at these two triangles?</strong> They contain all 4 target segments: OA, OB, OC, and OD!' },
+        { m: '\u2220OAB = \u2220OCD (alternate interior angles, AB \u2225 DC)', w: '<strong>Z-angle magic!</strong> Transversal AC crosses the parallel sides AB &amp; DC.' },
+        { m: '\u2220OBA = \u2220ODC (alternate interior angles, AB \u2225 DC)', w: '<strong>Second pair!</strong> Transversal BD gives the second matching angle (or use vertically opposite \u2220AOB = \u2220COD).' },
+        { m: 'By AA similarity, \u25b3OAB ~ \u25b3OCD.', w: '<strong>Check vertex order!</strong> O\u2194O, A\u2194C, B\u2194D match perfectly.' },
+        { m: 'Corresponding sides proportional \u21d2 OA/OC = OB/OD (Proved!)', w: '<strong>Why does it finish instantly?</strong> Similar triangles always have equal ratios of matching sides.', f: true }
+      ]
+    },
+    lamp: {
+      story: '<strong>AP SSC Textbook Favourite:</strong> A girl of height <strong>0.9 m</strong> walks away from a <strong>3.6 m</strong> lamp-post at <strong>1.2 m/s</strong>. Find her shadow length after <strong>4 seconds</strong>.',
+      steps: [
+        { m: 'Distance walked BD = speed \u00d7 time = 1.2 \u00d7 4 = 4.8 m', w: '<strong>Convert speed &amp; time first!</strong> Always put all lengths in meters (90 cm = 0.9 m, 3.6 m already in m).' },
+        { m: 'Let shadow length DE = x m. Then BE = 4.8 + x.', w: '<strong>Full ground base:</strong> From lamp base B to tip of shadow E.' },
+        { m: 'In \u25b3ABE and \u25b3CDE: \u2220B = \u2220D = 90\u00b0 and \u2220E = \u2220E (common).', w: '<strong>Why AA?</strong> Both stand upright (90\u00b0) and share the exact same corner angle at the shadow tip E!' },
+        { m: '\u25b3ABE ~ \u25b3CDE \u21d2 AB / CD = BE / DE \u21d2 3.6 / 0.9 = (4.8 + x) / x', w: '<strong>Part-to-whole ratio!</strong> Big triangle height &divide; small height = big base &divide; small base.' },
+        { m: '4 = (4.8 + x) / x \u21d2 4x = 4.8 + x \u21d2 3x = 4.8 \u21d2 x = 1.6 m', w: '<strong>Check!</strong> 4.8 + 1.6 = 6.4 m, and 6.4 / 1.6 = 4 = 3.6 / 0.9! Exact match.', f: true }
+      ]
+    },
+    tower: {
+      story: '<strong>Board Classic (Shadow Method):</strong> A vertical pole of length <strong>6 m</strong> casts a shadow <strong>4 m</strong> long, and at the same time a tower casts a shadow <strong>28 m</strong> long. Find the tower&rsquo;s height.',
+      steps: [
+        { m: 'Let pole = PQ (6 m), shadow QR = 4 m; tower = TS (h m), shadow SU = 28 m.', w: '<strong>Why sketch both?</strong> Keeps vertical heights matched with heights and ground shadows with shadows.' },
+        { m: '\u2220Q = \u2220S = 90\u00b0 (vertical) and \u2220R = \u2220U (same sun elevation).', w: '<strong>Why same sun angle?</strong> The sun is so far away that rays hitting nearby objects are parallel!' },
+        { m: 'By AA similarity, \u25b3PQR ~ \u25b3TSU.', w: '<strong>Clean shortcut:</strong> Two matching angles lock the ratio forever.' },
+        { m: 'TS / PQ = SU / QR \u21d2 h / 6 = 28 / 4 = 7', w: '<strong>Notice the scale!</strong> Tower&rsquo;s shadow is 7\u00d7 longer than the pole&rsquo;s shadow.' },
+        { m: 'h = 6 \u00d7 7 = 42 m', w: '<strong>So the tower MUST be 7\u00d7 taller!</strong> 42 m.', f: true }
+      ]
+    }
+  };
+  let discKey = 'bpt';
+  function renderDisc(){
+    const d = DISC[discKey];
+    $('discStory').innerHTML = d.story;
+    $('discSteps').innerHTML = d.steps.map((s, i) => `
+      <li class="step-item ${s.f ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1}${s.f ? ' \u2022 Final Result' : ''}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why">${s.w}</div>
+      </li>`).join('');
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if(!b) return;
+    discKey = b.dataset.d;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderDisc();
+  });
+
+  // ---------- Stage 05: Tap-to-Order 3-Proof Shuffle Game ----------
+  const ORDER_SETS = {
+    bpt: {
+      name: 'BPT / Thales\u2019 Theorem',
+      start: '\u25b3ABC with line DE \u2225 BC cutting AB at D and AC at E',
+      goal: 'Prove AD / DB = AE / EC',
+      steps: [
+        'Join BE, CD and draw DM \u22a5 AC, EN \u22a5 AB',
+        'ar(\u25b3ADE)/ar(\u25b3BDE) = (\u00bd\u00b7AD\u00b7EN)/(\u00bd\u00b7DB\u00b7EN) = AD/DB',
+        'ar(\u25b3ADE)/ar(\u25b3DEC) = (\u00bd\u00b7AE\u00b7DM)/(\u00bd\u00b7EC\u00b7DM) = AE/EC',
+        'ar(\u25b3BDE) = ar(\u25b3DEC) (same base DE, parallels DE \u2225 BC)',
+        'Therefore AD/DB = AE/EC (Proved!)'
+      ]
+    },
+    trap: {
+      name: 'Trapezium Diagonals',
+      start: 'Trapezium ABCD with AB \u2225 DC; diagonals AC & BD meet at O',
+      goal: 'Prove OA / OC = OB / OD',
+      steps: [
+        'Consider \u25b3OAB and \u25b3OCD (AB \u2225 DC given)',
+        '\u2220OAB = \u2220OCD (alternate interior angles)',
+        '\u2220OBA = \u2220ODC (alternate interior angles)',
+        'By AA similarity, \u25b3OAB ~ \u25b3OCD',
+        'Corresponding sides proportional \u21d2 OA/OC = OB/OD'
+      ]
+    },
+    lamp: {
+      name: 'Lamp-Post Shadow',
+      start: '3.6 m lamp, 0.9 m girl walks 1.2 m/s for 4 s',
+      goal: 'Find shadow length x = 1.6 m',
+      steps: [
+        'Convert & find walk distance: BD = 1.2 \u00d7 4 = 4.8 m',
+        'Let shadow DE = x m, so full base BE = 4.8 + x',
+        '\u2220B = \u2220D = 90\u00b0 and \u2220E common \u21d2 \u25b3ABE ~ \u25b3CDE (AA)',
+        '3.6 / 0.9 = (4.8 + x) / x  \u21d2  4x = 4.8 + x',
+        '3x = 4.8  \u21d2  x = 1.6 m'
+      ]
+    }
+  };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
+  let orderKey = 'bpt', orderShuffled = [], orderPicked = [], streak = 0;
+  const mastered = new Set();
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a.every((v, i) => v === arr[i]) ? a.reverse() : a;
+  }
+  function updateGameUI(){
+    $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`;
+    $('streakPill').textContent = `Streak: ${streak}`;
+    document.querySelectorAll('#orderTabs button').forEach(b => {
+      const k = b.dataset.o;
+      b.classList.toggle('active-tab', k === orderKey);
+      b.innerHTML = `${ORDER_SETS[k].name}${mastered.has(k) ? '<span class="done-mark">\u2713</span>' : ''}`;
+    });
+  }
+  function initOrder(){
+    const set = ORDER_SETS[orderKey];
+    orderPicked = [];
+    orderShuffled = shuffle(set.steps);
+    updateGameUI();
+    $('orderGoal').innerHTML = `<strong>Given:</strong> ${set.start}<br><strong>Prove:</strong> ${set.goal}`;
+    $('orderFb').className = 'fb'; $('orderFb').textContent = '';
+    renderOrder();
+  }
+  function renderOrder(hintText = null){
+    const target = ORDER_SETS[orderKey].steps;
+    $('orderSlots').innerHTML = target.map((_, i) => orderPicked[i]
+      ? `<div class="slot filled"><span class="num">${i + 1}.</span><span>${orderPicked[i]}</span></div>`
+      : `<div class="slot"><span class="num">${i + 1}.</span><span>Tap step ${i + 1}...</span></div>`).join('');
+    $('orderPool').innerHTML = orderShuffled.map(txt => {
+      const used = orderPicked.includes(txt);
+      const hinted = hintText && txt === hintText && !used;
+      return `<button type="button" class="pool-btn ${used ? 'used' : ''} ${hinted ? 'hinted' : ''}" data-step="${encodeURIComponent(txt)}">${txt}</button>`;
+    }).join('');
+  }
+  $('orderTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-o]'); if(!b) return;
+    orderKey = b.dataset.o; initOrder();
+  });
+  $('randomOrderBtn').addEventListener('click', () => {
+    const pool = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k));
+    const pick = pool.length ? pool : ORDER_KEYS.filter(k => k !== orderKey);
+    orderKey = pick[Math.floor(Math.random() * pick.length)];
+    initOrder();
+  });
+  $('hintOrderBtn').addEventListener('click', () => {
+    const next = ORDER_SETS[orderKey].steps[orderPicked.length];
+    if(!next) return;
+    renderOrder(next);
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.textContent = `Hint highlighted in amber! Step ${orderPicked.length + 1} is glowing below.`;
+  });
+  $('resetOrderBtn').addEventListener('click', initOrder);
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-step]'); if(!b) return;
+    const txt = decodeURIComponent(b.dataset.step);
+    const target = ORDER_SETS[orderKey].steps;
+    const expected = target[orderPicked.length];
+    const fb = $('orderFb');
+    if(txt === expected){
+      orderPicked.push(txt); streak++;
+      if(orderPicked.length === target.length){
+        mastered.add(orderKey);
+        fb.className = 'fb show';
+        fb.innerHTML = mastered.size === ORDER_KEYS.length
+          ? '<strong>ALL 3 PROOFS MASTERED!</strong> You are 100% exam-ready for Triangles 8-mark questions!'
+          : `<strong>EXCELLENT!</strong> ${ORDER_SETS[orderKey].name} complete! Pick another proof or hit <strong>Random Challenge</strong>.`;
+      } else {
+        fb.className = 'fb info show';
+        fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}). What comes next?`;
+      }
+      updateGameUI(); renderOrder();
+    } else {
+      streak = 0; updateGameUI();
+      fb.className = 'fb warn show';
+      fb.textContent = `Not quite step ${orderPicked.length + 1} yet! Tap "Show Hint" if you want the glowing clue.`;
+    }
+  });
+
+  // ---------- Stage 05: Quick Numeric Checks ----------
+  const QC = {
+    1: { ans: 42, ok: 'Exact! h/6 = 28/4 = 7 \u21d2 h = 42 m.', hint: 'Use h/6 = 28/4. First divide 28 \u00f7 4 = 7, then multiply by 6.' },
+    2: { ans: 1.6, ok: 'Spot on! 3.6/0.9 = (4.8 + x)/x \u21d2 4x = 4.8 + x \u21d2 x = 1.6 m.', hint: 'Walk distance = 1.2 \u00d7 4 = 4.8 m. Solve 3.6/0.9 = (4.8 + x)/x.' },
+    3: { ans: 2, ok: 'Trap busted! AB = 2 + 4 = 6 cm, so DE/6 = 2/6 \u21d2 DE = 2 cm!', hint: 'Use part-to-WHOLE! AB = AD + DB = 2 + 4 = 6 cm. Now solve AD/AB = DE/BC.' }
+  };
+  $('quickChecks').addEventListener('click', e => {
+    const b = e.target.closest('button[data-qc]'); if(!b) return;
+    const id = b.dataset.qc, cfg = QC[id];
+    const val = Number($(`qc${id}`).value.trim());
+    const fb = $(`qcfb${id}`);
+    if(!Number.isFinite(val) || $(`qc${id}`).value.trim() === ''){
+      fb.className = 'fb warn show'; fb.textContent = 'Please type a number first.'; return;
+    }
+    const ok = Math.abs(val - cfg.ans) < 0.05;
+    fb.className = `fb show ${ok ? '' : 'warn'}`;
+    fb.innerHTML = ok ? `<strong>Correct!</strong> ${cfg.ok}` : `<strong>Try again:</strong> ${cfg.hint}`;
+  });
+
+  // Init
+  renderCritControls();
+  renderCrit();
+  renderShadow(28);
+  renderDisc();
+  initOrder();
+})();
+</script>
+</body>
+</html>
