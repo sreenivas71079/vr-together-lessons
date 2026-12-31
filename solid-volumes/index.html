@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Crect x='14' y='18' width='36' height='32' rx='5' fill='rgba(56,217,255,.16)' stroke='%2338d9ff' stroke-width='3'/%3E%3Cpolygon points='22,18 28,36 34,18' fill='%23060b16' stroke='%23ffc642' stroke-width='2.5'/%3E%3C/svg%3E">
+<title>Solid Volumes Lab — Combined &amp; Carved Solids · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);font-size:13.5px;color:var(--muted)}
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  section.stage{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{background:var(--card2);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px}
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+  button{font-family:inherit;cursor:pointer;min-height:44px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line)}
+  button:hover{border-color:var(--amber);background:#193157}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+  .fb{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.11);color:#dcfce7}
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:17px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .trap-grid{display:grid;gap:12px;margin-top:12px}
+  .trap{background:var(--card2);border:1px solid rgba(251,113,133,.35);border-left:4px solid var(--coral);border-radius:14px;padding:13px 15px}
+  .trap h3{margin:0 0 6px;font-size:16px;color:var(--coral)}
+  .trap p{margin:0;font-size:14px}
+  .trap .fix{margin-top:6px;color:var(--green);font-weight:700;font-size:13.5px}
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{padding:10px 12px;border-radius:12px;background:#0a162a;border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px}
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:11px 13px}
+  .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,198,66,.35);background:rgba(255,198,66,.12)}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .stat-pill{padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan)}
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{width:110px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  @media(max-width:600px){main{padding:14px 12px 52px}section.stage{padding:16px 14px}.btn-row button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 12 (PART B)</span>
+  </div>
+  <header>
+    <h1>Solid Volumes: Gulab Jamun, Pen Stand &amp; Proofs</h1>
+    <p class="lead">Surface area hides glued faces — <strong>volume NEVER hides!</strong> Simply <strong>ADD</strong> joined solids and <strong>SUBTRACT</strong> carved-out holes. Tackle AP SSC&rsquo;s most loved 8-mark classics + the 3-proof Shuffle Game.</p>
+    <div class="companion-strip">
+      <span>Need hidden-face Surface Area (CSA vs TSA)?</span>
+      <a href="../surface-areas-volumes/">&larr; Back to Part A: Combined Surface Areas</a>
+    </div>
+  </header>
+  <nav class="stages"><a href="#predict">01 Predict</a><a href="#explore">02 Explore</a><a href="#discover">03 Discover</a><a href="#understand">04 Understand</a><a href="#own">05 Own</a></nav>
+
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Volume Golden Rule</p>
+    <h2>Do hidden glued circles affect Volume?</h2>
+    <div class="story-box"><strong>Aadi asks:</strong> When you stick a cone on top of a hemisphere, <strong>surface area</strong> skips the middle circle. What about the <strong>VOLUME</strong> (total space inside)?</div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="add">Volume just ADDS directly (V<sub>cone</sub> + V<sub>hemi</sub>) — nothing hides in volume!</button>
+      <button type="button" data-p="sub">You still subtract the circle area &pi;r&sup2; from volume</button>
+    </div>
+    <div class="fb" id="pred1Fb"></div>
+  </section>
+
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 4 Classic Volume Problems</p>
+    <h2>ADD (Joined) vs SUBTRACT (Carved Out)</h2>
+    <div class="btn-row" id="volBtns">
+      <button type="button" data-v="ch" class="preset-active">Cone on Hemi (r=1, h=1)</button>
+      <button type="button" data-v="gj">45 Gulab Jamuns (30% syrup)</button>
+      <button type="button" data-v="pen">Wooden Pen Stand (4 holes)</button>
+      <button type="button" data-v="carve">Cylinder &minus; Cone (Carved)</button>
+    </div>
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k" id="v1K">V Cone</div><div class="v" id="v1V">&pi;/3 cm&sup3;</div></div>
+      <div class="stat amber"><div class="k" id="v2K">V Hemisphere</div><div class="v" id="v2V">2&pi;/3 cm&sup3;</div></div>
+      <div class="stat green"><div class="k">Final Volume</div><div class="v" id="vtV">&pi; cm&sup3;</div></div>
+    </div>
+    <div class="fb info show" id="volNote" style="font-family:var(--mono)"></div>
+  </section>
+
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step WHY? Walkthroughs</p>
+    <h2>3 AP SSC 8-Mark Volume Walkthroughs</h2>
+    <div class="btn-row" id="discTabs">
+      <button type="button" data-d="ch" class="active-tab">Cone + Hemi (&pi; cm&sup3;)</button>
+      <button type="button" data-d="gj">Gulab Jamun (338 cm&sup3;)</button>
+      <button type="button" data-d="pen">Pen Stand (523.53 cm&sup3;)</button>
+    </div>
+    <div class="story-box" id="discStory"></div>
+    <ol class="step-list" id="discSteps"></ol>
+  </section>
+
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common Exam Traps</p>
+    <h2>3 Mistakes That Lose Marks on Volumes</h2>
+    <div class="trap-grid">
+      <div class="trap"><h3>Trap 1: Forgetting 1/3 and 2/3</h3><p>A cone holds <strong>1/3</strong> of a cylinder (&frac13;&pi;r&sup2;h), and a hemisphere holds <strong>2/3</strong> of a sphere-sized cylinder (&frac23;&pi;r&sup3;).</p><p class="fix">Remember: Sphere = <code>4/3 &pi;r&sup3;</code> &rArr; Hemisphere = half of that = <code>2/3 &pi;r&sup3;</code>!</p></div>
+      <div class="trap"><h3>Trap 2: Diameter vs Radius</h3><p>Gulab jamun gives diameter <strong>2.8 cm</strong> — plugging <code>2.8</code> instead of <code>r = 1.4 cm</code> inflates the volume by 8&times;!</p><p class="fix">Circle <code>d</code> immediately and write <code>r = d/2</code> on Line 1!</p></div>
+      <div class="trap"><h3>Trap 3: Adding Carved Holes Instead of Subtracting</h3><p>In the wooden pen stand, 4 conical holes are <strong>scooped OUT</strong> of the wood.</p><p class="fix">Joined solids &rarr; <strong>ADD</strong>. Scooped / drilled holes &rarr; <strong>SUBTRACT</strong>!</p></div>
+    </div>
+  </section>
+
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Proof Shuffle Game &amp; Quick Check</p>
+    <h2>1. Tap-to-Order 8-Mark Proof Shuffle Game</h2>
+    <div class="game-stats">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 3</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+    </div>
+    <div class="btn-row" id="orderTabs">
+      <button type="button" data-o="toy" class="active-tab">Toy SA (214.5 cm&sup2;)</button>
+      <button type="button" data-o="ch">Cone+Hemi Vol (&pi; cm&sup3;)</button>
+      <button type="button" data-o="pen">Pen Stand (523.53 cm&sup3;)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="randomOrderBtn" class="amber">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
+      <button type="button" id="resetOrderBtn">Reset / Reshuffle</button>
+    </div>
+    <div class="story-box" id="orderGoal" style="font-size:13.5px"></div>
+    <div class="order-slots" id="orderSlots"></div>
+    <p class="muted" style="margin:10px 0 6px;font-weight:700">Tap the next correct step:</p>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb"></div>
+
+    <hr class="divider">
+    <h2>2. Quick Numeric Check</h2>
+    <div id="quickChecks">
+      <div class="q-card"><div class="q-tag">Check 1 &bull; Gulab Jamun Syrup</div><p class="q-prompt">45 gulab jamuns (each <code>L = 5 cm, d = 2.8 cm</code>) contain <strong>30% sugar syrup</strong>. Find total syrup volume (nearest whole cm&sup3;).</p><div class="ans-row"><input id="qc1" type="text" inputmode="decimal" placeholder="cm3"><button type="button" class="primary" data-qc="1">Check</button></div><div class="fb" id="qcfb1"></div></div>
+      <div class="q-card"><div class="q-tag">Check 2 &bull; Pen Stand Wood</div><p class="q-prompt">Cuboid <code>15 &times; 10 &times; 3.5 cm</code> with 4 conical holes (<code>r = 0.5 cm, h = 1.4 cm</code>). Remaining wood volume (cm&sup3;)?</p><div class="ans-row"><input id="qc2" type="text" inputmode="decimal" placeholder="cm3"><button type="button" class="primary" data-qc="2">Check</button></div><div class="fb" id="qcfb2"></div></div>
+      <div class="q-card"><div class="q-tag">Check 3 &bull; Carved Solid</div><p class="q-prompt">A cone (<code>r = 3.5, h = 12</code>) is scooped from an identical cylinder. Remaining volume (cm&sup3;)?</p><div class="ans-row"><input id="qc3" type="text" inputmode="decimal" placeholder="cm3"><button type="button" class="primary" data-qc="3">Check</button></div><div class="fb" id="qcfb3"></div></div>
+    </div>
+  </section>
+
+  <footer><span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span><span><a href="../surface-areas-volumes/">&larr; Back to Part A: Combined Surface Areas</a> &nbsp;&bull;&nbsp; <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a></span></footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  $('pred1').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const fb = $('pred1Fb'); if(b.dataset.p === 'add'){ fb.className = 'fb show'; fb.innerHTML = '<strong>YES!</strong> Volume measures the solid matter inside — just <strong>ADD</strong> joined parts and <strong>SUBTRACT</strong> scooped holes!'; } else { fb.className = 'fb show warn'; fb.innerHTML = '<strong>Don&rsquo;t mix area with volume!</strong> Glued faces only affect surface area — volume simply adds!'; } });
+
+  const VOLS = {
+    ch: { k1: 'V Cone (\u2153\u03c0r\u00b2h)', v1: '\u03c0/3 cm\u00b3', k2: 'V Hemi (\u2154\u03c0r\u00b3)', v2: '2\u03c0/3 cm\u00b3', vt: '\u03c0 cm\u00b3', note: 'Same radius r = 1 cm, cone h = 1 cm  \u21d2  \u03c0/3 + 2\u03c0/3 = 3\u03c0/3 = <strong>\u03c0 cm\u00b3</strong>!' },
+    gj: { k1: '1 Jamun (cyl + sphere)', v1: '25.05 cm\u00b3', k2: '45 Jamuns Total', v2: '1127.28 cm\u00b3', vt: '\u2248 338 cm\u00b3', note: 'r = 1.4 cm, cyl h = 5 \u2212 2.8 = 2.2 cm  |  30% syrup = 0.30 \u00d7 1127.28 = <strong>338.18 \u2248 338 cm\u00b3</strong>!' },
+    pen: { k1: 'Cuboid (15\u00d710\u00d73.5)', v1: '525 cm\u00b3', k2: 'Minus 4 Cones', v2: '\u22121.47 cm\u00b3', vt: '523.53 cm\u00b3', note: '4 \u00d7 (\u2153)(22/7)(0.5)\u00b2(1.4) = 4.4/3 = 1.47 cm\u00b3  |  525 \u2212 1.47 = <strong>523.53 cm\u00b3</strong>!' },
+    carve: { k1: 'Cylinder (\u03c0r\u00b2h)', v1: '462 cm\u00b3', k2: 'Minus Cone (\u2153\u03c0r\u00b2h)', v2: '\u2212154 cm\u00b3', vt: '308 cm\u00b3', note: 'r = 3.5, h = 12  |  Always leaves exactly <strong>\u2154 of the cylinder</strong> = 308 cm\u00b3!' }
+  };
+  function showVol(k){ const v = VOLS[k]; $('v1K').textContent = v.k1; $('v1V').textContent = v.v1; $('v2K').textContent = v.k2; $('v2V').textContent = v.v2; $('vtV').textContent = v.vt; $('volNote').innerHTML = v.note; }
+  $('volBtns').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if(!b) return; document.querySelectorAll('#volBtns button').forEach(x => x.classList.remove('preset-active')); b.classList.add('preset-active'); showVol(b.dataset.v); });
+
+  const DISC = {
+    ch: { story: '<strong>Textbook Gem:</strong> A solid is a cone standing on a hemisphere with equal radii <code>r = 1 cm</code> and cone height <code>h = r = 1 cm</code>. Find volume in terms of <code>&pi;</code>.', steps: [
+      { m: 'V\u2091\u2092\u2099\u2091 = \u2153\u03c0r\u00b2h = \u2153\u03c0(1)\u00b2(1) = \u03c0/3', w: 'Cone volume is always 1/3 of its matching cylinder.' },
+      { m: 'V\u2095\u2091\u2098\u1d62 = \u2154\u03c0r\u00b3 = \u2154\u03c0(1)\u00b3 = 2\u03c0/3', w: 'Hemisphere is half of a sphere (4/3 \u00f7 2 = 2/3).' },
+      { m: 'V = \u03c0/3 + 2\u03c0/3 = 3\u03c0/3 = \u03c0 cm\u00b3', w: 'Add directly — clean exact answer!', f: true }
+    ]},
+    gj: { story: '<strong>AP SSC 8-Mark Classic (Gulab Jamun):</strong> 45 gulab jamuns (each <code>L = 5 cm, d = 2.8 cm</code>) contain <strong>30% sugar syrup</strong>. Find the syrup volume.', steps: [
+      { m: 'r = 2.8/2 = 1.4 cm;  cyl h = 5 \u2212 2(1.4) = 2.2 cm', w: 'Subtract BOTH hemispherical ends from total length 5 cm!' },
+      { m: 'V\u2081 = \u03c0r\u00b2h + (4/3)\u03c0r\u00b3 = (22/7)(1.4)\u00b2(2.2 + 4\u00d71.4/3) = 25.05 cm\u00b3', w: 'Two hemispheres combine into one full sphere (4/3 \u03c0r\u00b3)!' },
+      { m: '45 jamuns = 45 \u00d7 25.05 = 1127.28 cm\u00b3', w: 'Multiply single volume by count 45.' },
+      { m: 'Syrup = 30% of 1127.28 \u2248 338 cm\u00b3', w: 'Exact textbook answer (~338 cm\u00b3)!', f: true }
+    ]},
+    pen: { story: '<strong>Carved Solid (Wooden Pen Stand):</strong> Cuboid <code>15 &times; 10 &times; 3.5 cm</code> with 4 conical holes (<code>r = 0.5 cm, h = 1.4 cm</code>). Find remaining wood.', steps: [
+      { m: 'V cuboid = 15 \u00d7 10 \u00d7 3.5 = 525 cm\u00b3', w: 'Whole wooden block before drilling.' },
+      { m: 'V 4 cones = 4 \u00d7 (\u2153)(22/7)(0.5)\u00b2(1.4) = 4.4/3 = 1.47 cm\u00b3', w: 'Note (22/7) \u00d7 1.4 = 4.4 cancels nicely!' },
+      { m: 'Remaining wood = 525 \u2212 1.47 = 523.53 cm\u00b3', w: 'SUBTRACT because the holes are carved OUT!', f: true }
+    ]}
+  };
+  let discKey = 'ch';
+  function renderDisc(){ const d = DISC[discKey]; $('discStory').innerHTML = d.story; $('discSteps').innerHTML = d.steps.map((s, i) => `<li class="step-item ${s.f ? 'final' : ''}"><div class="step-num">Step ${i + 1}${s.f ? ' \u2022 Final' : ''}</div><div class="step-math">${s.m}</div><div class="step-why"><strong>WHY?</strong> ${s.w}</div></li>`).join(''); }
+  $('discTabs').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if(!b) return; discKey = b.dataset.d; document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderDisc(); });
+
+  const ORDER_SETS = {
+    toy: { name: 'Toy SA (214.5 cm\u00b2)', start: 'Cone on hemi: r = 3.5 cm, total h = 15.5 cm', goal: 'Find TSA = 214.5 cm\u00b2', steps: ['Cone height h = 15.5 \u2212 3.5 = 12 cm', 'Slant height l = \u221a(3.5\u00b2 + 12\u00b2) = 12.5 cm', 'CSA cone = (22/7)(3.5)(12.5) = 137.5 cm\u00b2', 'CSA hemi = 2(22/7)(3.5)\u00b2 = 77 cm\u00b2', 'Total SA = 137.5 + 77 = 214.5 cm\u00b2'] },
+    ch: { name: 'Cone+Hemi Vol (\u03c0 cm\u00b3)', start: 'r = 1 cm, cone h = 1 cm', goal: 'Find V = \u03c0 cm\u00b3', steps: ['V cone = \u2153\u03c0(1)\u00b2(1) = \u03c0/3', 'V hemi = \u2154\u03c0(1)\u00b3 = 2\u03c0/3', 'Add volumes: V = \u03c0/3 + 2\u03c0/3', 'Simplify: V = 3\u03c0/3 = \u03c0 cm\u00b3'] },
+    pen: { name: 'Pen Stand (523.53 cm\u00b3)', start: 'Cuboid 15\u00d710\u00d73.5 cm, 4 cones r=0.5, h=1.4', goal: 'Find wood volume = 523.53 cm\u00b3', steps: ['V cuboid = 15 \u00d7 10 \u00d7 3.5 = 525 cm\u00b3', 'V 4 cones = 4 \u00d7 (\u2153)(22/7)(0.5)\u00b2(1.4)', 'V 4 cones = 4.4 / 3 \u2248 1.47 cm\u00b3', 'Wood = 525 \u2212 1.47 = 523.53 cm\u00b3'] }
+  };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
+  let orderKey = 'toy', orderShuffled = [], orderPicked = [], streak = 0; const mastered = new Set();
+  function shuffle(arr){ const a = arr.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.every((v, i) => v === arr[i]) ? a.reverse() : a; }
+  function updateGameUI(){ $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`; $('streakPill').textContent = `Streak: ${streak}`; document.querySelectorAll('#orderTabs button').forEach(b => { const k = b.dataset.o; b.classList.toggle('active-tab', k === orderKey); b.innerHTML = `${ORDER_SETS[k].name}${mastered.has(k) ? '<span class="done-mark">\u2713</span>' : ''}`; }); }
+  function initOrder(){ const set = ORDER_SETS[orderKey]; orderPicked = []; orderShuffled = shuffle(set.steps); updateGameUI(); $('orderGoal').innerHTML = `<strong>Given:</strong> ${set.start}<br><strong>Find:</strong> ${set.goal}`; $('orderFb').className = 'fb'; $('orderFb').textContent = ''; renderOrder(); }
+  function renderOrder(hintText = null){ const target = ORDER_SETS[orderKey].steps; $('orderSlots').innerHTML = target.map((_, i) => orderPicked[i] ? `<div class="slot filled"><span class="num">${i + 1}.</span><span>${orderPicked[i]}</span></div>` : `<div class="slot"><span class="num">${i + 1}.</span><span>Tap step ${i + 1}...</span></div>`).join(''); $('orderPool').innerHTML = orderShuffled.map(txt => { const used = orderPicked.includes(txt), hinted = hintText && txt === hintText && !used; return `<button type="button" class="pool-btn ${used ? 'used' : ''} ${hinted ? 'hinted' : ''}" data-step="${encodeURIComponent(txt)}">${txt}</button>`; }).join(''); }
+  $('orderTabs').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if(!b) return; orderKey = b.dataset.o; initOrder(); });
+  $('randomOrderBtn').addEventListener('click', () => { const pool = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k)), pick = pool.length ? pool : ORDER_KEYS.filter(k => k !== orderKey); orderKey = pick[Math.floor(Math.random() * pick.length)]; initOrder(); });
+  $('hintOrderBtn').addEventListener('click', () => { const next = ORDER_SETS[orderKey].steps[orderPicked.length]; if(!next) return; renderOrder(next); const fb = $('orderFb'); fb.className = 'fb info show'; fb.textContent = `Hint highlighted in amber! Step ${orderPicked.length + 1} is glowing below.`; });
+  $('resetOrderBtn').addEventListener('click', initOrder);
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-step]'); if(!b) return;
+    const txt = decodeURIComponent(b.dataset.step), target = ORDER_SETS[orderKey].steps, expected = target[orderPicked.length], fb = $('orderFb');
+    if(txt === expected){ orderPicked.push(txt); streak++; if(orderPicked.length === target.length){ mastered.add(orderKey); fb.className = 'fb show'; fb.innerHTML = mastered.size === ORDER_KEYS.length ? '<strong>ALL 3 PROOFS MASTERED!</strong> You are 100% ready for Ch 12 Surface Areas &amp; Volumes!' : `<strong>EXCELLENT!</strong> ${ORDER_SETS[orderKey].name} complete!`; } else { fb.className = 'fb info show'; fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}).`; } updateGameUI(); renderOrder(); }
+    else { streak = 0; updateGameUI(); fb.className = 'fb warn show'; fb.textContent = `Not quite step ${orderPicked.length + 1} yet! Tap "Show Hint" for a glowing clue.`; }
+  });
+
+  const QC = {
+    1: { ans: 338, tol: 1.5, ok: 'Exact! ~338 cm\u00b3 of sugar syrup!', hint: '45 \u00d7 25.05 \u00d7 0.30.' },
+    2: { ans: 523.53, tol: 0.25, ok: 'Spot on! 525 \u2212 1.47 = 523.53 cm\u00b3!', hint: 'Subtract 4 \u00d7 (\u2153)(22/7)(0.5)\u00b2(1.4) from 525.' },
+    3: { ans: 308, tol: 0.5, ok: 'Exact! \u2154 of 462 = 308 cm\u00b3!', hint: 'V cyl = (22/7)(3.5)\u00b2(12) = 462; subtract \u2153 (154).' }
+  };
+  $('quickChecks').addEventListener('click', e => { const b = e.target.closest('button[data-qc]'); if(!b) return; const id = b.dataset.qc, cfg = QC[id], raw = $(`qc${id}`).value.trim(), val = Number(raw), fb = $(`qcfb${id}`); if(!Number.isFinite(val) || raw === ''){ fb.className = 'fb warn show'; fb.textContent = 'Type a number first.'; return; } const ok = Math.abs(val - cfg.ans) <= cfg.tol; fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Correct!</strong> ${cfg.ok}` : `<strong>Try again:</strong> ${cfg.hint}`; });
+
+  showVol('ch'); renderDisc(); initOrder();
+})();
+</script>
+</body>
+</html>

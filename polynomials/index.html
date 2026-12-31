@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpath d='M10,16 Q32,62 54,16' fill='none' stroke='%2338d9ff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='8' y1='38' x2='56' y2='38' stroke='%23a9bed8' stroke-width='2'/%3E%3Ccircle cx='21' cy='38' r='4.5' fill='%2334d399'/%3E%3Ccircle cx='43' cy='38' r='4.5' fill='%23ffc642'/%3E%3C/svg%3E">
+<title>Polynomials Lab — Zeros &amp; Sum/Product Rules · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(14,27,49,.85);border:1px solid rgba(255,198,66,.35);font-size:13.5px;color:var(--muted)}
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{text-decoration:underline}
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  section.stage{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:22px 20px;margin-bottom:20px;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{background:var(--card2);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px}
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+  button{font-family:inherit;cursor:pointer;min-height:44px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line);transition:transform .12s ease,border-color .12s ease,background .12s ease}
+  button:hover{border-color:var(--amber);background:#193157}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+  .fb{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.11);color:#dcfce7}
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+  .svg-wrap{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-radius:16px;padding:10px;margin:12px 0}
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:280px}
+  .input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .input-row input{width:76px;min-height:44px;padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700;text-align:center}
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;text-align:center}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:16px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{background:var(--card2);border:1px solid rgba(56,217,255,.24);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:14.5px;font-weight:700;margin:4px 0 6px;word-break:break-word;line-height:1.45}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:13.5px;color:var(--muted)}
+  .score-pill{padding:4px 12px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{width:110px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700}
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  @media(max-width:600px){main{padding:14px 12px 52px}section.stage{padding:16px 14px}.btn-row button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 02 (PART A)</span>
+  </div>
+
+  <header>
+    <h1>Polynomials: Zeros &amp; Sum/Product Rules</h1>
+    <p class="lead"><strong>7 guaranteed marks — zero choice!</strong> See how the zeros <strong>&alpha;</strong> and <strong>&beta;</strong> hide right inside the coefficients <code>a, b, c</code> (<strong>&alpha;+&beta; = &minus;b/a</strong> and <strong>&alpha;&beta; = c/a</strong>), and build any polynomial backwards from its sum &amp; product!</p>
+    <div class="companion-strip">
+      <span>Want the interactive Graph-Reading &amp; Tap-the-Zeros game?</span>
+      <a href="../polynomial-graphs/">Open Part B: Graph Zeros Lab &rarr;</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Own</a>
+  </nav>
+
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Hidden Coefficient Pattern</p>
+    <h2>Where do the roots hide inside x&sup2; &minus; 5x + 6?</h2>
+    <div class="story-box"><strong>Rama asks:</strong> The zeros of <code>p(x) = x&sup2; &minus; 5x + 6</code> are <strong>2</strong> and <strong>3</strong>. Compare their sum (<code>2+3 = 5</code>) and product (<code>2&times;3 = 6</code>) with the coefficients <code>a=1, b=&minus;5, c=6</code>!</div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="yes">Sum = &minus;b/a = 5, Product = c/a = 6 (EXACT match!)</button>
+      <button type="button" data-p="no">Sum = +b/a = &minus;5, Product = &minus;c/a = &minus;6</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: can a parabola touch the x-axis just once?</h3>
+    <p class="muted">Look at <code>p(x) = x&sup2; &minus; 4x + 4 = (x &minus; 2)&sup2;</code>. How many distinct points does it touch on the x-axis?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="1">Just 1 point (x = 2 — two equal zeros!)</button>
+      <button type="button" data-p="2">Always 2 separate points for every quadratic</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 2 Interactive Polynomial Labs</p>
+    <h2>1. Live Zeros &amp; Coefficient Relationship Verifier</h2>
+    <p class="muted">Pick a textbook quadratic or enter your own <code>a, b, c</code>. Watch the parabola mark its real zeros <strong>&alpha;, &beta;</strong> and verify <strong>&alpha;+&beta; = &minus;b/a</strong> &amp; <strong>&alpha;&beta; = c/a</strong> live!</p>
+
+    <div class="btn-row" id="polyPresets">
+      <button type="button" data-a="1" data-b="-5" data-c="6" class="preset-active">x&sup2; &minus; 5x + 6</button>
+      <button type="button" data-a="6" data-b="-7" data-c="-3">6x&sup2; &minus; 3 &minus; 7x</button>
+      <button type="button" data-a="4" data-b="8" data-c="0">4u&sup2; + 8u</button>
+      <button type="button" data-a="1" data-b="0" data-c="-4">x&sup2; &minus; 4</button>
+      <button type="button" data-a="4" data-b="-4" data-c="1">4s&sup2; &minus; 4s + 1</button>
+    </div>
+    <div class="input-row">
+      <label class="muted" style="font-weight:700">a=</label><input id="pa" type="number" step="any" value="1">
+      <label class="muted" style="font-weight:700">b=</label><input id="pb" type="number" step="any" value="-5">
+      <label class="muted" style="font-weight:700">c=</label><input id="pc" type="number" step="any" value="6">
+      <button type="button" id="plotPolyBtn" class="primary">Plot &amp; Verify</button>
+    </div>
+    <div class="svg-wrap"><svg id="polySvg" viewBox="0 0 560 270" role="img" aria-label="Parabola graph showing real zeros alpha and beta on the x-axis"></svg></div>
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">Zeros (&alpha;, &beta;)</div><div class="v" id="zerosStat">2, 3</div></div>
+      <div class="stat amber"><div class="k">Sum: &alpha;+&beta; vs &minus;b/a</div><div class="v" id="sumStat">5 = 5 &check;</div></div>
+      <div class="stat green"><div class="k">Product: &alpha;&beta; vs c/a</div><div class="v" id="prodStat">6 = 6 &check;</div></div>
+    </div>
+    <p class="muted" id="polyNote" style="font-family:var(--mono);color:var(--text);font-size:13.5px;text-align:center"></p>
+
+    <hr class="divider">
+
+    <h2>2. Reverse Builder: Sum (S) &amp; Product (P) &rarr; Polynomial!</h2>
+    <p class="muted">Formula: <strong>p(x) = k[x&sup2; &minus; Sx + P]</strong>. Tap a classic AP SSC pair to watch fractions clear automatically!</p>
+    <div class="btn-row" id="revBtns">
+      <button type="button" data-k="q1" class="preset-active">S = 1/4, P = &minus;1</button>
+      <button type="button" data-k="q2">S = &radic;2, P = 1/3</button>
+      <button type="button" data-k="q3">S = &minus;3, P = 2</button>
+      <button type="button" data-k="q4">S = 0, P = &radic;5</button>
+    </div>
+    <div class="fb info show" id="revOut" style="font-family:var(--mono)"></div>
+  </section>
+
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step WHY? Walkthroughs</p>
+    <h2>3 Must-Know AP SSC Polynomial Solutions</h2>
+    <div class="btn-row" id="discTabs">
+      <button type="button" data-tab="s6" class="active-tab">6x&sup2; &minus; 3 &minus; 7x (4m)</button>
+      <button type="button" data-tab="rev">Sum 1/4, Prod &minus;1 (2m)</button>
+      <button type="button" data-tab="cubic">Cubic Rules (1m)</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common Exam Traps</p>
+    <h2>Catch these 3 classic Polynomials traps!</h2>
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Unsorted Order!</div>
+      <p class="q-prompt">In <strong>6x&sup2; &minus; 3 &minus; 7x</strong>, what are the true values of <strong>b</strong> and <strong>c</strong>?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="false">b = &minus;3, c = &minus;7 (just read left to right)</button>
+        <button type="button" data-ok="true">Rearrange first to 6x&sup2; &minus; 7x &minus; 3! So b = &minus;7 (with x) and c = &minus;3 (constant).</button>
+      </div>
+      <div class="fb" id="t1Fb"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Missing Minus Sign</div>
+      <p class="q-prompt">For sum <code>&alpha; + &beta; = &minus;3</code> and product <code>&alpha;&beta; = 2</code>, which polynomial matches?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="true">x&sup2; + 3x + 2! Because x&sup2; &minus; (&minus;3)x + 2 flips double-minus to +3x!</button>
+        <button type="button" data-ok="false">x&sup2; &minus; 3x + 2</button>
+      </div>
+      <div class="fb" id="t2Fb"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Missing Constant Term</div>
+      <p class="q-prompt">What is the product of zeros <strong>&alpha;&beta;</strong> of <strong>4u&sup2; + 8u</strong>?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">0! Because c = 0 (4u&sup2; + 8u + 0), so &alpha;&beta; = 0/4 = 0!</button>
+        <button type="button" data-ok="false">2 (because 8 &divide; 4 = 2)</button>
+      </div>
+      <div class="fb" id="t3Fb"></div>
+    </div>
+  </section>
+
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Board-Style Self-Check Practice</p>
+    <h2>Test yourself across 1m, 2m &amp; 4m checks</h2>
+    <div class="btn-row" id="quizSets">
+      <button type="button" data-set="p1" class="active-tab">Part 1 &bull; Degree &amp; Coefficients (1m)</button>
+      <button type="button" data-set="p2">Part 2 &bull; Sum &amp; Product (2m/4m)</button>
+    </div>
+    <div class="quiz-meta"><span id="quizDesc">Quick coefficient &amp; zero checks</span><span class="score-pill" id="quizScore">Score: 0 / 0</span></div>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span><a href="../polynomial-graphs/">Next: Part B &bull; Graph Zeros Lab &rarr;</a> &nbsp;&bull;&nbsp; <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => { const el = document.createElementNS(SVG_NS, tag); for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); if(text !== null) el.textContent = text; return el; };
+  const fmt = n => Math.abs(n) < 1e-6 ? '0' : (Number.isInteger(Math.round(n * 1000) / 1000) ? String(Math.round(n)) : n.toFixed(2).replace(/\.?0+$/, ''));
+
+  $('pred1').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const fb = $('pred1Fb'); if(b.dataset.p === 'yes'){ fb.className = 'fb show'; fb.innerHTML = '<strong>EXACT!</strong> Always remember the minus sign on sum: <strong>&alpha; + &beta; = &minus;b/a</strong>, and positive on product: <strong>&alpha;&beta; = c/a</strong>!'; } else { fb.className = 'fb show warn'; fb.innerHTML = '<strong>Check the sign!</strong> For <code>x&sup2; &minus; 5x + 6</code>, <code>b = &minus;5</code>, so <code>&minus;b/a = &minus;(&minus;5)/1 = +5 = 2+3</code>!'; } });
+  $('pred2').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const fb = $('pred2Fb'); if(b.dataset.p === '1'){ fb.className = 'fb show'; fb.innerHTML = '<strong>YES!</strong> When discriminant <code>b&sup2; &minus; 4ac = 0</code>, the vertex kisses the x-axis at <strong>1 point</strong> (repeated zero <code>2, 2</code>)!'; } else { fb.className = 'fb show warn'; fb.innerHTML = '<strong>Plug in x = 2!</strong> <code>(x&minus;2)&sup2; = 0</code> only at <code>x = 2</code>, so the graph touches just <strong>1 point</strong>!'; } });
+
+  function plotPoly(){
+    const a = Number($('pa').value), b = Number($('pb').value), c = Number($('pc').value);
+    if(!Number.isFinite(a) || a === 0 || !Number.isFinite(b) || !Number.isFinite(c)){
+      $('polyNote').textContent = 'Enter a non-zero value for a (quadratic needs ax\u00b2).'; return;
+    }
+    const disc = b * b - 4 * a * c;
+    const sum = -b / a, prod = c / a;
+    const vx = -b / (2 * a), vy = a * vx * vx + b * vx + c;
+    let roots = [];
+    if(disc > 1e-9){ const sd = Math.sqrt(disc); roots = [(-b - sd) / (2 * a), (-b + sd) / (2 * a)].sort((x, y) => x - y); }
+    else if(Math.abs(disc) <= 1e-9){ roots = [vx]; }
+
+    $('zerosStat').textContent = roots.length === 2 ? `${fmt(roots[0])}, ${fmt(roots[1])}` : roots.length === 1 ? `${fmt(roots[0])} (equal)` : 'No real zeros';
+    $('sumStat').textContent = roots.length >= 1 ? `${fmt(roots.length === 2 ? roots[0] + roots[1] : roots[0] * 2)} = ${fmt(sum)} \u2713` : `\u2212b/a = ${fmt(sum)}`;
+    $('prodStat').textContent = roots.length >= 1 ? `${fmt(roots.length === 2 ? roots[0] * roots[1] : roots[0] * roots[0])} = ${fmt(prod)} \u2713` : `c/a = ${fmt(prod)}`;
+    $('polyNote').textContent = `Vertex = (${fmt(vx)}, ${fmt(vy)})   |   Discriminant D = ${fmt(disc)}   |   y-intercept = (0, ${fmt(c)})`;
+
+    const svg = $('polySvg'); svg.innerHTML = '';
+    const spanX = Math.max(4, ...(roots.map(r => Math.abs(r - vx) + 2)), Math.abs(vx) + 3);
+    const xMin = Math.floor(vx - spanX), xMax = Math.ceil(vx + spanX);
+    const ys = [];
+    for(let i = 0; i <= 60; i++){ const x = xMin + (xMax - xMin) * i / 60; ys.push(a * x * x + b * x + c); }
+    const yMin = Math.min(-3, vy - 1, ...ys.filter(v => Math.abs(v) < 40));
+    const yMax = Math.max(3, vy + 1, ...ys.filter(v => Math.abs(v) < 40));
+    const padX = 36, padY = 24, W = 560, H = 270;
+    const mx = x => padX + (x - xMin) / (xMax - xMin) * (W - 2 * padX);
+    const my = y => H - padY - (y - yMin) / (yMax - yMin) * (H - 2 * padY);
+    if(yMin <= 0 && yMax >= 0) svg.appendChild(svgEl('line', { x1: padX, y1: my(0).toFixed(1), x2: W - padX, y2: my(0).toFixed(1), stroke: '#94a3b8', 'stroke-width': 2 }));
+    if(xMin <= 0 && xMax >= 0) svg.appendChild(svgEl('line', { x1: mx(0).toFixed(1), y1: padY, x2: mx(0).toFixed(1), y2: H - padY, stroke: '#475569', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+    let dPath = '';
+    for(let i = 0; i <= 100; i++){
+      const x = xMin + (xMax - xMin) * i / 100;
+      const y = a * x * x + b * x + c;
+      const py = Math.max(padY - 8, Math.min(H - padY + 8, my(y)));
+      dPath += `${i === 0 ? 'M' : 'L'}${mx(x).toFixed(1)},${py.toFixed(1)} `;
+    }
+    svg.appendChild(svgEl('path', { d: dPath, fill: 'none', stroke: '#38d9ff', 'stroke-width': 3.2 }));
+    roots.forEach((r, idx) => {
+      const col = idx === 0 ? '#34d399' : '#ffc642';
+      svg.appendChild(svgEl('circle', { cx: mx(r).toFixed(1), cy: my(0).toFixed(1), r: 6.5, fill: col, stroke: '#060b16', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: mx(r).toFixed(1), y: (my(0) + (a > 0 ? -12 : 18)).toFixed(1), fill: col, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800 }, `${idx === 0 ? '\u03b1' : '\u03b2'}=${fmt(r)}`));
+    });
+    if(xMin <= 0 && xMax >= 0 && c >= yMin && c <= yMax){
+      svg.appendChild(svgEl('circle', { cx: mx(0).toFixed(1), cy: my(c).toFixed(1), r: 4, fill: '#fb7185' }));
+    }
+    svg.appendChild(svgEl('text', { x: W - padX + 4, y: (my(Math.max(yMin, Math.min(yMax, 0))) + 4).toFixed(1), fill: '#a9bed8', 'font-size': 11, 'font-weight': 700 }, 'x'));
+  }
+  $('plotPolyBtn').addEventListener('click', () => { document.querySelectorAll('#polyPresets button').forEach(b => b.classList.remove('preset-active')); plotPoly(); });
+  $('polyPresets').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if(!b) return; $('pa').value = b.dataset.a; $('pb').value = b.dataset.b; $('pc').value = b.dataset.c; document.querySelectorAll('#polyPresets button').forEach(x => x.classList.remove('preset-active')); b.classList.add('preset-active'); plotPoly(); });
+
+  const REV = {
+    q1: 'k[x&sup2; &minus; (1/4)x + (&minus;1)]<br>Pick <strong>k = 4</strong> to clear the fraction &rArr; <strong>4x&sup2; &minus; x &minus; 4</strong>!',
+    q2: 'k[x&sup2; &minus; &radic;2&middot;x + 1/3]<br>Pick <strong>k = 3</strong> to clear /3 &rArr; <strong>3x&sup2; &minus; 3&radic;2&middot;x + 1</strong>!',
+    q3: 'k[x&sup2; &minus; (&minus;3)x + 2]<br>Double minus becomes plus! &rArr; <strong>x&sup2; + 3x + 2</strong>!',
+    q4: 'k[x&sup2; &minus; (0)x + &radic;5]<br>Middle x term vanishes! &rArr; <strong>x&sup2; + &radic;5</strong>!'
+  };
+  $('revBtns').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(!b) return; document.querySelectorAll('#revBtns button').forEach(x => x.classList.remove('preset-active')); b.classList.add('preset-active'); $('revOut').innerHTML = REV[b.dataset.k]; });
+
+  const DISC = {
+    s6: [
+      { m: 'Rearrange: 6x\u00b2 \u2212 7x \u2212 3  \u21d2  a = 6, b = \u22127, c = \u22123', w: 'Always write in decreasing powers of x BEFORE reading a, b, c!' },
+      { m: 'Factor: 6x\u00b2 \u2212 9x + 2x \u2212 3 = (3x + 1)(2x \u2212 3)', w: 'Find two numbers multiplying to 6\u00d7(\u22123) = \u221218 and adding to \u22127: \u22129 and +2!' },
+      { m: 'Zeros: \u03b1 = \u22121/3,  \u03b2 = 3/2', w: 'Set each factor = 0 and solve for x.' },
+      { m: 'Verify: \u03b1+\u03b2 = 7/6 = \u2212(\u22127)/6  &bull;  \u03b1\u03b2 = \u22121/2 = \u22123/6', w: 'Both identities match 100%! Full 4-mark solution complete.', final: true }
+    ],
+    rev: [
+      { m: 'Given: \u03b1 + \u03b2 = 1/4,  \u03b1\u03b2 = \u22121', w: 'Plug straight into k[x\u00b2 \u2212 (\u03b1+\u03b2)x + \u03b1\u03b2].' },
+      { m: 'p(x) = k[x\u00b2 \u2212 (1/4)x \u2212 1]', w: 'Choose k equal to the denominator (4) to avoid messy fractions!' },
+      { m: 'With k = 4:  p(x) = 4x\u00b2 \u2212 x \u2212 4', w: 'Check: \u2212b/a = \u2212(\u22121)/4 = 1/4, c/a = \u22124/4 = \u22121! Exact!', final: true }
+    ],
+    cubic: [
+      { m: 'Cubic p(x) = ax\u00b3 + bx\u00b2 + cx + d has 3 zeros (\u03b1, \u03b2, \u03b3)', w: 'Degree 3 \u21d2 at most 3 real zeros.' },
+      { m: '\u03b1 + \u03b2 + \u03b3 = \u2212b/a   |   \u03b1\u03b2 + \u03b2\u03b3 + \u03b3\u03b1 = c/a', w: 'Signs alternate: minus, plus, minus!' },
+      { m: '\u03b1\u03b2\u03b3 = \u2212d/a', w: 'Third pattern completes the minus-plus-minus rhythm.', final: true }
+    ]
+  };
+  let dTab = 's6', dShown = 1;
+  function renderDisc(){ const list = DISC[dTab]; $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `<li class="step-item ${s.final ? 'final' : ''}"><div class="step-num">Step ${i + 1} of ${list.length}</div><div class="step-math">${s.m}</div><div class="step-why"><strong>WHY?</strong> ${s.w}</div></li>`).join(''); $('discStatus').textContent = dShown >= list.length ? 'All steps shown!' : `Showing ${dShown} of ${list.length} steps.`; }
+  $('discTabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if(!b) return; dTab = b.dataset.tab; dShown = 1; document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderDisc(); });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  const TRAPS = {
+    t1: { ok: '<strong>Yes!</strong> Always sort into <code>ax&sup2; + bx + c</code> first: <code>b = &minus;7, c = &minus;3</code>.', no: '<strong>Trap!</strong> <code>b</code> is ALWAYS the coefficient of <code>x</code>, not just the middle term!' },
+    t2: { ok: '<strong>Spot on!</strong> <code>x&sup2; &minus; (&minus;3)x + 2 = x&sup2; + 3x + 2</code>!', no: '<strong>Double-minus alert!</strong> Minus times <code>&minus;3</code> becomes <code>+3x</code>!' },
+    t3: { ok: '<strong>Exact!</strong> No constant term means <code>c = 0</code>, so <code>&alpha;&beta; = 0/4 = 0</code>.', no: '<strong>Check carefully!</strong> <code>4u&sup2; + 8u = 4u(u+2)</code> has roots <code>0</code> and <code>&minus;2</code>, product = <code>0</code>!' }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => { g.addEventListener('click', e => { const b = e.target.closest('button[data-ok]'); if(!b) return; const k = g.dataset.trap, ok = b.dataset.ok === 'true', fb = $(`${k}Fb`); fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no; }); });
+
+  const QUIZ = {
+    p1: { desc: 'Part 1 • Degree & Coefficients (1m)', items: [
+      { tag: '1m • Degree', type: 'num', q: 'What is the degree of the polynomial 5x\u00b3 + 4x\u00b2 + 7x?', label: 'Degree =', ans: 3, hint: 'Highest power of x!', explain: 'Highest exponent of x is 3!' },
+      { tag: '1m • Sum of Zeros', type: 'num', q: 'Find the sum of zeros (\u03b1+\u03b2) of p(x) = x\u00b2 \u2212 7x + 10.', label: 'Sum =', ans: 7, hint: 'Use \u2212b/a = \u2212(\u22127)/1.', explain: '\u03b1+\u03b2 = 7! (Zeros are 2 and 5.)' },
+      { tag: '1m • Constant Term Trap', type: 'num', q: 'Find the product of zeros (\u03b1\u03b2) of 4u\u00b2 + 8u.', label: 'Product =', ans: 0, hint: 'What is the constant term c?', explain: 'c = 0 \u21d2 \u03b1\u03b2 = 0/4 = 0!' }
+    ]},
+    p2: { desc: 'Part 2 • Sum & Product Applications (2m/4m)', items: [
+      { tag: '2m • Product of Zeros', type: 'num', q: 'Find the product of zeros of p(x) = 2x\u00b2 \u2212 8x + 6.', label: 'Product =', ans: 3, hint: 'Use c/a = 6/2.', explain: '\u03b1\u03b2 = 6/2 = 3!' },
+      { tag: '2m • Unsorted Sum', type: 'num', q: 'Find the sum of zeros of p(x) = 3x\u00b2 \u2212 1 \u2212 12x.', label: 'Sum =', ans: 4, hint: 'Rearrange first: 3x\u00b2 \u2212 12x \u2212 1 \u21d2 b = \u221212.', explain: '\u2212b/a = 12/3 = 4!' },
+      { tag: '4m • Build Polynomial', type: 'mcq', q: 'Which quadratic polynomial has sum of zeros 1/4 and product \u22121?', opts: ['4x\u00b2 \u2212 x \u2212 4', '4x\u00b2 + x \u2212 4', 'x\u00b2 \u2212 x \u2212 4'], ans: 0, hint: '4[x\u00b2 \u2212 (1/4)x \u2212 1].', explain: '4x\u00b2 \u2212 x \u2212 4!' }
+    ]}
+  };
+  let qSet = 'p1'; const scored = {};
+  function renderQuiz(){ const s = QUIZ[qSet]; $('quizDesc').textContent = s.desc; updateScore(); $('quizBody').innerHTML = s.items.map((it, i) => { const id = `${qSet}_${i}`; return it.type === 'mcq' ? `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="choices">${it.opts.map((o, oi) => `<button type="button" data-q="${i}" data-oi="${oi}">${o}</button>`).join('')}</div><div class="btn-row"><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}"></div></div>` : `<div class="q-card"><div class="q-tag">${it.tag}</div><p class="q-prompt">${it.q}</p><div class="ans-row"><label class="muted" style="font-weight:700">${it.label}</label><input id="qin_${id}" type="text" inputmode="text" placeholder="Answer"><button type="button" class="primary" data-chk="${i}">Check Answer</button><button type="button" data-hint="${i}">Show Hint</button></div><div class="fb" id="qfb_${id}"></div></div>`; }).join(''); }
+  function updateScore(){ const s = QUIZ[qSet]; let ok = 0; s.items.forEach((_, i) => { if(scored[`${qSet}_${i}`]) ok++; }); $('quizScore').textContent = `Score: ${ok} / ${s.items.length}`; }
+  $('quizSets').addEventListener('click', e => { const b = e.target.closest('button[data-set]'); if(!b) return; qSet = b.dataset.set; document.querySelectorAll('#quizSets button').forEach(x => x.classList.remove('active-tab')); b.classList.add('active-tab'); renderQuiz(); });
+  $('quizBody').addEventListener('click', e => {
+    const s = QUIZ[qSet];
+    const h = e.target.closest('button[data-hint]'); if(h){ const i = Number(h.dataset.hint), fb = $(`qfb_${qSet}_${i}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${s.items[i].hint}`; return; }
+    const o = e.target.closest('button[data-oi]'); if(o){ const i = Number(o.dataset.q), ok = Number(o.dataset.oi) === s.items[i].ans; if(ok) scored[`${qSet}_${i}`] = true; const fb = $(`qfb_${qSet}_${i}`); fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Great job!</strong> ${s.items[i].explain}` : `<strong>Try again:</strong> ${s.items[i].hint}`; updateScore(); return; }
+    const c = e.target.closest('button[data-chk]'); if(c){ const i = Number(c.dataset.chk), raw = $(`qin_${qSet}_${i}`).value.trim(), val = Number(raw.replace('\u2212', '-')), fb = $(`qfb_${qSet}_${i}`); if(!Number.isFinite(val) || raw === ''){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; } const ok = Math.abs(val - s.items[i].ans) < 0.05; if(ok) scored[`${qSet}_${i}`] = true; fb.className = `fb show ${ok ? '' : 'warn'}`; fb.innerHTML = ok ? `<strong>Correct!</strong> ${s.items[i].explain}` : `<strong>Not quite:</strong> ${s.items[i].hint}`; updateScore(); }
+  });
+
+  plotPoly(); $('revOut').innerHTML = REV.q1; renderDisc(); renderQuiz();
+})();
+</script>
+</body>
+</html>
