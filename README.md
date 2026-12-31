@@ -11,7 +11,7 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (9 of 14 Chapters Live — 14 Labs)
+## Live Interactive Lessons (10 of 14 Chapters Live — 16 Labs)
 - **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
 - **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
@@ -23,6 +23,8 @@ Every interactive lesson follows:
 - **Ch 09 (Part B) — Double-Triangle 8-Mark Problems:** [`double-triangle-heights/index.html`](double-triangle-heights/index.html)
 - **Ch 10 (Part A) — Circles Alive: Tangents & 90° Radius:** [`circles/index.html`](circles/index.html)
 - **Ch 10 (Part B) — Equal Tangents, Chords & Proof Game:** [`circle-theorems/index.html`](circle-theorems/index.html)
+- **Ch 11 (Part A) — Areas Related to Circles: Sectors & Arc Length:** [`areas-related-to-circles/index.html`](areas-related-to-circles/index.html)
+- **Ch 11 (Part B) — Circle Segments & 8-Mark Problems:** [`circle-segments/index.html`](circle-segments/index.html)
 - **Ch 14 — Probability (`EP 05`):** [`probability/index.html`](probability/index.html)
 - **Ch 13 — Statistics (`EP 06`):** [`statistics/index.html`](statistics/index.html)
 - **Ch 07 — Coordinate Geometry (`EP 07`):** [`coordinate-geometry/index.html`](coordinate-geometry/index.html)
@@ -43,7 +45,7 @@ Every interactive lesson follows:
 | Wave 3 | 12 | Surface Areas and Volumes | 1+4+(8) = 5+(8)m | `surface-areas-volumes/` | Planned (Feb 9–11) |
 | Wave 3 | 6 | Triangles | 1+2+(8) = 3+(8)m | `triangles/` | Planned (Feb 12–14) |
 | Live | 9 | Applications of Trigonometry | 1+2+(8) = 3+(8)m | `heights-and-distances/`, `double-triangle-heights/` | Live (2 Labs) |
-| Wave 3 | 11 | Areas Related to Circles | 1+(8) = 1+(8)m | `areas-related-to-circles/` | Planned (Feb 18–20) |
+| Live | 11 | Areas Related to Circles | 1+(8) = 1+(8)m | `areas-related-to-circles/`, `circle-segments/` | Live (2 Labs) |
 | Wave 4 | — | Formula Sheet, 1m/2m Drill & Model Papers | Revision | `formulas/` | Planned (Feb 21–28) |
 
 *\*Reference blueprint weightage; `(8)` indicates an internal-choice 8-mark alternative in Section IV. Always confirm final figures against the official BSEAP 2027 blueprint PDF.*
