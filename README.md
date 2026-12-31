@@ -11,12 +11,14 @@ Every interactive lesson follows:
 - Self-contained single HTML file per lesson (zero external CSS, JS, or fonts)
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 
-## Live Interactive Lessons (6 of 14 Chapters Live — 8 Labs)
+## Live Interactive Lessons (7 of 14 Chapters Live — 10 Labs)
 - **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
 - **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
 - **Ch 04 — Quadratic Equations & Discriminant:** [`quadratic/index.html`](quadratic/index.html)
 - **Ch 03 (Core) — Linear Graphs: 3 Points & Elevator Rule (`EP 03`):** [`linear-graph/index.html`](linear-graph/index.html)
 - **Ch 03 (Pairs) — Two Lines Together: Consistency & Pairs:** [`linear-pairs/index.html`](linear-pairs/index.html)
+- **Ch 10 (Part A) — Circles Alive: Tangents & 90° Radius:** [`circles/index.html`](circles/index.html)
+- **Ch 10 (Part B) — Equal Tangents, Chords & Proof Game:** [`circle-theorems/index.html`](circle-theorems/index.html)
 - **Ch 14 — Probability (`EP 05`):** [`probability/index.html`](probability/index.html)
 - **Ch 13 — Statistics (`EP 06`):** [`statistics/index.html`](statistics/index.html)
 - **Ch 07 — Coordinate Geometry (`EP 07`):** [`coordinate-geometry/index.html`](coordinate-geometry/index.html)
@@ -32,7 +34,7 @@ Every interactive lesson follows:
 | Live | 1 | Real Numbers | 1+8 = 9m | `real-numbers/`, `irrational-proofs/` | Live (2 Labs) |
 | Wave 2 | 2 | Polynomials | 1+2+4 = 7m | `polynomials/` | Planned (Jan 21–24) |
 | Wave 2 | 8 | Introduction to Trigonometry | 1+2+4 = 7m | `trigonometry/` | Planned (Jan 28–31) |
-| Wave 2 | 10 | Circles | 1+2+4 = 7m | `circles/` | Planned (Feb 1–5) |
+| Live | 10 | Circles | 1+2+4 = 7m | `circles/`, `circle-theorems/` | Live (2 Labs) |
 | Wave 3 | 5 | Arithmetic Progressions | 1+4+(8) = 5+(8)m | `arithmetic-progressions/` | Coming Soon (Feb 6–8) |
 | Wave 3 | 12 | Surface Areas and Volumes | 1+4+(8) = 5+(8)m | `surface-areas-volumes/` | Planned (Feb 9–11) |
 | Wave 3 | 6 | Triangles | 1+2+(8) = 3+(8)m | `triangles/` | Planned (Feb 12–14) |

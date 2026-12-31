@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Ccircle cx='24' cy='32' r='13' fill='none' stroke='%2338d9ff' stroke-width='3.5'/%3E%3Cline x1='30' y1='20' x2='54' y2='32' stroke='%23ffc642' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='30' y1='44' x2='54' y2='32' stroke='%23ffc642' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='54' cy='32' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+<title>Circle Theorems Lab — Equal Tangents, Chords &amp; Proof Game · V R TOGETHER</title>
+<style>
+  :root{
+    --bg:#060b16;
+    --card:#0e1b31;
+    --card2:#091324;
+    --line:rgba(56,217,255,.28);
+    --cyan:#38d9ff;
+    --amber:#ffc642;
+    --green:#34d399;
+    --coral:#fb7185;
+    --text:#f4f8ff;
+    --muted:#a9bed8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);
+    background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);
+    line-height:1.5;overflow-x:hidden;
+  }
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;
+    border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;
+    background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  .back:hover{border-color:var(--amber);color:var(--amber)}
+  .brand{
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);
+    color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em;
+  }
+
+  header{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:clamp(26px,5.2vw,42px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:16px;max-width:740px}
+  .companion-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(14,27,49,.85);border:1px solid rgba(56,217,255,.32);
+    font-size:13.5px;color:var(--muted);
+  }
+  .companion-strip a{color:var(--cyan);font-weight:700;text-decoration:none}
+  .companion-strip a:hover{color:var(--amber);text-decoration:underline}
+
+  nav.stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  nav.stages a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+    border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;
+    color:var(--cyan);background:rgba(56,217,255,.08);border:1px solid var(--line);
+  }
+  nav.stages a:hover{border-color:var(--amber);color:var(--amber)}
+
+  section.stage{
+    background:var(--card);border:1px solid rgba(56,217,255,.26);
+    border-radius:20px;padding:22px 20px;margin-bottom:20px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+  }
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,25px);line-height:1.25}
+  h3{margin:18px 0 8px;font-size:17px;color:var(--text)}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .story-box{
+    background:var(--card2);border-left:4px solid var(--amber);
+    border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;
+  }
+  .story-box strong{color:var(--amber)}
+  .divider{border:0;border-top:1px solid rgba(255,255,255,.1);margin:22px 0}
+
+  button{
+    font-family:inherit;cursor:pointer;min-height:44px;
+    padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--text);background:#132645;border:1px solid var(--line);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  button:hover{border-color:var(--amber);background:#193157}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.active-tab{background:rgba(56,217,255,.2);border-color:var(--cyan);color:var(--text);box-shadow:inset 0 0 0 1px var(--cyan)}
+  button.preset-active{background:rgba(255,198,66,.18);border-color:var(--amber);color:var(--amber)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .choices{display:grid;gap:9px;margin:10px 0}
+  .choices button{text-align:left;width:100%}
+
+  .fb{
+    display:none;margin-top:10px;padding:12px 14px;border-radius:12px;
+    font-size:14.5px;line-height:1.5;border:1px solid rgba(52,211,153,.45);
+    background:rgba(52,211,153,.11);color:#dcfce7;
+  }
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+
+  .svg-wrap{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-radius:16px;padding:10px;margin:12px 0;
+  }
+  .svg-wrap svg{display:block;width:100%;height:auto;max-height:330px}
+
+  .slider-box{
+    background:var(--card2);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:12px 14px;margin:10px 0;
+  }
+  .slider-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+  .slider-head span.val{font-family:var(--mono);color:var(--amber)}
+  input[type=range]{width:100%;min-height:32px;accent-color:#38d9ff;cursor:pointer}
+
+  .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px}
+  .stat .k{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:4px;font-family:var(--mono);font-size:16.5px;font-weight:800;color:var(--text)}
+  .stat.green{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.09)} .stat.green .v{color:var(--green)}
+  .stat.cyan{border-color:rgba(56,217,255,.45)} .stat.cyan .v{color:var(--cyan)}
+  .stat.amber{border-color:rgba(255,198,66,.45)} .stat.amber .v{color:var(--amber)}
+
+  .step-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .step-item{
+    background:var(--card2);border:1px solid rgba(56,217,255,.24);
+    border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px;
+  }
+  .step-item.final{border-left-color:var(--green);background:rgba(52,211,153,.08)}
+  .step-num{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber)}
+  .step-math{font-family:var(--mono);font-size:15px;font-weight:700;margin:4px 0 6px;word-break:break-word}
+  .step-why{font-size:13.5px;color:var(--muted)}
+  .step-why strong{color:var(--cyan)}
+
+  /* Tap-to-Order Proof Game */
+  .order-slots{display:grid;gap:8px;margin:10px 0}
+  .slot{
+    padding:10px 12px;border-radius:12px;background:#0a162a;
+    border:1px dashed rgba(56,217,255,.35);font-family:var(--mono);font-size:13.5px;
+    color:var(--muted);min-height:44px;display:flex;align-items:center;gap:8px;
+  }
+  .slot.filled{border-style:solid;border-color:var(--green);color:var(--text);background:rgba(52,211,153,.09)}
+  .slot .num{color:var(--amber);font-weight:800;min-width:22px}
+  .pool-btn{text-align:left;width:100%;font-family:var(--mono);font-size:13.5px;line-height:1.35;padding:11px 13px}
+  .pool-btn.used{opacity:.38;pointer-events:none}
+  .pool-btn.hinted{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,198,66,.35);background:rgba(255,198,66,.12)}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .stat-pill{
+    padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;
+    background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan);
+  }
+  .stat-pill.green{border-color:rgba(52,211,153,.45);color:var(--green);background:rgba(52,211,153,.1)}
+  .stat-pill.amber{border-color:rgba(255,198,66,.45);color:var(--amber);background:rgba(255,198,66,.1)}
+  .done-mark{color:var(--green);font-weight:900;margin-left:4px}
+
+  .q-card{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:10px}
+  .q-tag{font-size:11.5px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .q-prompt{margin:6px 0 10px;font-size:15.5px;font-weight:600}
+  .ans-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ans-row input{
+    width:110px;min-height:44px;padding:8px 10px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.22);background:#0c182c;color:var(--text);
+    font-family:var(--mono);font-size:15px;font-weight:700;
+  }
+
+  .pair-legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:13px;font-family:var(--mono);font-weight:700}
+
+  footer{
+    margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  footer a:hover{color:var(--amber)}
+
+  @media(max-width:600px){
+    main{padding:14px 12px 52px}
+    section.stage{padding:16px 14px}
+    .btn-row button{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; CH 10 (PART B)</span>
+  </div>
+
+  <header>
+    <h1>Equal Tangents, Chords &amp; Proof Game</h1>
+    <p class="lead">Pull two tight strings around a <strong>bangle</strong> to see <strong>why PA = PB</strong>, discover the <strong>180&deg; angle partner</strong>, split <strong>concentric chords</strong> in half, and master all 3 proofs in our playful shuffle game!</p>
+    <div class="companion-strip">
+      <span>New to Tangents &amp; the 90&deg; radius rule?</span>
+      <a href="../circles/">&larr; Open Part A: Tangents &amp; 90&deg; Explorer</a>
+    </div>
+  </header>
+
+  <nav class="stages" aria-label="Lesson stages">
+    <a href="#predict">01 Predict</a>
+    <a href="#explore">02 Explore</a>
+    <a href="#discover">03 Discover</a>
+    <a href="#understand">04 Understand</a>
+    <a href="#own">05 Proof Game</a>
+  </nav>
+
+  <!-- 01 / PREDICT -->
+  <section class="stage" id="predict">
+    <p class="eyebrow">01 / PREDICT &bull; Part 1 &bull; Foundations</p>
+    <h2>Before any theorem: imagine two strings hugging a bangle</h2>
+    <div class="story-box">
+      <strong>Vasishta Sir asks:</strong> Rama holds a round bangle flat on the desk and pulls two straight strings from <strong>one single fingertip P</strong> so they touch the top edge (<code>A</code>) and bottom edge (<code>B</code>). Which string is longer?
+    </div>
+    <div class="choices" id="pred1">
+      <button type="button" data-p="eq">Exact mirror image — PA and PB MUST be equal!</button>
+      <button type="button" data-p="top">The upper string PA looks longer</button>
+      <button type="button" data-p="diff">It depends on how big the bangle is</button>
+    </div>
+    <div class="fb" id="pred1Fb" role="status"></div>
+
+    <h3>Curiosity check #2: the hidden angle partner</h3>
+    <p class="muted">Look at the 4-sided kite <code>OAPB</code>. Since <code>&ang;OAP = 90&deg;</code> and <code>&ang;OBP = 90&deg;</code> (already <code>180&deg;</code> together!), what must the other two angles <code>&ang;AOB + &ang;APB</code> always add up to?</p>
+    <div class="choices" id="pred2">
+      <button type="button" data-p="180">Always 180&deg; (because a quadrilateral totals 360&deg;!)</button>
+      <button type="button" data-p="90">Always 90&deg;</button>
+    </div>
+    <div class="fb" id="pred2Fb" role="status"></div>
+  </section>
+
+  <!-- 02 / EXPLORE -->
+  <section class="stage" id="explore">
+    <p class="eyebrow">02 / EXPLORE &bull; 3 Live Geometry Labs</p>
+    <h2>1. Pull Point P: Equal Tangents (PA = PB) &amp; 180&deg; Angles</h2>
+    <p class="muted">Slide point <strong>P</strong> closer or farther from the bangle (radius = <code>5 cm</code>). Watch the <strong>symmetric mirror line OP</strong> cut the kite into two identical right triangles (<strong>&triangle;OAP &cong; &triangle;OBP</strong> by RHS)!</p>
+
+    <div class="svg-wrap">
+      <svg id="dualSvg" viewBox="0 0 560 300" role="img" aria-label="Two equal tangents PA and PB drawn from external point P to a circle with mirror symmetry line OP"></svg>
+    </div>
+    <div class="slider-box">
+      <div class="slider-head"><span>Distance OP from center O to fingertip P (radius = 5.0 cm)</span><span class="val" id="opVal">10.0 cm</span></div>
+      <input id="opSlider" type="range" min="62" max="140" value="100" step="1" aria-label="External point distance OP">
+    </div>
+    <div class="grid-stats">
+      <div class="stat green"><div class="k">Top Tangent PA</div><div class="v" id="paOut">8.66 cm</div></div>
+      <div class="stat green"><div class="k">Bottom Tangent PB</div><div class="v" id="pbOut">8.66 cm</div></div>
+      <div class="stat amber"><div class="k">&ang;APB (at fingertip)</div><div class="v" id="apbOut">60.0&deg;</div></div>
+      <div class="stat cyan"><div class="k">&ang;AOB (at center)</div><div class="v" id="aobOut">120.0&deg;</div></div>
+    </div>
+    <p class="muted" id="sumCheck" style="font-family:var(--mono);color:var(--green);font-weight:700;text-align:center">&ang;AOB + &ang;APB = 120.0&deg; + 60.0&deg; = 180.0&deg; &check;</p>
+
+    <hr class="divider">
+
+    <h2>2. Concentric Circles: Chord of Big Circle Kisses Small Circle</h2>
+    <p class="muted">Picture a small bangle centered inside a bigger bangle! When chord <code>AB</code> of the big circle just kisses the small circle at <code>M</code>, it hits at <strong>90&deg;</strong> and splits into <strong>two equal halves</strong>.</p>
+    <div class="btn-row" id="concPresets">
+      <button type="button" data-big="5" data-small="3" class="preset-active">R=5, r=3 (&rarr; 8 cm)</button>
+      <button type="button" data-big="13" data-small="5">R=13, r=5 (&rarr; 24 cm)</button>
+      <button type="button" data-big="10" data-small="6">R=10, r=6 (&rarr; 16 cm)</button>
+    </div>
+    <div class="svg-wrap">
+      <svg id="concSvg" viewBox="0 0 560 280" role="img" aria-label="Two concentric circles with a chord of the outer circle tangent to the inner circle"></svg>
+    </div>
+    <div class="grid-stats">
+      <div class="stat cyan"><div class="k">Half-Chord AM</div><div class="v" id="amOut">4 cm</div></div>
+      <div class="stat amber"><div class="k">Full Chord AB (= 2&times;AM)</div><div class="v" id="abOut">8 cm</div></div>
+    </div>
+    <p class="muted" id="concMath" style="font-family:var(--mono);color:var(--text);text-align:center;font-size:14px"></p>
+
+    <hr class="divider">
+
+    <h2>3. Circumscribed Quadrilateral: Why AB + CD = AD + BC</h2>
+    <p class="muted">Look at the <strong>4 matching colour pairs</strong> around the circle! Because tangents from every corner are equal, adding top + bottom uses the <strong>exact same 4 colours</strong> as adding left + right!</p>
+    <div class="svg-wrap">
+      <svg id="quadSvg" viewBox="0 0 560 270" role="img" aria-label="Quadrilateral ABCD circumscribing a circle with colour-coded equal tangent pairs"></svg>
+    </div>
+    <div class="pair-legend">
+      <span style="color:#38d9ff">&#9632; AP = AS (blue)</span>
+      <span style="color:#ffc642">&#9632; BP = BQ (amber)</span>
+      <span style="color:#34d399">&#9632; CR = CQ (green)</span>
+      <span style="color:#fb7185">&#9632; DR = DS (coral)</span>
+    </div>
+    <p class="muted" style="font-family:var(--mono);color:var(--text);font-size:14px">
+      <strong>AB + CD</strong> = (<span style="color:#38d9ff">blue</span>+<span style="color:#ffc642">amber</span>) + (<span style="color:#34d399">green</span>+<span style="color:#fb7185">coral</span>)<br>
+      <strong>AD + BC</strong> = (<span style="color:#38d9ff">blue</span>+<span style="color:#fb7185">coral</span>) + (<span style="color:#ffc642">amber</span>+<span style="color:#34d399">green</span>) &nbsp;&rArr;&nbsp; <strong style="color:var(--green)">EXACT SAME TOTAL!</strong>
+    </p>
+  </section>
+
+  <!-- 03 / DISCOVER -->
+  <section class="stage" id="discover">
+    <p class="eyebrow">03 / DISCOVER &bull; Step-by-Step Theorems with WHY?</p>
+    <h2>Master the logic behind every 4-mark Circles proof</h2>
+    <div class="btn-row" id="discTabs" role="tablist">
+      <button type="button" role="tab" data-tab="t102" class="active-tab">PA = PB (Thm 10.2)</button>
+      <button type="button" role="tab" data-tab="angle">&ang;AOB + &ang;APB = 180&deg;</button>
+      <button type="button" role="tab" data-tab="conc">Concentric Chord</button>
+      <button type="button" role="tab" data-tab="quad">AB + CD = AD + BC</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="nextStepBtn" class="primary">Next Step &rarr;</button>
+      <button type="button" id="allStepsBtn" class="amber">Show All Steps</button>
+      <button type="button" id="resetStepsBtn">Restart</button>
+    </div>
+    <ol class="step-list" id="discSteps" aria-live="polite"></ol>
+    <p class="muted" id="discStatus"></p>
+  </section>
+
+  <!-- 04 / UNDERSTAND -->
+  <section class="stage" id="understand">
+    <p class="eyebrow">04 / UNDERSTAND &bull; Common AP SSC Exam Traps</p>
+    <h2>Don&rsquo;t slip on these 3 favourite board traps!</h2>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 1 &bull; Forgetting to Double the Concentric Half-Chord</div>
+      <p class="q-prompt">Concentric circles have radii <code>5 cm</code> and <code>3 cm</code>. Mythili computes <code>&radic;(5&sup2; &minus; 3&sup2;) = 4 cm</code> and stops. What did she forget?</p>
+      <div class="choices" data-trap="t1">
+        <button type="button" data-ok="true">4 cm is only HALF the chord (AM)! Multiply by 2 &rarr; full chord AB = 2 &times; 4 = 8 cm!</button>
+        <button type="button" data-ok="false">She should have added 5&sup2; + 3&sup2; instead</button>
+      </div>
+      <div class="fb" id="t1Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 2 &bull; Equal vs Supplementary Angles</div>
+      <p class="q-prompt">Tangents <code>PA</code> and <code>PB</code> meet at <code>&ang;APB = 80&deg;</code>. What is <code>&ang;AOB</code>?</p>
+      <div class="choices" data-trap="t2">
+        <button type="button" data-ok="false">80&deg; (same as &ang;APB)</button>
+        <button type="button" data-ok="true">100&deg; — because &ang;AOB + &ang;APB = 180&deg;, so 180&deg; &minus; 80&deg; = 100&deg;!</button>
+      </div>
+      <div class="fb" id="t2Fb" role="status"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tag">Trap 3 &bull; Asked for &ang;POA (Half of &ang;AOB!)</div>
+      <p class="q-prompt">If <code>&ang;APB = 80&deg;</code>, what is <code>&ang;POA</code> (note the single triangle <code>&triangle;OAP</code>!)?</p>
+      <div class="choices" data-trap="t3">
+        <button type="button" data-ok="true">50&deg; — because &ang;AOB = 100&deg; and OP splits it cleanly in half (100&deg; &divide; 2 = 50&deg;)!</button>
+        <button type="button" data-ok="false">100&deg; — no need to halve it</button>
+      </div>
+      <div class="fb" id="t3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <!-- 05 / OWN -->
+  <section class="stage" id="own">
+    <p class="eyebrow">05 / OWN &bull; Playful Proof Shuffle Game + Quick Checks</p>
+    <h2 id="orderHeading">Build the PA = PB Proof (Thm 10.2) in order!</h2>
+    <p class="muted">Tap the shuffled proof cards in exact logical order. Master all <strong>3 classic AP SSC proofs</strong> to unlock your badge!</p>
+
+    <div class="game-stats" aria-live="polite">
+      <span class="stat-pill green" id="masteredPill">Mastered: 0 / 3</span>
+      <span class="stat-pill amber" id="streakPill">Streak: 0</span>
+      <span class="stat-pill" id="stepProgressPill">Step: 0 / 5</span>
+    </div>
+    <div class="btn-row" id="orderPicker">
+      <button type="button" data-order="pa" class="active-tab">PA = PB (Thm 10.2)</button>
+      <button type="button" data-order="ang">&ang;AOB + &ang;APB = 180&deg;</button>
+      <button type="button" data-order="quad">AB + CD = AD + BC</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="randomOrderBtn" class="primary">Random Challenge</button>
+      <button type="button" id="hintOrderBtn">Show Hint</button>
+      <button type="button" id="resetOrderBtn" class="amber">Shuffle &amp; Try Again</button>
+    </div>
+    <h3>Your Proof so far:</h3>
+    <div class="order-slots" id="orderSlots"></div>
+    <h3>Tap the NEXT logical step:</h3>
+    <div class="choices" id="orderPool"></div>
+    <div class="fb" id="orderFb" role="status"></div>
+
+    <hr class="divider">
+
+    <h3>Quick 3-Question Numerical Check</h3>
+    <div class="q-card">
+      <div class="q-tag">Check 1 &bull; Supplementary Angle</div>
+      <p class="q-prompt">If <code>&ang;AOB = 110&deg;</code>, find <code>&ang;APB</code> (degrees).</p>
+      <div class="ans-row"><input id="q1In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="1">Check</button></div>
+      <div class="fb" id="q1Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 2 &bull; Concentric Chord</div>
+      <p class="q-prompt">Two concentric circles have radii <code>13 cm</code> and <code>5 cm</code>. Find the <strong>full chord length</strong> of the larger circle touching the smaller circle (cm).</p>
+      <div class="ans-row"><input id="q2In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="2">Check</button></div>
+      <div class="fb" id="q2Fb" role="status"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-tag">Check 3 &bull; Circumscribed Quad</div>
+      <p class="q-prompt">Quadrilateral <code>ABCD</code> circumscribes a circle. If <code>AB = 6 cm</code>, <code>BC = 7 cm</code>, and <code>CD = 4 cm</code>, find <code>AD</code> (cm).</p>
+      <div class="ans-row"><input id="q3In" type="text" inputmode="numeric" placeholder="Answer"><button type="button" class="primary" data-chk="3">Check</button></div>
+      <div class="fb" id="q3Fb" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span>
+      <a href="../circles/">&larr; Part A: Tangents &amp; 90&deg;</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if(text !== null) el.textContent = text;
+    return el;
+  };
+
+  // ---------- Stage 01 Predict ----------
+  $('pred1').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred1Fb');
+    if(b.dataset.p === 'eq'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Exact instinct!</strong> Folding the kite straight down <code>OP</code> lands <code>PA</code> right on top of <code>PB</code> — two identical mirror triangles! That IS Theorem 10.2 (<strong>PA = PB</strong>).';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Try folding the picture along OP!</strong> Top half and bottom half match perfectly — so <strong>PA = PB ALWAYS</strong>, no matter the circle size!';
+    }
+  });
+  $('pred2').addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if(!b) return;
+    const fb = $('pred2Fb');
+    if(b.dataset.p === '180'){
+      fb.className = 'fb show';
+      fb.innerHTML = '<strong>Spot on!</strong> <code>360&deg; &minus; 90&deg; &minus; 90&deg; = 180&deg;</code>! Pull point P in Lab 1 below and watch those two angles trade degrees while their sum stays locked at <strong>180.0&deg;</strong>!';
+    } else {
+      fb.className = 'fb show warn';
+      fb.innerHTML = '<strong>Quick check:</strong> A 4-sided shape totals <code>360&deg;</code>. Two corners take <code>90&deg; + 90&deg; = 180&deg;</code>, leaving <code>360&deg; &minus; 180&deg; = 180&deg;</code> for <code>&ang;AOB + &ang;APB</code>!';
+    }
+  });
+
+  // ---------- Lab 1: Dual Equal Tangents ----------
+  function renderDual(opTenths){
+    const d = opTenths / 10; // 6.2 to 14.0 cm (r = 5.0 cm)
+    $('opVal').textContent = `${d.toFixed(1)} cm`;
+    const r = 5;
+    const pa = Math.sqrt(d * d - r * r);
+    const halfAob = Math.acos(r / d) * 180 / Math.PI;
+    const aob = 2 * halfAob;
+    const apb = 180 - aob;
+
+    $('paOut').textContent = `${pa.toFixed(2)} cm`;
+    $('pbOut').textContent = `${pa.toFixed(2)} cm`;
+    $('apbOut').textContent = `${apb.toFixed(1)}°`;
+    $('aobOut').textContent = `${aob.toFixed(1)}°`;
+    $('sumCheck').textContent = `∠AOB + ∠APB = ${aob.toFixed(1)}° + ${apb.toFixed(1)}° = 180.0° ✓`;
+
+    const svg = $('dualSvg');
+    svg.innerHTML = '';
+    const cx = 175, cy = 150, R = 74;
+    const px = cx + (d / r) * R;
+    const py = cy;
+    const cosA = r / d;
+    const sinA = Math.sqrt(1 - cosA * cosA);
+    const ax = cx + R * cosA, ay = cy - R * sinA;
+    const bx = ax, by = cy + R * sinA;
+
+    // Shaded congruent triangles
+    svg.appendChild(svgEl('polygon', { points: `${cx},${cy} ${ax.toFixed(1)},${ay.toFixed(1)} ${px.toFixed(1)},${py}`, fill: 'rgba(56,217,255,.15)' }));
+    svg.appendChild(svgEl('polygon', { points: `${cx},${cy} ${bx.toFixed(1)},${by.toFixed(1)} ${px.toFixed(1)},${py}`, fill: 'rgba(255,198,66,.14)' }));
+
+    // Circle
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'none', stroke: 'rgba(56,217,255,.55)', 'stroke-width': 2.6 }));
+    // Mirror line OP
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: '#ffc642', 'stroke-dasharray': '6 4', 'stroke-width': 2 }));
+    // Radii OA, OB
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: ax, y2: ay, stroke: '#38d9ff', 'stroke-width': 2.6 }));
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: bx, y2: by, stroke: '#38d9ff', 'stroke-width': 2.6 }));
+    // Equal tangents PA, PB
+    svg.appendChild(svgEl('line', { x1: ax, y1: ay, x2: px, y2: py, stroke: '#34d399', 'stroke-width': 3.5 }));
+    svg.appendChild(svgEl('line', { x1: bx, y1: by, x2: px, y2: py, stroke: '#34d399', 'stroke-width': 3.5 }));
+
+    // Right angle squares at A & B
+    const sq = 10;
+    const pLen = Math.hypot(px - ax, py - ay);
+    const drawSq = (tx, ty, signY) => {
+      const u1x = (cx - tx) / R, u1y = (cy - ty) / R;
+      const u2x = (px - tx) / pLen, u2y = (py - ty) / pLen;
+      svg.appendChild(svgEl('path', {
+        d: `M${(tx + u1x * sq).toFixed(1)},${(ty + u1y * sq).toFixed(1)} L${(tx + (u1x + u2x) * sq).toFixed(1)},${(ty + (u1y + u2y) * sq).toFixed(1)} L${(tx + u2x * sq).toFixed(1)},${(ty + u2y * sq).toFixed(1)}`,
+        fill: 'none', stroke: '#34d399', 'stroke-width': 1.8
+      }));
+    };
+    drawSq(ax, ay, 1); drawSq(bx, by, -1);
+
+    // Points & labels
+    svg.appendChild(svgEl('circle', { cx, cy, r: 4.5, fill: '#f4f8ff' }));
+    svg.appendChild(svgEl('text', { x: cx - 12, y: cy + 5, fill: '#f4f8ff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, 'O'));
+    svg.appendChild(svgEl('circle', { cx: ax, cy: ay, r: 5, fill: '#38d9ff', stroke: '#060b16', 'stroke-width': 1.6 }));
+    svg.appendChild(svgEl('text', { x: ax, y: ay - 11, fill: '#38d9ff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, 'A (90°)'));
+    svg.appendChild(svgEl('circle', { cx: bx, cy: by, r: 5, fill: '#38d9ff', stroke: '#060b16', 'stroke-width': 1.6 }));
+    svg.appendChild(svgEl('text', { x: bx, y: by + 20, fill: '#38d9ff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, 'B (90°)'));
+    svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 6, fill: '#ffc642', stroke: '#060b16', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: px + 14, y: py + 5, fill: '#ffe08a', 'font-size': 13, 'font-weight': 800 }, 'P'));
+  }
+  $('opSlider').addEventListener('input', e => renderDual(Number(e.target.value)));
+
+  // ---------- Lab 2: Concentric Circles Chord ----------
+  function renderConc(R, r){
+    const am = Math.sqrt(R * R - r * r);
+    const ab = 2 * am;
+    $('amOut').textContent = `${am} cm`;
+    $('abOut').textContent = `${ab} cm`;
+    $('concMath').textContent = `AM = √(${R}² − ${r}²) = √(${R * R} − ${r * r}) = √${R * R - r * r} = ${am} cm  ⇒  Full chord AB = 2 × ${am} = ${ab} cm`;
+
+    const svg = $('concSvg');
+    svg.innerHTML = '';
+    const cx = 280, cy = 140;
+    const bigPx = 108;
+    const smlPx = (r / R) * bigPx;
+    const halfChordPx = Math.sqrt(bigPx * bigPx - smlPx * smlPx);
+    const my = cy + smlPx;
+
+    svg.appendChild(svgEl('circle', { cx, cy, r: bigPx, fill: 'rgba(56,217,255,.07)', stroke: '#38d9ff', 'stroke-width': 2.8 }));
+    svg.appendChild(svgEl('circle', { cx, cy, r: smlPx, fill: 'rgba(255,198,66,.09)', stroke: '#ffc642', 'stroke-width': 2.6 }));
+    // Right triangle OMA
+    svg.appendChild(svgEl('polygon', { points: `${cx},${cy} ${cx},${my} ${cx + halfChordPx},${my}`, fill: 'rgba(52,211,153,.16)' }));
+    // Chord AB
+    svg.appendChild(svgEl('line', { x1: cx - halfChordPx, y1: my, x2: cx + halfChordPx, y2: my, stroke: '#34d399', 'stroke-width': 3.6 }));
+    // r & R
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx, y2: my, stroke: '#ffc642', 'stroke-width': 2.6 }));
+    svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + halfChordPx, y2: my, stroke: '#38d9ff', 'stroke-width': 2.6 }));
+    // 90° mark
+    svg.appendChild(svgEl('path', { d: `M${cx},${my - 11} L${cx + 11},${my - 11} L${cx + 11},${my}`, fill: 'none', stroke: '#34d399', 'stroke-width': 2 }));
+    // Labels
+    svg.appendChild(svgEl('circle', { cx, cy, r: 4, fill: '#f4f8ff' }));
+    svg.appendChild(svgEl('text', { x: cx, y: cy - 10, fill: '#f4f8ff', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, 'O'));
+    svg.appendChild(svgEl('text', { x: cx - 10, y: (cy + my) / 2 + 4, fill: '#ffe08a', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'end' }, `r=${r}`));
+    svg.appendChild(svgEl('text', { x: cx + halfChordPx / 2 + 8, y: (cy + my) / 2 - 4, fill: '#38d9ff', 'font-size': 12, 'font-weight': 800 }, `R=${R}`));
+    svg.appendChild(svgEl('text', { x: cx - halfChordPx - 12, y: my + 5, fill: '#6ee7b7', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'end' }, 'A'));
+    svg.appendChild(svgEl('text', { x: cx, y: my + 20, fill: '#6ee7b7', 'font-size': 12.5, 'font-weight': 800, 'text-anchor': 'middle' }, 'M (90°)'));
+    svg.appendChild(svgEl('text', { x: cx + halfChordPx + 12, y: my + 5, fill: '#6ee7b7', 'font-size': 13, 'font-weight': 800 }, 'B'));
+    svg.appendChild(svgEl('text', { x: cx - halfChordPx / 2, y: my - 7, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle' }, `${am}`));
+    svg.appendChild(svgEl('text', { x: cx + halfChordPx / 2, y: my - 7, fill: '#6ee7b7', 'font-size': 12, 'font-weight': 800, 'text-anchor': 'middle' }, `${am}`));
+  }
+  $('concPresets').addEventListener('click', e => {
+    const b = e.target.closest('button[data-big]'); if(!b) return;
+    document.querySelectorAll('#concPresets button').forEach(x => x.classList.remove('preset-active'));
+    b.classList.add('preset-active');
+    renderConc(Number(b.dataset.big), Number(b.dataset.small));
+  });
+
+  // ---------- Lab 3: Colour-Coded Circumscribed Quadrilateral ----------
+  function renderQuad(){
+    const svg = $('quadSvg');
+    svg.innerHTML = '';
+    // Construct exact tangent lines from 4 contact angles so every side
+    // physically kisses the circle (0 gap) and all 4 corner pairs are equal!
+    const cx = 280, cy = 138, R = 70;
+    const deg = d => d * Math.PI / 180;
+    const tP = deg(90), tQ = deg(-8), tR = deg(-96), tS = deg(160);
+    const onCircle = t => [cx + R * Math.cos(t), cy + R * Math.sin(t)];
+    const hitTangents = (a, b) => {
+      const a1 = Math.cos(a), b1 = Math.sin(a), a2 = Math.cos(b), b2 = Math.sin(b);
+      const det = a1 * b2 - a2 * b1;
+      return [cx + R * (b2 - b1) / det, cy + R * (a1 - a2) / det];
+    };
+    const P = onCircle(tP), Q = onCircle(tQ), Rpt = onCircle(tR), S = onCircle(tS);
+    const A = hitTangents(tS, tP), B = hitTangents(tP, tQ), C = hitTangents(tQ, tR), D = hitTangents(tR, tS);
+
+    svg.appendChild(svgEl('circle', { cx, cy, r: R, fill: 'rgba(56,217,255,.07)', stroke: 'rgba(169,190,216,.55)', 'stroke-width': 2.2 }));
+    // Subtle center dot O
+    svg.appendChild(svgEl('circle', { cx, cy, r: 3.5, fill: 'rgba(169,190,216,.7)' }));
+    svg.appendChild(svgEl('text', { x: cx, y: cy + 16, fill: 'rgba(169,190,216,.7)', 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle' }, 'O'));
+
+    const seg = (p, q, col) => svg.appendChild(svgEl('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': 4.8, 'stroke-linecap': 'round' }));
+    // Blue pair: AP = AS
+    seg(A, P, '#38d9ff'); seg(A, S, '#38d9ff');
+    // Amber pair: BP = BQ
+    seg(B, P, '#ffc642'); seg(B, Q, '#ffc642');
+    // Green pair: CR = CQ
+    seg(C, Rpt, '#34d399'); seg(C, Q, '#34d399');
+    // Coral pair: DR = DS
+    seg(D, Rpt, '#fb7185'); seg(D, S, '#fb7185');
+
+    const dotLbl = (p, txt, ox, oy, col = '#f4f8ff') => {
+      svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 4.5, fill: col, stroke: '#060b16', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: p[0] + ox, y: p[1] + oy, fill: col, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, txt));
+    };
+    dotLbl(A, 'A', -15, 16, '#38d9ff');
+    dotLbl(B, 'B', 15, 16, '#ffc642');
+    dotLbl(C, 'C', 15, -10, '#34d399');
+    dotLbl(D, 'D', -16, -10, '#fb7185');
+    dotLbl(P, 'P', 0, 22);
+    dotLbl(Q, 'Q', 18, 4);
+    dotLbl(Rpt, 'R', 0, -13);
+    dotLbl(S, 'S', -19, 2);
+  }
+
+  // ---------- Stage 03 Discover Steppers ----------
+  const DISC = {
+    t102: [
+      { m: 'Draw radii OA, OB and join center O to outside point P.', w: 'This splits the kite into two right triangles: △OAP and △OBP.' },
+      { m: '∠OAP = ∠OBP = 90° (by Theorem 10.1)', w: 'Every radius meets its tangent at exactly 90° at the point of contact.' },
+      { m: 'OP = OP (common hypotenuse) and OA = OB (radii of same circle).', w: 'Both triangles share the exact same hypotenuse and have equal radius legs!' },
+      { m: 'By RHS congruence: △OAP ≅ △OBP', w: 'Right angle + Hypotenuse + Side guarantees the two triangles are exact twins.' },
+      { m: 'Therefore, PA = PB (CPCT). (Q.E.D.)', w: 'Corresponding Parts of Congruent Triangles are always equal!', final: true }
+    ],
+    angle: [
+      { m: 'Consider quadrilateral OAPB formed by two radii & two tangents.', w: 'Any 4-sided flat figure has interior angles adding up to 360°.' },
+      { m: '∠OAP = 90° and ∠OBP = 90° (Theorem 10.1)', w: 'Both contact-point corners are guaranteed right angles.' },
+      { m: '∠OAP + ∠AOB + ∠OBP + ∠APB = 360°', w: 'Substitute 90° + 90° = 180° for the two right angles.' },
+      { m: '∠AOB + ∠APB = 360° − 180° = 180°', w: 'They are always supplementary — move P anywhere and their sum stays 180°!', final: true }
+    ],
+    conc: [
+      { m: 'Chord AB of the outer circle (R) touches the inner circle (r) at M.', w: 'So AB acts as a tangent to the smaller circle at point M.' },
+      { m: 'Therefore, OM ⊥ AB (angle at M = 90°).', w: 'A perpendicular from the center to any chord bisects it: AM = MB!' },
+      { m: 'In right △OMA: AM² = OA² − OM² = R² − r²', w: 'Apply Pythagoras — outer radius R is the hypotenuse.' },
+      { m: 'Full chord AB = 2 × AM = 2√(R² − r²)', w: 'Never forget to double AM! (For R=5, r=3: AM=4 ⇒ AB=8 cm.)', final: true }
+    ],
+    quad: [
+      { m: 'Using Theorem 10.2 (equal tangents from each corner):', w: 'Four corners give us four matching colour pairs around the circle!' },
+      { m: 'AP = AS,   BP = BQ,   CR = CQ,   DR = DS', w: 'Keep AB and CD pieces on the LEFT side of each equation!' },
+      { m: 'Add all 4 equations: (AP+BP) + (CR+DR) = (AS+DS) + (BQ+CQ)', w: 'Notice AP+BP = AB, CR+DR = CD, AS+DS = AD, and BQ+CQ = BC.' },
+      { m: 'Therefore, AB + CD = AD + BC! (Q.E.D.)', w: 'Keeping the right letters on the left makes this 4-line proof effortless!', final: true }
+    ]
+  };
+  let dTab = 't102', dShown = 1;
+  function renderDisc(){
+    const list = DISC[dTab];
+    $('discSteps').innerHTML = list.slice(0, dShown).map((s, i) => `
+      <li class="step-item ${s.final ? 'final' : ''}">
+        <div class="step-num">Step ${i + 1} of ${list.length}</div>
+        <div class="step-math">${s.m}</div>
+        <div class="step-why"><strong>WHY?</strong> ${s.w}</div>
+      </li>
+    `).join('');
+    $('discStatus').textContent = dShown >= list.length ? 'All steps shown! Try another proof tab.' : `Showing ${dShown} of ${list.length} steps.`;
+  }
+  $('discTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if(!b) return;
+    dTab = b.dataset.tab; dShown = 1;
+    document.querySelectorAll('#discTabs button').forEach(x => x.classList.remove('active-tab'));
+    b.classList.add('active-tab');
+    renderDisc();
+  });
+  $('nextStepBtn').addEventListener('click', () => { if(dShown < DISC[dTab].length){ dShown++; renderDisc(); } });
+  $('allStepsBtn').addEventListener('click', () => { dShown = DISC[dTab].length; renderDisc(); });
+  $('resetStepsBtn').addEventListener('click', () => { dShown = 1; renderDisc(); });
+
+  // ---------- Stage 04 Traps ----------
+  const TRAPS = {
+    t1: {
+      ok: '<strong>Yes!</strong> 4 cm is only AM (half the chord). Doubling gives <strong>AB = 8 cm</strong>!',
+      no: '<strong>Careful!</strong> Look at the concentric drawing in Lab 2 — Pythagoras finds only the right half (<code>AM = 4</code>). Always double it for the full chord!'
+    },
+    t2: {
+      ok: '<strong>Spot on!</strong> <code>∠AOB + ∠APB = 180°</code>, so <code>180° − 80° = 100°</code>!',
+      no: '<strong>Not equal — supplementary!</strong> Always subtract from <code>180°</code>: <code>180° − 80° = 100°</code>.'
+    },
+    t3: {
+      ok: '<strong>Perfect!</strong> Because <code>△OAP ≅ △OBP</code>, line OP cuts <code>∠AOB = 100°</code> right in half → <strong>∠POA = 50°</strong>!',
+      no: '<strong>Watch the triangle name!</strong> <code>∠AOB = 100°</code>, and OP bisects it symmetrically — so half is <strong>50°</strong>!'
+    }
+  };
+  document.querySelectorAll('.choices[data-trap]').forEach(g => {
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-ok]'); if(!b) return;
+      const k = g.dataset.trap, ok = b.dataset.ok === 'true';
+      const fb = $(`${k}Fb`);
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? TRAPS[k].ok : TRAPS[k].no;
+    });
+  });
+
+  // ---------- Stage 05 Proof Shuffle Game ----------
+  const ORDER_SETS = {
+    pa: {
+      label: 'PA = PB (Thm 10.2)',
+      steps: [
+        'Join OA, OB, and OP to form △OAP and △OBP.',
+        'State ∠OAP = ∠OBP = 90° (radius ⊥ tangent).',
+        'Note OP = OP (common hypotenuse) and OA = OB (radii).',
+        'Conclude △OAP ≅ △OBP by RHS congruence.',
+        'Therefore, PA = PB by CPCT.'
+      ],
+      hints: [
+        'First build the two triangles inside the circle.',
+        'Next, name the two 90° angles at the points of contact.',
+        'Now list the shared hypotenuse OP and equal radii OA = OB.',
+        'Use those facts to declare the two triangles congruent (RHS).',
+        'Close with CPCT: PA = PB!'
+      ]
+    },
+    ang: {
+      label: '∠AOB + ∠APB = 180°',
+      steps: [
+        'Take quadrilateral OAPB formed by two radii & two tangents.',
+        'Write angle-sum property: ∠OAP + ∠AOB + ∠OBP + ∠APB = 360°.',
+        'Substitute ∠OAP = 90° and ∠OBP = 90° (Theorem 10.1).',
+        'Simplify: 180° + ∠AOB + ∠APB = 360°.',
+        'Therefore, ∠AOB + ∠APB = 180° (supplementary).'
+      ],
+      hints: [
+        'First name the 4-sided shape OAPB.',
+        'Write the total angle sum of any quadrilateral (360°).',
+        'Plug in the two 90° tangent-radius angles.',
+        'Combine 90° + 90° = 180° on the left side.',
+        'Subtract 180° from 360° to conclude!'
+      ]
+    },
+    quad: {
+      label: 'AB + CD = AD + BC',
+      steps: [
+        'Write equal tangents from A & B: AP = AS and BP = BQ.',
+        'Write equal tangents from C & D: CR = CQ and DR = DS.',
+        'Add all four equations together.',
+        'Group: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ).',
+        'Therefore, AB + CD = AD + BC!'
+      ],
+      hints: [
+        'Start with the equal tangents from the first two corners (A & B).',
+        'Now write the equal tangents from the remaining two corners (C & D).',
+        'Combine all four equalities by adding them up.',
+        'Pair the segments that lie on the same side of the quadrilateral.',
+        'Replace each pair with the full side name to finish!'
+      ]
+    }
+  };
+  const ORDER_KEYS = Object.keys(ORDER_SETS);
+  let orderKey = 'pa', orderPicked = [], orderShuffled = [], streak = 0, hintedIdx = -1;
+  const mastered = new Set();
+
+  function shuffle(arr){
+    const a = arr.map((text, idx) => ({ text, idx }));
+    for(let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if(a.every((x, i) => x.idx === i) && a.length > 1) [a[0], a[1]] = [a[1], a[0]];
+    return a;
+  }
+  function updateOrderStats(){
+    const total = ORDER_SETS[orderKey].steps.length;
+    $('masteredPill').textContent = `Mastered: ${mastered.size} / ${ORDER_KEYS.length}`;
+    $('streakPill').textContent = `Streak: ${streak}`;
+    $('stepProgressPill').textContent = `Step: ${orderPicked.length} / ${total}`;
+    document.querySelectorAll('#orderPicker button[data-order]').forEach(btn => {
+      const k = btn.dataset.order;
+      const base = ORDER_SETS[k].label;
+      btn.classList.toggle('active-tab', k === orderKey);
+      btn.innerHTML = mastered.has(k) ? `${base}<span class="done-mark" aria-label="mastered">&#10003;</span>` : base;
+    });
+  }
+  function startOrder(key){
+    orderKey = key; orderPicked = []; hintedIdx = -1;
+    orderShuffled = shuffle(ORDER_SETS[key].steps);
+    $('orderHeading').textContent = `Build the ${ORDER_SETS[key].label} Proof in order!`;
+    $('orderFb').className = 'fb';
+    renderOrder();
+  }
+  function renderOrder(){
+    const steps = ORDER_SETS[orderKey].steps;
+    $('orderSlots').innerHTML = Array.from({ length: steps.length }, (_, i) => {
+      const text = orderPicked[i];
+      return `<div class="slot ${text ? 'filled' : ''}"><span class="num">${i + 1}.</span><span>${text || 'Tap the next logical step below…'}</span></div>`;
+    }).join('');
+    $('orderPool').innerHTML = orderShuffled.map(item => {
+      const used = orderPicked.includes(item.text);
+      const cls = ['pool-btn', used ? 'used' : '', (!used && item.idx === hintedIdx) ? 'hinted' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-idx="${item.idx}">${item.text}</button>`;
+    }).join('');
+    updateOrderStats();
+  }
+  $('orderPool').addEventListener('click', e => {
+    const b = e.target.closest('button[data-idx]'); if(!b) return;
+    const expected = orderPicked.length;
+    const chosen = Number(b.dataset.idx);
+    const set = ORDER_SETS[orderKey];
+    const fb = $('orderFb');
+    if(chosen === expected){
+      hintedIdx = -1; orderPicked.push(set.steps[chosen]); streak++; renderOrder();
+      if(orderPicked.length === set.steps.length){
+        mastered.add(orderKey); updateOrderStats();
+        fb.className = 'fb show';
+        fb.innerHTML = mastered.size === ORDER_KEYS.length
+          ? '<strong>ALL 3 CIRCLES PROOFS MASTERED!</strong> You have full-marks confidence across Chapter 10!'
+          : `<strong>PERFECT ${set.label} PROOF!</strong> Try another proof above or tap <strong>Random Challenge</strong>!`;
+      } else {
+        fb.className = 'fb info show';
+        fb.textContent = `Nice! Step ${orderPicked.length} locked in (Streak: ${streak}). What comes next?`;
+      }
+    } else {
+      streak = 0; updateOrderStats();
+      fb.className = 'fb warn show';
+      fb.textContent = `Almost there! For Step ${expected + 1}: ${set.hints[expected]}`;
+    }
+  });
+  $('orderPicker').addEventListener('click', e => {
+    const b = e.target.closest('button[data-order]'); if(!b) return;
+    startOrder(b.dataset.order);
+  });
+  $('randomOrderBtn').addEventListener('click', () => {
+    const rem = ORDER_KEYS.filter(k => k !== orderKey && !mastered.has(k));
+    const pool = rem.length ? rem : ORDER_KEYS.filter(k => k !== orderKey);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    startOrder(next);
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.textContent = `Random challenge loaded: ${ORDER_SETS[next].label}!`;
+  });
+  $('hintOrderBtn').addEventListener('click', () => {
+    const set = ORDER_SETS[orderKey], expected = orderPicked.length;
+    if(expected >= set.steps.length) return;
+    hintedIdx = expected; renderOrder();
+    const fb = $('orderFb'); fb.className = 'fb info show';
+    fb.innerHTML = `<strong>Hint for Step ${expected + 1}:</strong> ${set.hints[expected]} (Look for the glowing amber card!)`;
+  });
+  $('resetOrderBtn').addEventListener('click', () => startOrder(orderKey));
+
+  // ---------- Quick 3 Numerical Checks ----------
+  const NUM_Q = {
+    1: { ans: 70, ok: '<strong>Correct!</strong> <code>180° − 110° = 70°</code>!', no: 'Remember: <code>∠AOB + ∠APB = 180°</code>, so subtract 110° from 180°.' },
+    2: { ans: 24, ok: '<strong>Yes!</strong> Half-chord <code>AM = √(13² − 5²) = 12 cm</code> → Full chord <code>AB = 2 × 12 = 24 cm</code>!', no: 'First find <code>AM = √(169 − 25) = 12 cm</code>, then <strong>double it</strong> for full chord AB!' },
+    3: { ans: 3, ok: '<strong>Spot on!</strong> <code>AB + CD = AD + BC</code> → <code>6 + 4 = AD + 7</code> → <code>AD = 10 − 7 = 3 cm</code>!', no: 'Use <code>AB + CD = AD + BC</code>: <code>6 + 4 = AD + 7</code>!' }
+  };
+  document.querySelectorAll('button[data-chk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.chk;
+      const val = Number($(`q${id}In`).value.trim());
+      const fb = $(`q${id}Fb`);
+      if(!Number.isFinite(val)){ fb.className = 'fb warn show'; fb.textContent = 'Please type a number.'; return; }
+      const ok = val === NUM_Q[id].ans;
+      fb.className = `fb show ${ok ? '' : 'warn'}`;
+      fb.innerHTML = ok ? NUM_Q[id].ok : NUM_Q[id].no;
+    });
+  });
+
+  // Init
+  renderDual(100);
+  renderConc(5, 3);
+  renderQuad();
+  renderDisc();
+  startOrder('pa');
+})();
+</script>
+</body>
+</html>
