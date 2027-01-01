@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Cpolygon points='32,8 52,22 44,50 20,50 12,22' fill='rgba(56,217,255,.18)' stroke='%2338d9ff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffc642'/%3E%3C/svg%3E">
+<title>Competitive Maths Set B — 50 More Twisted Challenges · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:15.5px;max-width:760px}
+  .companion-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(14,27,49,.88);border:1px solid rgba(255,198,66,.35);font-size:13.5px;color:var(--muted)}
+  .companion-strip a{color:var(--amber);font-weight:700;text-decoration:none}
+  .panel{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+  .stat{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;text-align:center}
+  .stat .k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{margin-top:3px;font-family:var(--mono);font-size:20px;font-weight:800}
+  .stat.green .v{color:var(--green)} .stat.amber .v{color:var(--amber)} .stat.cyan .v{color:var(--cyan)} .stat.coral .v{color:var(--coral)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  button,select{font-family:inherit;cursor:pointer;min-height:44px;padding:8px 13px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line)}
+  button:hover,select:hover{border-color:var(--amber)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.danger{border-color:rgba(251,113,133,.45);color:#fda4af}
+  .exam-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .exam-pill{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--card2);border:1px solid rgba(56,217,255,.3);color:var(--cyan)}
+  .q-card{background:var(--card);border:1px solid rgba(56,217,255,.24);border-radius:18px;padding:18px;margin-bottom:14px}
+  .q-card.done-ok{border-color:rgba(52,211,153,.55);background:linear-gradient(180deg,rgba(52,211,153,.06),var(--card))}
+  .q-card.done-bad{border-color:rgba(251,113,133,.5);background:linear-gradient(180deg,rgba(251,113,133,.05),var(--card))}
+  .q-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+  .b-num{background:rgba(56,217,255,.15);color:var(--cyan)}
+  .b-exam{background:rgba(255,198,66,.15);color:var(--amber)}
+  .b-ch{background:rgba(255,255,255,.1);color:var(--text)}
+  .b-diff{background:rgba(251,113,133,.16);color:#fda4af}
+  .q-text{font-size:16px;font-weight:600;margin:6px 0 12px;line-height:1.45}
+  .choices{display:grid;gap:8px;margin:8px 0}
+  .choices button{text-align:left;width:100%;font-weight:600;font-size:14.5px}
+  .choices button.sel-ok{background:rgba(52,211,153,.2);border-color:var(--green);color:#dcfce7}
+  .choices button.sel-bad{background:rgba(251,113,133,.2);border-color:var(--coral);color:#ffe4e6}
+  .blank-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .blank-row input{width:140px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#0c182c;color:var(--text);font-family:var(--mono);font-size:15px;font-weight:700}
+  .fb{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.5;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.1);color:#dcfce7}
+  .fb.show{display:block}
+  .fb.warn{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.11);color:#ffe4e6}
+  .fb.info{border-color:rgba(56,217,255,.45);background:rgba(56,217,255,.1);color:#e0f2fe}
+  .weak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+  .weak-item{background:var(--card2);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .weak-item a{color:var(--amber);text-decoration:none;font-weight:700;white-space:nowrap}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  @media(max-width:600px){main{padding:14px 12px 52px}.panel,.q-card{padding:14px}.controls button,.controls select{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; COMPETITIVE SET B</span>
+  </div>
+  <h1>Competitive Maths Challenge — Set B (50 Qs)</h1>
+  <p class="lead"><strong>50 MORE completely distinct twists</strong> — assertion-traps, olympiad shortcuts, diameter &amp; ratio reversals, and multi-concept problems spanning <strong>all 14 chapters</strong>!</p>
+  <div class="companion-strip">
+    <span>Compare with Set A or sit the official 100-mark AP SSC exam!</span>
+    <a href="../competitive-set-a/">&larr; Set A (50 Qs)</a> &bull;
+    <a href="../mock-paper/">AP SSC 100m Mock Paper &rarr;</a>
+  </div>
+
+  <div class="panel">
+    <div class="stats-grid">
+      <div class="stat cyan"><div class="k">Attempted</div><div class="v" id="stAtt">0 / 50</div></div>
+      <div class="stat green"><div class="k">Correct</div><div class="v" id="stOk">0</div></div>
+      <div class="stat amber"><div class="k">Accuracy</div><div class="v" id="stAcc">0%</div></div>
+      <div class="stat coral"><div class="k">Streak</div><div class="v" id="stStr">0</div></div>
+    </div>
+    <div class="exam-pills">
+      <span class="exam-pill">AP POLYCET</span>
+      <span class="exam-pill">APRJC CET</span>
+      <span class="exam-pill">RGUKT / AP IIIT</span>
+      <span class="exam-pill">NTSE / Olympiad</span>
+      <span class="exam-pill">RRB / NDA Fdn</span>
+    </div>
+    <div class="controls">
+      <select id="chFilter" aria-label="Filter by chapter"><option value="all">All 14 Chapters</option></select>
+      <select id="exFilter" aria-label="Filter by exam"><option value="all">All Exams</option></select>
+      <button type="button" id="shuffleBtn" class="amber">Shuffle Order</button>
+      <button type="button" id="unansBtn">Unanswered Only</button>
+      <button type="button" id="resetBtn" class="danger">Reset Set B</button>
+    </div>
+  </div>
+
+  <div id="quizWrap"></div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 6px;font-size:19px">Weak-Chapter Analysis (Live)</h2>
+    <p style="margin:0;color:var(--muted);font-size:13.5px">Spot which chapters need a quick competitive tune-up and jump straight to their visual lab!</p>
+    <div class="weak-grid" id="weakGrid"></div>
+  </div>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span><a href="../mock-paper/">Next: AP SSC 100m Mock Paper &rarr;</a> &nbsp;&bull;&nbsp; <a href="https://www.youtube.com/@VRTOGETHER-VRSS" target="_blank" rel="noopener">YouTube (@VRTOGETHER-VRSS) &rarr;</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const STORE = 'vr_comp_b_v1';
+  const SLUGS = {1:'real-numbers',2:'polynomials',3:'linear-pairs',4:'quadratic',5:'arithmetic-progressions',6:'triangles',7:'coordinate-geometry',8:'trigonometry',9:'heights-and-distances',10:'circles',11:'areas-related-to-circles',12:'surface-areas-volumes',13:'statistics',14:'probability'};
+  const Q = [
+    {id:1,ch:1,ex:'AP POLYCET',df:'Tricky',t:'num',q:'If HCF(a, b) = 12 and a × b = 1800, find LCM(a, b).',a:150,h:'LCM = (a × b) ÷ HCF.',w:'1800 ÷ 12 = 150!'},
+    {id:2,ch:1,ex:'NTSE / Olympiad',df:'Master',t:'num',q:'What is the unit (ones) digit of 6¹⁰⁰ − 5¹⁰⁰?',a:1,h:'6ⁿ ALWAYS ends in 6, and 5ⁿ ALWAYS ends in 5!',w:'6 − 5 = 1! Zero heavy powers needed!'},
+    {id:3,ch:1,ex:'RGUKT / AP IIIT',df:'Master',t:'num',q:'Find the SMALLEST prime factor of (2³ × 3 × 7 + 7).',a:5,h:'Factor out 7 first: 7(24 + 1).',w:'7 × 25 = 5² × 7 ⇒ smallest prime factor is 5!'},
+    {id:4,ch:1,ex:'APRJC CET',df:'Tricky',t:'num',q:'Find HCF × LCM of the smallest composite number (4) and the smallest odd prime (3).',a:12,h:'HCF × LCM = product of the two numbers!',w:'4 × 3 = 12!'},
+    {id:5,ch:2,ex:'AP POLYCET',df:'Tricky',t:'num',q:'If 2 is a zero of x² + 3x + k, find k.',a:-10,h:'Plug x = 2 and set equal to 0.',w:'4 + 6 + k = 0 ⇒ k = −10!'},
+    {id:6,ch:2,ex:'RGUKT / AP IIIT',df:'Master',t:'num',q:'If α, β are zeros of x² − 4x + 1, find (α/β + β/α).',a:14,h:'Combine: [(α+β)² − 2αβ] ÷ (αβ).',w:'(4² − 2×1) ÷ 1 = 16 − 2 = 14!'},
+    {id:7,ch:2,ex:'NTSE / Olympiad',df:'Twist',t:'mcq',q:'The monic quadratic polynomial with zeros (3 + √2) and (3 − √2) is:',o:['x² − 6x + 7','x² + 6x + 7','x² − 6x + 11','x² − 3x + 7'],a:0,h:'Sum = 6, Product = 3² − 2 = 7.',w:'x² − Sx + P = x² − 6x + 7!'},
+    {id:8,ch:2,ex:'APRJC CET',df:'Tricky',t:'num',q:'If the sum of zeros of kx² − 3x + 5 is 3/4, find k.',a:4,h:'−b/a = −(−3)/k = 3/k.',w:'3/k = 3/4 ⇒ k = 4!'},
+    {id:9,ch:3,ex:'AP POLYCET',df:'Tricky',t:'num',q:'How many solutions does the pair 3x + 2y = 5 and 6x + 4y = 12 have?',a:0,h:'Compare ratios a₁/a₂, b₁/b₂, c₁/c₂.',w:'3/6 = 2/4 ≠ 5/12 ⇒ parallel lines ⇒ 0 solutions!'},
+    {id:10,ch:3,ex:'NTSE / Olympiad',df:'Twist',t:'num',q:'If 37x + 43y = 123 and 43x + 37y = 117, find x − y.',a:-1,h:'Subtract Eq 2 from Eq 1!',w:'−6x + 6y = 6 ⇒ x − y = −1!'},
+    {id:11,ch:3,ex:'RRB / NDA Fdn',df:'Twist',t:'num',q:'5 pencils + 7 pens = ₹50; 7 pencils + 5 pens = ₹46. Cost (₹) of 1 pencil + 1 pen?',a:8,h:'Add both equations straight down!',w:'12(x + y) = 96 ⇒ x + y = ₹8!'},
+    {id:12,ch:3,ex:'APRJC CET',df:'Twist',t:'num',q:'A father is 3 times as old as his son. After 12 years, he will be twice as old. Find the son’s current age (yrs).',a:12,h:'Set 3s + 12 = 2(s + 12).',w:'3s + 12 = 2s + 24 ⇒ s = 12 years!'},
+    {id:13,ch:4,ex:'AP POLYCET',df:'Tricky',t:'num',q:'Find the discriminant D of 3x² − 2x + 1/3 = 0.',a:0,h:'D = b² − 4ac.',w:'(−2)² − 4(3)(1/3) = 4 − 4 = 0! (Two equal real roots.)'},
+    {id:14,ch:4,ex:'APRJC CET',df:'Tricky',t:'num',q:'Sum of squares of two consecutive positive integers is 85. Find the LARGER integer.',a:7,h:'Test n² + (n+1)² = 85.',w:'6² + 7² = 36 + 49 = 85 ⇒ larger = 7!'},
+    {id:15,ch:4,ex:'RGUKT / AP IIIT',df:'Twist',t:'mcq',q:'x² + 4x + k = 0 has real AND DISTINCT roots when:',o:['k < 4','k ≤ 4','k > 4','k = 4'],a:0,h:'Real & distinct needs STRICTLY D > 0!',w:'16 − 4k > 0 ⇒ k < 4! (Trap: k = 4 gives equal roots.)'},
+    {id:16,ch:4,ex:'RRB / NDA Fdn',df:'Tricky',t:'num',q:'If px² − 6x + 1 = 0 has equal real roots, find p.',a:9,h:'Set b² − 4ac = 0.',w:'36 − 4p = 0 ⇒ p = 9!'},
+    {id:17,ch:5,ex:'APRJC CET',df:'Twist',t:'num',q:'Which term of 3, 15, 27, 39, … is 132 more than its 54ᵗʰ term?',a:65,h:'How many d = 12 jumps make 132?',w:'132 ÷ 12 = 11 jumps ⇒ 54 + 11 = 65ᵗʰ term!'},
+    {id:18,ch:5,ex:'NTSE / Olympiad',df:'Master',t:'num',q:'Which term of the AP 24, 21, 18, … is the FIRST negative term?',a:10,h:'Solve 24 + (n−1)(−3) < 0.',w:'27 − 3n < 0 ⇒ n > 9 ⇒ 10ᵗʰ term (−3)!'},
+    {id:19,ch:5,ex:'RGUKT / AP IIIT',df:'Master',t:'mcq',q:'Ratio of Sₙ of two APs is (3n+8) : (7n+15). Ratio of their 12ᵗʰ terms is:',o:['7 : 16','3 : 7','11 : 22','4 : 9'],a:0,h:'Shortcut: replace n with (2m − 1) = 23!',w:'(3×23+8)/(7×23+15) = 77/176 = 7 : 16!'},
+    {id:20,ch:5,ex:'AP POLYCET',df:'Tricky',t:'num',q:'The sum of the first n odd positive integers is 169. Find n.',a:13,h:'Sum of first n odd numbers = n²!',w:'n² = 169 ⇒ n = 13!'},
+    {id:21,ch:6,ex:'AP POLYCET',df:'Twist',t:'num',q:'The diagonals of a rhombus are 16 cm and 30 cm. Find its PERIMETER (cm).',a:68,h:'Diagonals bisect at 90°: half-diagonals are 8 and 15.',w:'Side = √(8² + 15²) = 17 cm ⇒ perimeter = 4 × 17 = 68 cm!'},
+    {id:22,ch:6,ex:'APRJC CET',df:'Twist',t:'num',q:'In △ABC, DE ∥ BC with AD = 3, DB = 5, and AC = 16. Find AE (cm).',a:6,h:'Use part-to-WHOLE: AD/AB = AE/AC!',w:'3/(3+5) = AE/16 ⇒ 3/8 = AE/16 ⇒ AE = 6 cm!'},
+    {id:23,ch:6,ex:'RRB / NDA Fdn',df:'Tricky',t:'num',q:'Two vertical poles of heights 6 m and 11 m stand 12 m apart. Distance between their tops (m):',a:13,h:'Right triangle with legs 12 and (11−6) = 5.',w:'√(12² + 5²) = 13 m!'},
+    {id:24,ch:6,ex:'NTSE / Olympiad',df:'Twist',t:'mcq',q:'Two similar triangles have areas 49 cm² and 81 cm². Ratio of their corresponding altitudes is:',o:['49 : 81','7 : 9','9 : 7','14 : 27'],a:1,h:'Altitude ratio = √(Area ratio)!',w:'√49 : √81 = 7 : 9!'},
+    {id:25,ch:7,ex:'NTSE / Olympiad',df:'Master',t:'num',q:'Find the distance between (5 cos θ, 0) and (0, 5 sin θ).',a:5,h:'Use cos²θ + sin²θ = 1!',w:'√(25cos²θ + 25sin²θ) = √25 = 5!'},
+    {id:26,ch:7,ex:'AP POLYCET',df:'Tricky',t:'mcq',q:'Centroid of triangle with vertices (2, 3), (−4, 5), and (8, −2) is:',o:['(2, 2)','(6, 6)','(3, 2)','(2, 3)'],a:0,h:'Average x’s and average y’s!',w:'((2−4+8)/3, (3+5−2)/3) = (2, 2)!'},
+    {id:27,ch:7,ex:'APRJC CET',df:'Twist',t:'num',q:'If (x, y) is equidistant from (3, 6) and (−3, 4), then 3x + y equals:',a:5,h:'Square both distances and cancel x², y².',w:'−6x − 12y + 45 = 6x − 8y + 25 ⇒ 12x + 4y = 20 ⇒ 3x + y = 5!'},
+    {id:28,ch:7,ex:'RGUKT / AP IIIT',df:'Twist',t:'num',q:'Find k if the points (2, 3), (4, k), and (6, −3) are collinear.',a:0,h:'Set equal slopes: (k−3)/(4−2) = (−3−k)/(6−4).',w:'k − 3 = −3 − k ⇒ 2k = 0 ⇒ k = 0!'},
+    {id:29,ch:8,ex:'NTSE / Olympiad',df:'Master',t:'num',q:'Evaluate: sin²1° + sin²2° + sin²3° + … + sin²89°.',a:44.5,h:'Pair sin²θ + sin²(90°−θ) = 1! Which angle sits alone?',w:'44 pairs (= 44) + sin²45° (= 0.5) = 44.5!'},
+    {id:30,ch:8,ex:'AP POLYCET',df:'Twist',t:'num',q:'Evaluate: tan 1° · tan 2° · tan 3° · … · tan 89°.',a:1,h:'Pair tan θ · tan(90°−θ) = tan θ · cot θ = 1!',w:'44 pairs of 1 × tan 45° (1) = 1!'},
+    {id:31,ch:8,ex:'APRJC CET',df:'Twist',t:'num',q:'If 3 cot A = 4, find (sin A + cos A) ÷ (sin A − cos A).',a:-7,h:'Divide numerator & denominator by sin A!',w:'(1 + cot A)/(1 − cot A) = (1 + 4/3)/(1 − 4/3) = (7/3)/(−1/3) = −7!'},
+    {id:32,ch:8,ex:'RGUKT / AP IIIT',df:'Master',t:'mcq',q:'The maximum value of (sin θ + cos θ) for 0° ≤ θ ≤ 90° is:',o:['1','2','√2','√3/2'],a:2,h:'Test θ = 45°!',w:'sin 45° + cos 45° = 1/√2 + 1/√2 = √2!'},
+    {id:33,ch:9,ex:'AP POLYCET',df:'Tricky',t:'num',q:'A ladder leans at 60° against a wall with its foot 4.5 m from the wall. Ladder length (m):',a:9,h:'Use cos 60° = Adj / Hyp.',w:'½ = 4.5 / L ⇒ L = 9 m!'},
+    {id:34,ch:9,ex:'APRJC CET',df:'Tricky',t:'num',q:'From top of a 50√3 m tower, angle of depression of a car is 60°. Distance of car from base (m):',a:50,h:'Alternate Z-angle = 60° at the car!',w:'tan 60° = 50√3 / d ⇒ d = 50 m!'},
+    {id:35,ch:9,ex:'RRB / NDA Fdn',df:'Twist',t:'num',q:'A tree breaks; the top hits the ground 10√3 m from its base at 30°. Original height of tree (m):',a:30,h:'Find upright part h = 10√3·tan30° AND bent part L = 10√3/cos30°.',w:'h = 10 m, L = 20 m ⇒ total height = 30 m!'},
+    {id:36,ch:10,ex:'AP POLYCET',df:'Tricky',t:'num',q:'A tangent from a point 13 cm from center O is 12 cm long. Find the circle’s DIAMETER (cm).',a:10,h:'Find radius r first — then DOUBLE it for diameter!',w:'r = √(13²−12²) = 5 cm ⇒ diameter = 10 cm!'},
+    {id:37,ch:10,ex:'APRJC CET',df:'Tricky',t:'mcq',q:'A parallelogram circumscribing a circle MUST be a:',o:['Rectangle','Square','Rhombus','Trapezium'],a:2,h:'Apply AB + CD = AD + BC when opposite sides are equal!',w:'2AB = 2BC ⇒ all 4 sides equal ⇒ Rhombus!'},
+    {id:38,ch:10,ex:'RRB / NDA Fdn',df:'Tricky',t:'num',q:'What is the distance (cm) between two parallel tangents of a circle of radius 7 cm?',a:14,h:'Parallel tangents sit at opposite ends of a diameter.',w:'2 × 7 = 14 cm!'},
+    {id:39,ch:11,ex:'APRJC CET',df:'Twist',t:'num',q:'Find the area (cm²) of a quadrant of a circle whose circumference is 22 cm (π = 22/7).',a:9.625,h:'2(22/7)r = 22 ⇒ r = 3.5 cm.',w:'¼ × (22/7) × 3.5² = 38.5 / 4 = 9.625 cm²!'},
+    {id:40,ch:11,ex:'RRB / NDA Fdn',df:'Twist',t:'num',q:'How many revolutions does a wheel of diameter 70 cm make to travel 110 m (π = 22/7)?',a:50,h:'Convert 110 m = 11,000 cm; circumference = πd = 220 cm.',w:'11000 ÷ 220 = 50 revolutions!'},
+    {id:41,ch:11,ex:'AP POLYCET',df:'Tricky',t:'num',q:'Find the PERIMETER (cm) of a semicircular protractor of radius 7 cm (π = 22/7).',a:36,h:'Curved arc πr PLUS the straight diameter 2r!',w:'22 + 14 = 36 cm! (Trap: 22 forgets the base!)'},
+    {id:42,ch:12,ex:'AP POLYCET',df:'Tricky',t:'num',q:'Find the TOTAL surface area (cm²) of a solid hemisphere of radius 7 cm (π = 22/7).',a:462,h:'Solid hemisphere TSA = 3πr² (NOT 2πr²!).',w:'3 × (22/7) × 7 × 7 = 3 × 154 = 462 cm²!'},
+    {id:43,ch:12,ex:'APRJC CET',df:'Twist',t:'num',q:'Three cubes of volume 27 cm³ each are joined end-to-end. Find TSA of the cuboid (cm²).',a:126,h:'Side = 3 cm ⇒ cuboid is 9 × 3 × 3.',w:'2(27 + 9 + 27) = 2(63) = 126 cm²!'},
+    {id:44,ch:12,ex:'NTSE / Olympiad',df:'Tricky',t:'num',q:'If a sphere’s radius doubles (r → 2r), its surface area becomes how many TIMES the original?',a:4,h:'Area scales with r², volume scales with r³!',w:'(2)² = 4 times!'},
+    {id:45,ch:13,ex:'AP POLYCET',df:'Tricky',t:'mcq',q:'The y-axis (vertical axis) of a “less-than ogive” represents:',o:['Class limits','Frequency','Cumulative frequency','Class marks'],a:2,h:'Ogives accumulate running totals up to each upper limit.',w:'Cumulative frequency! (Intersection gives Median.)'},
+    {id:46,ch:13,ex:'NTSE / Olympiad',df:'Twist',t:'num',q:'If the mean of the first n natural numbers is 15, find n.',a:29,h:'Mean = [n(n+1)/2] ÷ n = (n+1)/2.',w:'(n + 1)/2 = 15 ⇒ n = 29!'},
+    {id:47,ch:13,ex:'RRB / NDA Fdn',df:'Tricky',t:'num',q:'Find the MEDIAN of: 12, 15, 18, 21, 24, 27.',a:19.5,h:'6 numbers (even!) ⇒ average of 3rd and 4th values.',w:'(18 + 21) ÷ 2 = 19.5!'},
+    {id:48,ch:14,ex:'APRJC CET',df:'Tricky',t:'mcq',q:'A card is drawn from a 52-card deck. Probability it is a RED face card is:',o:['3/26','3/13','6/26','1/13'],a:0,h:'Hearts + Diamonds each have J, Q, K.',w:'6 / 52 = 3 / 26!'},
+    {id:49,ch:14,ex:'AP POLYCET',df:'Twist',t:'mcq',q:'Two dice are thrown simultaneously. Probability that the sum is 10:',o:['1/9','1/12','5/36','1/6'],a:1,h:'List pairs adding to 10.',w:'(4,6), (5,5), (6,4) ⇒ 3/36 = 1/12!'},
+    {id:50,ch:14,ex:'AP POLYCET',df:'Tricky',t:'mcq',q:'Which of the following CANNOT be the probability of an event?',o:['0.01','2/3','15%','1.15'],a:3,h:'Probability always satisfies 0 ≤ P(E) ≤ 1!',w:'1.15 > 1 is IMPOSSIBLE!'}
+  ];
+
+  const $ = id => document.getElementById(id);
+  let state = { ans: {}, streak: 0 };
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if(s && s.ans) state = s; } catch(_){}
+  let order = Q.map((_, i) => i), onlyUnans = false;
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(_){} };
+
+  const chs = [...new Set(Q.map(x => x.ch))].sort((a, b) => a - b);
+  chs.forEach(c => $('chFilter').insertAdjacentHTML('beforeend', `<option value="${c}">Ch ${String(c).padStart(2,'0')}</option>`));
+  [...new Set(Q.map(x => x.ex))].sort().forEach(ex => $('exFilter').insertAdjacentHTML('beforeend', `<option value="${ex}">${ex}</option>`));
+
+  function updateStats(){
+    const keys = Object.keys(state.ans);
+    const okCount = keys.filter(k => state.ans[k].ok).length;
+    $('stAtt').textContent = `${keys.length} / ${Q.length}`;
+    $('stOk').textContent = okCount;
+    $('stAcc').textContent = keys.length ? `${Math.round(okCount / keys.length * 100)}%` : '0%';
+    $('stStr').textContent = state.streak;
+    const map = {};
+    Q.forEach(item => { const r = state.ans[item.id]; if(!r) return; if(!map[item.ch]) map[item.ch] = { ok: 0, tot: 0 }; map[item.ch].tot++; if(r.ok) map[item.ch].ok++; });
+    const entries = Object.entries(map).sort((a, b) => (a[1].ok/a[1].tot) - (b[1].ok/b[1].tot));
+    $('weakGrid').innerHTML = entries.length ? entries.map(([ch, d]) => {
+      const pct = Math.round(d.ok / d.tot * 100);
+      const col = pct >= 75 ? 'var(--green)' : pct >= 50 ? 'var(--amber)' : 'var(--coral)';
+      return `<div class="weak-item"><span><strong>Ch ${String(ch).padStart(2,'0')}</strong> &bull; <span style="color:${col};font-family:var(--mono)">${d.ok}/${d.tot} (${pct}%)</span></span><a href="../${SLUGS[ch]}/">Revise &rarr;</a></div>`;
+    }).join('') : '<span style="color:var(--muted);font-size:13.5px">Answer your first question to unlock live chapter diagnostics!</span>';
+  }
+
+  function render(){
+    const cf = $('chFilter').value, ef = $('exFilter').value;
+    const list = order.map(i => Q[i]).filter(it =>
+      (cf === 'all' || String(it.ch) === cf) &&
+      (ef === 'all' || it.ex === ef) &&
+      (!onlyUnans || !state.ans[it.id])
+    );
+    $('quizWrap').innerHTML = list.length ? list.map(it => {
+      const r = state.ans[it.id];
+      const cls = r ? (r.ok ? 'done-ok' : 'done-bad') : '';
+      const head = `<div class="q-head"><span class="badge b-num">Q${it.id}</span><span class="badge b-ch">Ch ${String(it.ch).padStart(2,'0')}</span><span class="badge b-exam">${it.ex}</span><span class="badge b-diff">${it.df}</span></div>`;
+      const body = it.t === 'mcq'
+        ? `<div class="choices">${it.o.map((opt, oi) => {
+            let bc = ''; if(r){ if(oi === it.a) bc = 'sel-ok'; else if(r.pick === oi) bc = 'sel-bad'; }
+            return `<button type="button" class="${bc}" data-id="${it.id}" data-oi="${oi}">${String.fromCharCode(65+oi)}) ${opt}</button>`;
+          }).join('')}</div>`
+        : `<div class="blank-row"><input id="in_${it.id}" type="text" inputmode="text" placeholder="Answer" value="${r && r.raw != null ? r.raw : ''}" aria-label="Answer for Q${it.id}"><button type="button" class="primary" data-chk="${it.id}">Check</button></div>`;
+      const fbCls = r ? (r.ok ? 'fb show' : 'fb warn show') : 'fb';
+      const fbTxt = r ? `<strong>${r.ok ? 'Correct!' : 'Check WHY:'}</strong> ${it.w}` : '';
+      return `<article class="q-card ${cls}">${head}<p class="q-text">${it.q}</p>${body}<div class="controls" style="margin-top:8px"><button type="button" data-hint="${it.id}">Show Hint</button><a href="../${SLUGS[it.ch]}/" style="color:var(--cyan);font-size:13px;font-weight:700;text-decoration:none;margin-left:auto">Ch ${String(it.ch).padStart(2,'0')} Lab &rarr;</a></div><div class="${fbCls}" id="fb_${it.id}">${fbTxt}</div></article>`;
+    }).join('') : '<div class="panel" style="text-align:center;color:var(--muted)">No questions match this filter (or all answered!).</div>';
+    updateStats();
+  }
+
+  $('quizWrap').addEventListener('click', e => {
+    const h = e.target.closest('button[data-hint]');
+    if(h){ const it = Q.find(x => x.id === Number(h.dataset.hint)), fb = $(`fb_${it.id}`); fb.className = 'fb info show'; fb.innerHTML = `<strong>Hint:</strong> ${it.h}`; return; }
+    const o = e.target.closest('button[data-oi]');
+    if(o){ const id = Number(o.dataset.id), oi = Number(o.dataset.oi), it = Q.find(x => x.id === id), ok = oi === it.a; state.ans[id] = { ok, pick: oi }; state.streak = ok ? state.streak + 1 : 0; save(); render(); return; }
+    const c = e.target.closest('button[data-chk]');
+    if(c){ const id = Number(c.dataset.chk), it = Q.find(x => x.id === id), raw = $(`in_${id}`).value.trim(), val = Number(raw.replace('\u2212','-')); if(!Number.isFinite(val) || raw === ''){ const fb = $(`fb_${id}`); fb.className = 'fb warn show'; fb.textContent = 'Enter a numeric value first.'; return; } const ok = Math.abs(val - it.a) < 0.05; state.ans[id] = { ok, raw }; state.streak = ok ? state.streak + 1 : 0; save(); render(); }
+  });
+  $('chFilter').addEventListener('change', render);
+  $('exFilter').addEventListener('change', render);
+  $('shuffleBtn').addEventListener('click', () => { for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } render(); });
+  $('unansBtn').addEventListener('click', () => { onlyUnans = !onlyUnans; $('unansBtn').textContent = onlyUnans ? 'Show All 50' : 'Unanswered Only'; render(); });
+  $('resetBtn').addEventListener('click', () => { state = { ans: {}, streak: 0 }; save(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
