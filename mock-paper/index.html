@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b16'/%3E%3Crect x='14' y='10' width='36' height='44' rx='5' fill='rgba(56,217,255,.14)' stroke='%2338d9ff' stroke-width='3'/%3E%3Cline x1='22' y1='22' x2='42' y2='22' stroke='%23ffc642' stroke-width='3'/%3E%3Cline x1='22' y1='32' x2='42' y2='32' stroke='%23a9bed8' stroke-width='2.5'/%3E%3Cline x1='22' y1='42' x2='34' y2='42' stroke='%2334d399' stroke-width='3'/%3E%3C/svg%3E">
+<title>AP SSC 100-Mark Final Mock Paper (33 Qs) · V R TOGETHER</title>
+<style>
+  :root{--bg:#060b16;--card:#0e1b31;--card2:#091324;--line:rgba(56,217,255,.28);--cyan:#38d9ff;--amber:#ffc642;--green:#34d399;--coral:#fb7185;--text:#f4f8ff;--muted:#a9bed8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(circle at 22% 8%,#142a4e 0%,#060b16 62%);line-height:1.5;overflow-x:hidden}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--cyan);text-decoration:none;font-weight:700;font-size:14px;background:rgba(56,217,255,.08);border:1px solid var(--line)}
+  .brand{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,198,66,.55);background:rgba(255,198,66,.09);color:var(--amber);font-size:12px;font-weight:800;letter-spacing:.08em}
+  h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px);line-height:1.14;letter-spacing:-.02em}
+  .lead{margin:0 0 12px;color:var(--muted);font-size:15px}
+  .panel{background:var(--card);border:1px solid rgba(56,217,255,.26);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .inst-list{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+  .inst-list li{margin-bottom:4px}
+  .timer-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .clock{font-family:var(--mono);font-size:20px;font-weight:900;color:var(--amber);background:var(--card2);border:1px solid rgba(255,198,66,.4);padding:7px 14px;border-radius:12px;min-width:118px;text-align:center}
+  button{font-family:inherit;cursor:pointer;min-height:44px;padding:8px 13px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--text);background:#132645;border:1px solid var(--line)}
+  button:hover{border-color:var(--amber)}
+  button.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04111f;border-color:transparent}
+  button.amber{background:linear-gradient(135deg,#f59e0b,#ffc642);color:#171002;border-color:transparent}
+  button.sel{background:rgba(52,211,153,.22);border-color:var(--green);color:#dcfce7}
+  button.active-opt{background:rgba(56,217,255,.22);border-color:var(--cyan);color:var(--text)}
+  .sec-head{margin:26px 0 10px;padding:12px 16px;border-radius:14px;background:rgba(14,27,49,.9);border-left:5px solid var(--amber);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .sec-head h2{margin:0;font-size:19px}
+  .sec-head span{font-family:var(--mono);color:var(--amber);font-size:13.5px;font-weight:800}
+  .q-card{background:var(--card);border:1px solid rgba(56,217,255,.22);border-radius:16px;padding:16px;margin-bottom:12px}
+  .q-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:800}
+  .pill{padding:2px 9px;border-radius:999px;background:rgba(56,217,255,.14);color:var(--cyan)}
+  .pill.m{background:rgba(255,198,66,.14);color:var(--amber)}
+  .pill.ch{background:rgba(255,255,255,.09);color:var(--text)}
+  .q-text{font-size:15.5px;font-weight:600;margin:4px 0 10px}
+  .choices{display:grid;gap:7px;margin:8px 0}
+  .choices button{text-align:left;width:100%;font-weight:600;font-size:14px}
+  .choices button.ok{background:rgba(52,211,153,.2);border-color:var(--green);color:#dcfce7}
+  .choices button.bad{background:rgba(251,113,133,.2);border-color:var(--coral);color:#ffe4e6}
+  .mark-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .mark-row .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-right:4px}
+  .mark-row button{min-height:38px;padding:5px 11px;font-family:var(--mono);font-size:13px}
+  .ans-box{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--card2);border-left:4px solid var(--green);font-size:13.5px;color:var(--text);line-height:1.5}
+  .ans-box.show{display:block}
+  .or-tag{text-align:center;font-weight:900;color:var(--amber);font-size:12.5px;letter-spacing:.15em;margin:8px 0}
+  .opt-box{padding:11px 13px;border-radius:12px;background:var(--card2);border:1px solid rgba(255,255,255,.12);margin-top:6px}
+  .opt-box.picked{border-color:var(--cyan);background:rgba(56,217,255,.07)}
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+  .scard{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;text-align:center}
+  .scard .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase}
+  .scard .v{font-family:var(--mono);font-size:20px;font-weight:900;margin-top:2px;color:var(--cyan)}
+  .scard.total{grid-column:1/-1}
+  .scard.total .v{color:var(--green);font-size:24px}
+  .weak-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-top:12px}
+  .weak-item{background:var(--card2);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 11px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .weak-item a{color:var(--amber);text-decoration:none;font-weight:700}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--cyan);text-decoration:none;font-weight:700}
+  @media print{
+    body{background:#fff;color:#000}
+    .topbar,.timer-bar,.mark-row,button,#reportPanel footer,footer,.no-print{display:none!important}
+    .panel,.q-card,.sec-head,.opt-box{background:#fff!important;color:#000!important;border:1px solid #999!important;box-shadow:none!important;break-inside:avoid}
+    .pill,.q-meta,.inst-list,.lead,.muted{color:#222!important}
+    .ans-box{display:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">&larr; All Interactive Lessons</a>
+    <span class="brand">V R TOGETHER &bull; AP SSC FINAL MOCK PAPER</span>
+  </div>
+  <h1>AP SSC 10th Maths — Final Mock Paper (100 Marks)</h1>
+  <p class="lead">Built to the official <strong>BSEAP 2026–27 pattern</strong>: <strong>33 Questions · 4 Sections · 3 hrs 15 min</strong> (15 min reading + 3 hrs writing) · Internal choice in <strong>Section IV only</strong>. Write answers in your notebook, self-score every step, and analyze your chapter readiness!</p>
+
+  <div class="panel">
+    <strong>Official Instructions (BSEAP Pattern):</strong>
+    <ol class="inst-list">
+      <li>Total duration: <strong>3 hrs 15 min</strong> (15 min reading + 3 hrs writing). Maximum Marks: <strong>100</strong>.</li>
+      <li>Question paper has <strong>4 Sections</strong> and <strong>33 Questions</strong>. Internal choice (<strong>a OR b</strong>) is in <strong>Section IV only</strong>.</li>
+      <li><strong>Section I (Q1–Q12):</strong> Auto-graded! &bull; <strong>Sections II–IV (Q13–Q33):</strong> Solve in notebook, click <em>Show Marking Scheme</em>, and award your honest step marks!</li>
+    </ol>
+    <div class="timer-bar no-print">
+      <span class="clock" id="clock">03:15:00</span>
+      <button type="button" class="primary" id="startReadBtn">Start 15m Reading</button>
+      <button type="button" class="amber" id="startExamBtn">Start 3h Writing</button>
+      <button type="button" id="pauseBtn">Pause</button>
+      <button type="button" id="resetTimerBtn">Reset</button>
+      <button type="button" id="printBtn">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div id="paperWrap"></div>
+
+  <div class="panel" id="reportPanel">
+    <h2 style="margin:0 0 8px;font-size:21px">Live Self-Analysis Report Card</h2>
+    <div class="score-grid">
+      <div class="scard"><div class="k">Sec I (12×1m)</div><div class="v" id="sc1">0 / 12</div></div>
+      <div class="scard"><div class="k">Sec II (8×2m)</div><div class="v" id="sc2">0 / 16</div></div>
+      <div class="scard"><div class="k">Sec III (8×4m)</div><div class="v" id="sc3">0 / 32</div></div>
+      <div class="scard"><div class="k">Sec IV (5×8m)</div><div class="v" id="sc4">0 / 40</div></div>
+      <div class="scard total"><div class="k">Grand Total</div><div class="v" id="scTot">0 / 100</div></div>
+    </div>
+    <p id="gradeLine" style="margin:8px 0;font-weight:700;color:var(--amber)"></p>
+    <div class="weak-grid" id="chReport"></div>
+    <div class="timer-bar no-print" style="margin-top:14px">
+      <button type="button" id="clearPaperBtn">Clear All Self-Scores</button>
+    </div>
+  </div>
+
+  <footer>
+    <span>V R TOGETHER &bull; Think, discover, and own it. We are together.</span>
+    <span><a href="../competitive-set-a/">Set A (50 Qs) &rarr;</a> &bull; <a href="../competitive-set-b/">Set B (50 Qs) &rarr;</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const STORE = 'vr_mock_paper_v1';
+  const SLUGS = {1:'real-numbers',2:'polynomials',3:'linear-pairs',4:'quadratic',5:'arithmetic-progressions',6:'triangles',7:'coordinate-geometry',8:'trigonometry',9:'heights-and-distances',10:'circles',11:'areas-related-to-circles',12:'surface-areas-volumes',13:'statistics',14:'probability'};
+
+  const SEC1 = [
+    {n:1,ch:1,q:'Prime factorisation of 156 is:',o:['2² × 3 × 13','2 × 3² × 13','2² × 3 × 17','2³ × 3 × 13'],a:0,s:'156 = 4 × 39 = 2² × 3 × 13.'},
+    {n:2,ch:2,q:'Sum of zeros of p(x) = 3x² − 12x + 7 is:',o:['−4','4','7/3','−7/3'],a:1,s:'−b/a = −(−12)/3 = 4.'},
+    {n:3,ch:3,q:'Lines 2x + 3y = 6 and 4x + 6y = 12 are:',o:['Intersecting','Parallel','Coincident','Perpendicular'],a:2,s:'a₁/a₂ = b₁/b₂ = c₁/c₂ = 1/2 ⇒ coincident (infinitely many solutions).'},
+    {n:4,ch:4,q:'If D = b² − 4ac = 0, the quadratic equation has:',o:['No real roots','Two distinct real roots','Two equal real roots','Irrational roots only'],a:2,s:'D = 0 gives equal real roots (−b/2a, −b/2a).'},
+    {n:5,ch:5,q:'Assertion (A): Common difference of 10, 7, 4, … is −3. Reason (R): d = a₂ − a₁.',o:['Both A & R true; R explains A','Both true; R does not explain A','A true, R false','A false, R true'],a:0,s:'d = 7 − 10 = −3 confirms A!'},
+    {n:6,ch:6,q:'In △ABC with DE ∥ BC, if AD = 2, DB = 4, AE = 3, then EC =',o:['4 cm','6 cm','5 cm','9 cm'],a:1,s:'2/4 = 3/EC ⇒ EC = 6 cm.'},
+    {n:7,ch:7,q:'Distance of the point (3, 4) from the origin (0, 0) is:',o:['7','5','1','25'],a:1,s:'√(3² + 4²) = √25 = 5.'},
+    {n:8,ch:8,q:'Value of sin 30° + cos 60° is:',o:['0','1/2','1','√3'],a:2,s:'1/2 + 1/2 = 1.'},
+    {n:9,ch:9,q:'If a pole and its shadow have equal lengths, sun’s elevation is:',o:['30°','45°','60°','90°'],a:1,s:'tan θ = 1 ⇒ θ = 45°.'},
+    {n:10,ch:10,q:'A circle can have at most how many parallel tangents?',o:['1','2','4','Infinite'],a:1,s:'Only 2 (at the endpoints of a diameter).'},
+    {n:11,ch:11,q:'Area of a sector of angle 90° and radius 7 cm (π = 22/7) is:',o:['38.5 cm²','77 cm²','154 cm²','19.25 cm²'],a:0,s:'(90/360) × (22/7) × 7² = 154/4 = 38.5 cm².'},
+    {n:12,ch:14,q:'Probability of getting a prime number on one throw of a fair die is:',o:['1/6','1/3','1/2','2/3'],a:2,s:'Primes {2, 3, 5} ⇒ 3/6 = 1/2.'}
+  ];
+
+  const SEC2 = [
+    {n:13,ch:1,q:'Explain why 7 × 11 × 13 + 13 is a composite number.',s:'Factor out 13: 13(7×11 + 1) = 13 × 78 = 2 × 3 × 13². (1m factoring, 1m conclusion: more than 2 factors ⇒ composite.)'},
+    {n:14,ch:2,q:'Find a quadratic polynomial whose sum and product of zeros are −3 and 2 respectively.',s:'p(x) = x² − (α+β)x + αβ = x² − (−3)x + 2 = x² + 3x + 2. (1m formula, 1m answer.)'},
+    {n:15,ch:3,q:'Solve for x and y: x + y = 14 and x − y = 4.',s:'Add: 2x = 18 ⇒ x = 9; substitute: 9 + y = 14 ⇒ y = 5. (1m each variable.)'},
+    {n:16,ch:4,q:'Find the discriminant of 2x² − 4x + 3 = 0 and state the nature of its roots.',s:'D = (−4)² − 4(2)(3) = 16 − 24 = −8 < 0 ⇒ NO real roots. (1m D, 1m nature.)'},
+    {n:17,ch:6,q:'State the Converse of Basic Proportionality Theorem (Thales’ Theorem).',s:'If a line divides any two sides of a triangle in the same ratio (AD/DB = AE/EC), then the line is parallel to the third side (DE ∥ BC). (2m accurate statement.)'},
+    {n:18,ch:7,q:'Find the midpoint of the line segment joining A(−5, 7) and B(−1, 3).',s:'M = ((−5 + (−1))/2, (7 + 3)/2) = (−3, 5). (1m formula, 1m answer.)'},
+    {n:19,ch:8,q:'Evaluate: 2 tan²45° + cos²30° − sin²60°.',s:'2(1)² + (√3/2)² − (√3/2)² = 2 + 0 = 2. (1m values, 1m final.)'},
+    {n:20,ch:10,q:'A tangent PQ at point P of a circle of radius 5 cm meets a line through center O at Q so that OQ = 13 cm. Find PQ.',s:'∠OPQ = 90° ⇒ PQ = √(13² − 5²) = √144 = 12 cm. (1m 90° property, 1m Pythagoras.)'}
+  ];
+
+  const SEC3 = [
+    {n:21,ch:2,q:'Find the zeros of 6x² − 3 − 7x and verify the relationship between zeros and coefficients.',s:'Rearrange: 6x² − 7x − 3 = (3x+1)(2x−3) ⇒ α = −1/3, β = 3/2 (2m). Verify: α+β = 7/6 = −b/a and αβ = −1/2 = c/a (2m).'},
+    {n:22,ch:4,q:'Find two consecutive positive integers, the sum of whose squares is 365.',s:'x² + (x+1)² = 365 ⇒ 2x² + 2x − 364 = 0 ⇒ x² + x − 182 = 0 ⇒ (x+14)(x−13) = 0 ⇒ x = 13 ⇒ integers 13 and 14. (2m equation, 2m roots.)'},
+    {n:23,ch:5,q:'Find the sum of the first 40 positive integers divisible by 6.',s:'AP: 6, 12, …, 240 (a=6, d=6, n=40, l=240). S₄₀ = (40/2)(6 + 240) = 20 × 246 = 4920. (2m setup, 2m calculation.)'},
+    {n:24,ch:6,q:'Diagonals AC and BD of trapezium ABCD (AB ∥ DC) intersect at O. Prove OA/OC = OB/OD.',s:'In △OAB & △OCD: alternate angles ∠OAB = ∠OCD, ∠OBA = ∠ODC ⇒ △OAB ~ △OCD (AA) ⇒ OA/OC = OB/OD. (2m similarity, 2m ratio.)'},
+    {n:25,ch:7,q:'Show that the points (1, 7), (4, 2), (−1, −1), and (−4, 4) are the vertices of a square.',s:'All 4 sides = √34 AND both diagonals = √68 ⇒ Square! (3m distances, 1m conclusion.)'},
+    {n:26,ch:8,q:'Prove that: cos A/(1 + sin A) + (1 + sin A)/cos A = 2 sec A.',s:'Common denom: [cos²A + (1+sin A)²]/[cos A(1+sin A)] = [2 + 2sin A]/[cos A(1+sin A)] = 2/cos A = 2 sec A. (1m per logical line.)'},
+    {n:27,ch:10,q:'Prove that the lengths of tangents drawn from an external point to a circle are equal.',s:'Join OA, OB, OP. In △OAP & △OBP: ∠A = ∠B = 90°, OP = OP, OA = OB (radii) ⇒ △OAP ≅ △OBP (RHS) ⇒ PA = PB. (1m figure/given, 2m RHS, 1m CPCT.)'},
+    {n:28,ch:14,q:'A box contains 5 red, 8 white, and 4 green marbles. One marble is taken at random. Find P(red), P(white), and P(not green).',s:'Total = 17. P(red) = 5/17 (1m), P(white) = 8/17 (1m), P(not green) = 1 − 4/17 = 13/17 (2m).'}
+  ];
+
+  const SEC4 = [
+    {n:29,
+      a:{ch:1,q:'Prove that √5 is irrational.',s:'Assume √5 = a/b (coprime, b≠0) ⇒ 5b² = a² ⇒ 5|a ⇒ a = 5k ⇒ 5b² = 25k² ⇒ b² = 5k² ⇒ 5|b. Contradiction to coprime ⇒ √5 is irrational! (8m: 2m setup, 2m 5|a, 2m 5|b, 2m contradiction.)'},
+      b:{ch:6,q:'State and prove Basic Proportionality Theorem (Thales’ Theorem).',s:'Statement (2m): Line parallel to one side cuts other two in same ratio. Construction: join BE, CD; DM⊥AC, EN⊥AB (2m). Proof: ar(ADE)/ar(BDE)=AD/DB, ar(ADE)/ar(DEC)=AE/EC, same base & parallels ⇒ equal ⇒ AD/DB = AE/EC (4m).'}
+    },
+    {n:30,
+      a:{ch:3,q:'Solve graphically and shade the triangle formed with the x-axis: x − y + 1 = 0 and 3x + 2y − 12 = 0.',s:'Points for line 1: (0,1), (2,3), (−1,0). Line 2: (4,0), (2,3), (0,6). Intersection = (2,3). Triangle vertices: (−1,0), (4,0), (2,3). Area = ½ × 5 × 3 = 7.5 sq. units. (3m tables, 3m graph, 2m intersection & vertices.)'},
+      b:{ch:5,q:'If a₃ = 9 and a₇ − a₂ = 20 in an AP, find how many terms give sum Sₙ = 120.',s:'a₇ − a₂ = 5d = 20 ⇒ d = 4 (2m). a₃ = a + 8 = 9 ⇒ a = 1 (2m). Sₙ = n/2[2 + 4(n−1)] = 120 ⇒ 2n² − n − 120 = 0 ⇒ (n−8)(2n+15)=0 ⇒ n = 8 (4m).'}
+    },
+    {n:31,
+      a:{ch:7,q:'Find the coordinates of the points of trisection of the line segment joining (4, −1) and (−2, −3).',s:'Point P divides in 1:2 ⇒ P = ((−2+8)/3, (−3−2)/3) = (2, −5/3) (4m). Point Q divides in 2:1 ⇒ Q = ((−4+4)/3, (−6−1)/3) = (0, −7/3) (4m).'},
+      b:{ch:9,q:'As observed from the top of a 75 m lighthouse, angles of depression of two ships on the same side are 30° and 45°. Find the distance between the ships.',s:'From 45°: y = 75 m (3m). From 30°: x + 75 = 75√3 (3m). Distance x = 75(√3 − 1) ≈ 54.9 m (2m).'}
+    },
+    {n:32,
+      a:{ch:11,q:'A chord of a circle of radius 15 cm subtends an angle of 60° at the center. Find areas of minor and major segments (π = 3.14, √3 = 1.73).',s:'Sector = (60/360)(3.14)(225) = 117.75 cm² (3m). Equilateral △ = (1.73/4)(225) = 97.31 cm² (2m). Minor = 20.44 cm² (1m). Circle = 706.5 ⇒ Major = 686.06 cm² (2m).'},
+      b:{ch:12,q:'45 gulab jamuns (each shaped as a cylinder with 2 hemispherical ends, length 5 cm, diameter 2.8 cm) contain 30% sugar syrup. Find total syrup volume.',s:'r = 1.4 cm, cyl h = 2.2 cm (2m). V₁ = πr²h + (4/3)πr³ ≈ 25.05 cm³ (3m). 45 jamuns = 1127.28 cm³ (1m). 30% syrup ≈ 338 cm³ (2m).'}
+    },
+    {n:33,
+      a:{ch:13,q:'Find the MEDIAN of a grouped frequency table using classes 10–25 (2), 25–40 (3), 40–55 (7), 55–70 (6), 70–85 (6), 85–100 (6).',s:'N = 30, N/2 = 15, cf: 2, 5, 12, 18, 24, 30. Median class = 55–70 (l=55, cf=12, f=6, h=15). Median = 55 + [(15−12)/6]×15 = 55 + 7.5 = 62.5! (3m cf table, 2m formula, 3m exact calc.)'},
+      b:{ch:14,q:'Two dice are thrown together. Find probability of: (i) sum = 8, (ii) doublet, (iii) sum > 10, (iv) sum ≤ 12.',s:'n(S) = 36. (i) 5/36 (2m), (ii) 6/36 = 1/6 (2m), (iii) {(5,6),(6,5),(6,6)} = 3/36 = 1/12 (2m), (iv) 36/36 = 1 (sure event, 2m).'}
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let state = { s1: {}, scores: {}, pick4: {} };
+  try { const x = JSON.parse(localStorage.getItem(STORE)); if(x) state = { s1: x.s1 || {}, scores: x.scores || {}, pick4: x.pick4 || {} }; } catch(_){}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(_){} };
+
+  // Timer
+  let secs = 195 * 60, tid = null;
+  function drawClock(){
+    const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+    $('clock').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  function startTimer(val){ clearInterval(tid); secs = val; drawClock(); tid = setInterval(() => { if(secs > 0){ secs--; drawClock(); } else clearInterval(tid); }, 1000); }
+  $('startReadBtn').addEventListener('click', () => startTimer(15 * 60));
+  $('startExamBtn').addEventListener('click', () => startTimer(180 * 60));
+  $('pauseBtn').addEventListener('click', () => { clearInterval(tid); tid = null; });
+  $('resetTimerBtn').addEventListener('click', () => { clearInterval(tid); secs = 195 * 60; drawClock(); });
+  $('printBtn').addEventListener('click', () => window.print());
+
+  function markButtons(n, maxM){
+    const cur = state.scores[n];
+    let html = `<span class="lbl">Award marks:</span>`;
+    for(let m = 0; m <= maxM; m++){
+      html += `<button type="button" class="${cur === m ? 'sel' : ''}" data-qn="${n}" data-mk="${m}">${m}</button>`;
+    }
+    return html;
+  }
+
+  const openSchemes = new Set();
+  function renderPaper(){
+    let html = `<div class="sec-head"><h2>Section I — Very Short Answer / Objective</h2><span>12 × 1 = 12 Marks</span></div>`;
+    SEC1.forEach(q => {
+      const p = state.s1[q.n];
+      html += `<article class="q-card"><div class="q-meta"><span class="pill">Q${q.n}</span><span class="pill ch">Ch ${String(q.ch).padStart(2,'0')}</span><span class="pill m">1 Mark</span></div>
+        <p class="q-text">${q.q}</p>
+        <div class="choices">${q.o.map((opt, oi) => {
+          let c = ''; if(p != null){ if(oi === q.a) c = 'ok'; else if(p === oi) c = 'bad'; }
+          return `<button type="button" class="${c}" data-s1="${q.n}" data-oi="${oi}">${String.fromCharCode(65+oi)}) ${opt}</button>`;
+        }).join('')}</div>
+        <div class="ans-box ${p != null ? 'show' : ''}"><strong>Solution:</strong> ${q.s}</div></article>`;
+    });
+
+    html += `<div class="sec-head"><h2>Section II — Short Answer</h2><span>8 × 2 = 16 Marks</span></div>`;
+    SEC2.forEach(q => {
+      const key = String(q.n);
+      html += `<article class="q-card"><div class="q-meta"><span class="pill">Q${q.n}</span><span class="pill ch">Ch ${String(q.ch).padStart(2,'0')}</span><span class="pill m">2 Marks</span></div>
+        <p class="q-text">${q.q}</p>
+        <div class="mark-row no-print"><button type="button" data-rev="${key}">Show Marking Scheme</button>${markButtons(q.n, 2)}</div>
+        <div class="ans-box ${openSchemes.has(key) ? 'show' : ''}" id="ans_${key}"><strong>Marking Scheme:</strong> ${q.s}</div></article>`;
+    });
+
+    html += `<div class="sec-head"><h2>Section III — Analytical &amp; Application</h2><span>8 × 4 = 32 Marks</span></div>`;
+    SEC3.forEach(q => {
+      const key = String(q.n);
+      html += `<article class="q-card"><div class="q-meta"><span class="pill">Q${q.n}</span><span class="pill ch">Ch ${String(q.ch).padStart(2,'0')}</span><span class="pill m">4 Marks</span></div>
+        <p class="q-text">${q.q}</p>
+        <div class="mark-row no-print"><button type="button" data-rev="${key}">Show Marking Scheme</button>${markButtons(q.n, 4)}</div>
+        <div class="ans-box ${openSchemes.has(key) ? 'show' : ''}" id="ans_${key}"><strong>Marking Scheme:</strong> ${q.s}</div></article>`;
+    });
+
+    html += `<div class="sec-head"><h2>Section IV — Long Answer (Internal Choice a OR b)</h2><span>5 × 8 = 40 Marks</span></div>`;
+    SEC4.forEach(q => {
+      const pk = state.pick4[q.n] || 'a';
+      const ka = `${q.n}_a`, kb = `${q.n}_b`;
+      html += `<article class="q-card"><div class="q-meta"><span class="pill">Q${q.n}</span><span class="pill m">8 Marks (Choose a OR b)</span></div>
+        <div class="mark-row no-print" style="margin-top:0;margin-bottom:6px">
+          <button type="button" class="${pk==='a'?'active-opt':''}" data-p4="${q.n}" data-ab="a">Attempting (a) Ch ${String(q.a.ch).padStart(2,'0')}</button>
+          <button type="button" class="${pk==='b'?'active-opt':''}" data-p4="${q.n}" data-ab="b">Attempting (b) Ch ${String(q.b.ch).padStart(2,'0')}</button>
+        </div>
+        <div class="opt-box ${pk==='a'?'picked':''}"><strong>(a) [Ch ${String(q.a.ch).padStart(2,'0')}]:</strong> ${q.a.q}<div class="ans-box ${openSchemes.has(ka) ? 'show' : ''}" id="ans_${ka}"><strong>8m Scheme (a):</strong> ${q.a.s}</div></div>
+        <div class="or-tag">— OR —</div>
+        <div class="opt-box ${pk==='b'?'picked':''}"><strong>(b) [Ch ${String(q.b.ch).padStart(2,'0')}]:</strong> ${q.b.q}<div class="ans-box ${openSchemes.has(kb) ? 'show' : ''}" id="ans_${kb}"><strong>8m Scheme (b):</strong> ${q.b.s}</div></div>
+        <div class="mark-row no-print"><button type="button" data-rev="${q.n}_${pk}">Show (${pk}) Scheme</button>${markButtons(q.n, 8)}</div></article>`;
+    });
+    $('paperWrap').innerHTML = html;
+    updateReport();
+  }
+
+  function updateReport(){
+    const s1 = SEC1.reduce((t, q) => t + (state.s1[q.n] === q.a ? 1 : 0), 0);
+    const s2 = SEC2.reduce((t, q) => t + (state.scores[q.n] || 0), 0);
+    const s3 = SEC3.reduce((t, q) => t + (state.scores[q.n] || 0), 0);
+    const s4 = SEC4.reduce((t, q) => t + (state.scores[q.n] || 0), 0);
+    const tot = s1 + s2 + s3 + s4;
+    $('sc1').textContent = `${s1} / 12`;
+    $('sc2').textContent = `${s2} / 16`;
+    $('sc3').textContent = `${s3} / 32`;
+    $('sc4').textContent = `${s4} / 40`;
+    $('scTot').textContent = `${tot} / 100`;
+    const g = tot >= 91 ? 'A1 (Outstanding! 10/10 GPA Band)' : tot >= 81 ? 'A2 (Excellent!)' : tot >= 71 ? 'B1 (Very Good — push 10 more marks!)' : tot >= 61 ? 'B2 (Good — revise weak chapters below!)' : tot >= 51 ? 'C1 (Keep practicing daily!)' : tot >= 35 ? 'Pass Band (Target 4m & 8m guaranteed scorers!)' : 'Just getting started — score each question honestly above!';
+    $('gradeLine').textContent = `AP SSC Grade Band: ${g}`;
+
+    const chMap = {};
+    const add = (ch, got, max) => { if(!chMap[ch]) chMap[ch] = { got: 0, max: 0 }; chMap[ch].got += got; chMap[ch].max += max; };
+    SEC1.forEach(q => add(q.ch, state.s1[q.n] === q.a ? 1 : 0, 1));
+    SEC2.forEach(q => add(q.ch, state.scores[q.n] || 0, 2));
+    SEC3.forEach(q => add(q.ch, state.scores[q.n] || 0, 4));
+    SEC4.forEach(q => { const pk = state.pick4[q.n] || 'a'; add(q[pk].ch, state.scores[q.n] || 0, 8); });
+    const rows = Object.entries(chMap).sort((a, b) => (a[1].got / a[1].max) - (b[1].got / b[1].max));
+    $('chReport').innerHTML = rows.map(([ch, d]) => {
+      const pct = Math.round(d.got / d.max * 100);
+      const col = pct >= 75 ? 'var(--green)' : pct >= 45 ? 'var(--amber)' : 'var(--coral)';
+      return `<div class="weak-item"><span><strong>Ch ${String(ch).padStart(2,'0')}</strong> &bull; <span style="color:${col};font-family:var(--mono)">${d.got}/${d.max} (${pct}%)</span></span><a href="../${SLUGS[ch]}/">Revise &rarr;</a></div>`;
+    }).join('');
+  }
+
+  $('paperWrap').addEventListener('click', e => {
+    const o = e.target.closest('button[data-s1]');
+    if(o){ state.s1[Number(o.dataset.s1)] = Number(o.dataset.oi); save(); renderPaper(); return; }
+    const rv = e.target.closest('button[data-rev]');
+    if(rv){
+      const key = rv.dataset.rev;
+      const el = $(`ans_${key}`);
+      if(openSchemes.has(key)) openSchemes.delete(key); else openSchemes.add(key);
+      if(el) el.classList.toggle('show', openSchemes.has(key));
+      return;
+    }
+    const mk = e.target.closest('button[data-qn]');
+    if(mk){ state.scores[Number(mk.dataset.qn)] = Number(mk.dataset.mk); save(); renderPaper(); return; }
+    const p4 = e.target.closest('button[data-p4]');
+    if(p4){ state.pick4[Number(p4.dataset.p4)] = p4.dataset.ab; save(); renderPaper(); return; }
+  });
+  $('clearPaperBtn').addEventListener('click', () => { state = { s1: {}, scores: {}, pick4: {} }; openSchemes.clear(); save(); renderPaper(); });
+  renderPaper();
+})();
+</script>
+</body>
+</html>

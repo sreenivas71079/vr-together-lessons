@@ -12,6 +12,11 @@ Every interactive lesson follows:
 - Mobile-first touch targets (minimum `44px`) and accessible inline SVG diagrams
 - Vast chapters split into focused, simple, cross-linked companion labs
 
+## Exam Readiness & Competitive Challenge Zone (Wave 4)
+- **Competitive Maths — Set A (50 Twisted Qs):** [`competitive-set-a/index.html`](competitive-set-a/index.html) *(AP POLYCET, APRJC, RGUKT/IIIT, NTSE/Olympiad, RRB/NDA Fdn — live weak-chapter links)*
+- **Competitive Maths — Set B (50 Distinct Twisted Qs):** [`competitive-set-b/index.html`](competitive-set-b/index.html) *(Zero repeats — shuffle, exam/chapter filters, hints & accuracy diagnostics)*
+- **AP SSC 100-Mark Final Mock Paper (33 Qs · 3h 15m):** [`mock-paper/index.html`](mock-paper/index.html) *(Official BSEAP 4-section pattern, Sec IV internal choice, PDF print mode, step-marking rubric & grade report)*
+
 ## All 14 Live Interactive Chapters — 24 Labs (Ordered Ch 01 → Ch 14)
 - **Ch 01 (Part A) — Real Numbers: Factor Trees, HCF & LCM (`EP 08`):** [`real-numbers/index.html`](real-numbers/index.html)
 - **Ch 01 (Part B) — Irrationality Proof Builder: √2, √3, √5 & More (`EP 08`):** [`irrational-proofs/index.html`](irrational-proofs/index.html)
